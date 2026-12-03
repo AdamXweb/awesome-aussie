@@ -1,0 +1,55 @@
+const services = {
+  airtable: { origin: 'https://api.airtable.com', prefix: 'Bearer', token: 'AIRTABLE_PAT' },
+  baserow: { origin: 'https://api.baserow.io', prefix: 'Token', token: 'BASEROW_API_TOKEN' },
+};
+
+async function read(service, path, params) {
+  const { origin, prefix, token } = services[service];
+  if (!process.env[token]) throw new Error(`Set ${token} to read ${service}.`);
+  const url = new URL(path, origin);
+  url.search = new URLSearchParams(params);
+  const response = await fetch(url, {
+    headers: { Authorization: `${prefix} ${process.env[token]}` },
+    redirect: 'error',
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!response.ok) throw new Error(`${service} ${path} returned HTTP ${response.status}.`);
+  return response.json();
+}
+
+export async function airtableRows(baseId, tableId, fields) {
+  const rows = [];
+  const offsets = new Set();
+  let offset;
+  do {
+    const params = fields.map(field => ['fields[]', field]);
+    if (offset) params.push(['offset', offset]);
+    const page = await read('airtable', `/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableId)}`, params);
+    rows.push(...page.records.map(row => ({ id: row.id, ...row.fields })));
+    offset = page.offset;
+    if (offset && offsets.has(offset)) throw new Error('Airtable returned a repeated pagination offset.');
+    offsets.add(offset);
+  } while (offset);
+  return rows;
+}
+
+export async function baserowRows(tableId) {
+  const rows = [];
+  let page = 1;
+  let expected;
+  for (;;) {
+    const data = await read('baserow', `/api/database/rows/table/${encodeURIComponent(tableId)}/`, {
+      user_field_names: 'true', size: '200', page: String(page),
+    });
+    if (expected === undefined) expected = data.count;
+    if (!Array.isArray(data.results) || data.count !== expected) throw new Error('Baserow returned an inconsistent page. Retry the export.');
+    rows.push(...data.results);
+    if (!data.next) break;
+    if (!data.results.length || rows.length >= expected) throw new Error('Baserow returned inconsistent pagination.');
+    page += 1;
+  }
+  if (rows.length !== expected || new Set(rows.map(row => row.id)).size !== expected) {
+    throw new Error('Baserow export was incomplete or contained duplicate row IDs.');
+  }
+  return rows;
+}
