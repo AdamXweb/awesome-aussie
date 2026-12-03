@@ -1,32 +1,69 @@
-name: Sync main to Website
+name: Publish reviewed directory to website
+
 on:
-  workflow_run:
-    workflows: ["Rebuild awesome aussie README.md"]
-    branches: ['main', 'airtable']
-    types:
-      - completed
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - EXTENDED.md
+      - GAMES.md
+      - ARCHIVE.md
+      - data/directory.json
+      - scripts/build-directory.mjs
+      - .github/workflows/sync-website.yml
+  workflow_dispatch:
+
+concurrency:
+  group: publish-directory-website
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  sync-branches:
-    # Only sync the website when the rebuild actually succeeded
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+  publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    name: Syncing branches
     timeout-minutes: 10
     permissions:
       contents: write
+      pages: write
     steps:
-      - name: Checkout
+      - name: Check out the latest approved data
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           ref: main
-          fetch-depth: 0
-          # persist-credentials stays at the default (true): the push below
-          # authenticates with the checkout's GITHUB_TOKEN.
-      - name: Push main to gh-pages
-        # gh-pages mirrors main for awesome-aussie.com. --force is required
-        # because gh-pages carries commits that main does not have.
-        run: git push --force origin main:gh-pages
+          persist-credentials: false
+          path: source
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: source/.nvmrc
+          package-manager-cache: false
+      - name: Build the downloadable SQLite file and verify the published lists
+        working-directory: source
+        run: |
+          node scripts/build-directory.mjs
+          git diff --exit-code -- README.md EXTENDED.md GAMES.md ARCHIVE.md
+      - name: Check out the website
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: gh-pages
+          path: site
+      - name: Copy the approved files into the existing site
+        run: |
+          mkdir -p site/data
+          cp source/{README,EXTENDED,GAMES,ARCHIVE}.md site/
+          cp source/data/directory.json site/data/
+          cp source/dist/awesome-aussie.sqlite site/
+          cd site
+          git add -- README.md EXTENDED.md GAMES.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish directory from $(git -C ../source rev-parse --short HEAD)"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Request a GitHub Pages branch build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

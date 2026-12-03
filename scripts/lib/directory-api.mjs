@@ -3,13 +3,16 @@ const services = {
   baserow: { origin: 'https://api.baserow.io', prefix: 'Token', token: 'BASEROW_API_TOKEN' },
 };
 
-async function read(service, path, params) {
-  const { origin, prefix, token } = services[service];
+async function request(service, path, params, { method = 'GET', body, tokenName } = {}) {
+  const { origin, prefix } = services[service];
+  const token = tokenName || services[service].token;
   if (!process.env[token]) throw new Error(`Set ${token} to read ${service}.`);
   const url = new URL(path, origin);
   url.search = new URLSearchParams(params);
   const response = await fetch(url, {
-    headers: { Authorization: `${prefix} ${process.env[token]}` },
+    method,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: { 'Content-Type': 'application/json', Authorization: `${prefix} ${process.env[token]}` },
     redirect: 'error',
     signal: AbortSignal.timeout(30000),
   });
@@ -25,7 +28,7 @@ export async function airtableRows(baseId, tableId, fields) {
   do {
     const params = fields.map(field => ['fields[]', field]);
     if (offset) params.push(['offset', offset]);
-    const page = await read('airtable', `/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableId)}`, params);
+    const page = await request('airtable', `/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableId)}`, params);
     for (const row of page.records) {
       if (seen.has(row.id)) throw new Error('Airtable returned duplicate row IDs. Retry the inventory.');
       seen.add(row.id);
@@ -38,14 +41,18 @@ export async function airtableRows(baseId, tableId, fields) {
   return rows;
 }
 
-export async function baserowRows(tableId) {
+export function baserowRequest(path, params, options) {
+  return request('baserow', path, params, options);
+}
+
+export async function baserowRows(tableId, options) {
   const rows = [];
   let page = 1;
   let expected;
   for (;;) {
-    const data = await read('baserow', `/api/database/rows/table/${encodeURIComponent(tableId)}/`, {
+    const data = await baserowRequest(`/api/database/rows/table/${encodeURIComponent(tableId)}/`, {
       user_field_names: 'true', size: '200', page: String(page),
-    });
+    }, options);
     if (expected === undefined) expected = data.count;
     if (!Array.isArray(data.results) || data.count !== expected) throw new Error('Baserow returned an inconsistent page. Retry the export.');
     rows.push(...data.results);

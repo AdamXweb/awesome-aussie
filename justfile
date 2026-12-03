@@ -2,18 +2,23 @@
 default:
     @just --list
 
-# Install dependencies with pnpm (frozen lockfile, matching CI)
+# Build the lists and SQLite from the public Git snapshot
+[group("ship")]
+build:
+    node scripts/build-directory.mjs
+
+# Refresh the snapshot using a Baserow read-only token, then rebuild
+[group("ship")]
+export:
+    node scripts/export-directory.mjs
+    node scripts/build-directory.mjs
+
+# Install the pinned dependency set for development
 [group("dev")]
 setup:
     pnpm install --frozen-lockfile
 
-# Rebuild README.md and EXTENDED.md from Airtable (needs AIRTABLE_API_KEY + AIRTABLE_BASE_ID)
-[group("ship")]
-build:
-    pnpm run readme
-    pnpm run extended
-
-# Sync GitHub issues to Airtable (needs Airtable secrets + GH_API_TOKEN)
+# Sync GitHub submission issues into the Baserow inbox
 [group("ship")]
 issues:
-    pnpm run issues
+    node scripts/sync-github-issues.mjs
