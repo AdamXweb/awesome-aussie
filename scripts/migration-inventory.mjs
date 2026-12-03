@@ -5,6 +5,8 @@ const tables = [
   { name: 'Games', key: 'Game', airtable: 'tblnFitvoWBdRGV5D', baserow: process.env.BASEROW_GAMES_TABLE_ID || '1061298' },
 ];
 const compare = process.argv.includes('--compare');
+const details = process.argv.includes('--details');
+if (details && !compare) throw new Error('--details requires --compare.');
 
 function status(row) {
   return (row.Status?.value ?? row.Status) || '(blank)';
@@ -33,18 +35,33 @@ function reconcile(source, imported, key) {
   const a = byIdentity(source, key);
   const b = byIdentity(imported, key);
   const counts = { matchingNameAndStatus: 0, changedStatus: 0, airtableOnly: 0, baserowOnly: 0, ambiguousAirtableRows: 0, ambiguousBaserowRows: 0 };
-  for (const name of new Set([...a.keys(), ...b.keys()])) {
+  const differences = [];
+  for (const name of [...new Set([...a.keys(), ...b.keys()])].sort()) {
     const left = a.get(name) ?? [];
     const right = b.get(name) ?? [];
+    let difference;
     if (!name || left.length > 1 || right.length > 1) {
       counts.ambiguousAirtableRows += left.length;
       counts.ambiguousBaserowRows += right.length;
-    } else if (!left.length) counts.baserowOnly++;
-    else if (!right.length) counts.airtableOnly++;
-    else if (status(left[0]) !== status(right[0])) counts.changedStatus++;
-    else counts.matchingNameAndStatus++;
+      difference = 'ambiguous identity';
+    } else if (!left.length) {
+      counts.baserowOnly++;
+      difference = 'only in Baserow';
+    } else if (!right.length) {
+      counts.airtableOnly++;
+      difference = 'only in Airtable';
+    } else if (status(left[0]) !== status(right[0])) {
+      counts.changedStatus++;
+      difference = 'different status';
+    } else {
+      counts.matchingNameAndStatus++;
+    }
+    if (difference && details) {
+      const identify = row => ({ id: row.id, name: row[key] ?? '', status: status(row) });
+      differences.push({ difference, airtable: left.map(identify), baserow: right.map(identify) });
+    }
   }
-  return counts;
+  return details ? { ...counts, differences } : counts;
 }
 
 try {

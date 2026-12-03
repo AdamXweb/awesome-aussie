@@ -20,12 +20,17 @@ async function read(service, path, params) {
 export async function airtableRows(baseId, tableId, fields) {
   const rows = [];
   const offsets = new Set();
+  const seen = new Set();
   let offset;
   do {
     const params = fields.map(field => ['fields[]', field]);
     if (offset) params.push(['offset', offset]);
     const page = await read('airtable', `/v0/${encodeURIComponent(baseId)}/${encodeURIComponent(tableId)}`, params);
-    rows.push(...page.records.map(row => ({ id: row.id, ...row.fields })));
+    for (const row of page.records) {
+      if (seen.has(row.id)) throw new Error('Airtable returned duplicate row IDs. Retry the inventory.');
+      seen.add(row.id);
+      rows.push({ ...row.fields, id: row.id });
+    }
     offset = page.offset;
     if (offset && offsets.has(offset)) throw new Error('Airtable returned a repeated pagination offset.');
     offsets.add(offset);

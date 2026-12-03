@@ -18,6 +18,19 @@ node scripts/migration-inventory.mjs --compare
 
 The commands paginate the full tables and print counts, including blank statuses. A unique name and matching status identify candidates for reconciliation. Renames, duplicate names, record relationships and field-level differences still need checking. Neither command edits a database. The default table IDs match the documented Awesome Aussie imports. Override the destination using `BASEROW_PROVIDERS_TABLE_ID` and `BASEROW_GAMES_TABLE_ID` when testing another copy.
 
+For a local review queue, add `--details` to the comparison. It includes names, source IDs and statuses for unmatched, ambiguous or changed records. The default report prints aggregate counts suitable for CI.
+
+The manual **Compare Airtable and Baserow inventories** GitHub Action runs the aggregate comparison with read-only secrets `AIRTABLE_MIGRATION_READ_TOKEN` and `BASEROW_READ_TOKEN`. A successful run means both services were read successfully. Review the counts and discrepancies before cutover.
+
+### First live comparison · 3 December 2026
+
+| Table | Airtable | Baserow | Reconciliation |
+| --- | ---: | ---: | --- |
+| Providers | 164 | 152 | 149 unique names match on status, one differs, 12 appear only in Airtable, and two rows on each side have ambiguous identities |
+| Games | 59 | 59 | All 59 unique names match on status |
+
+Airtable marks 54 providers Main and 24 Extended. The corresponding Baserow counts are 52 and 19. The committed directory currently has 53 and 16. Avoid replacing the live lists until the individual differences have been reviewed.
+
 ## Review and publication
 
 - Link each proposed change to its provider, keep its evidence and record the decision and review date. Keep the last approved revision available while another revision is in review.
