@@ -7,8 +7,8 @@
 ## Intro [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 The Extended list covers products and services with an Australian connection that fall outside the [Main list](README.md) criteria. An entry might serve a specialised audience, sell hardware, or have moved its headquarters overseas. The Reason column records the curator’s explanation where one is available.
 
-### Mirrors
-The data is available here on GitHub, mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie), and maintained in Baserow.
+### Browse the directory
+Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQtEfToYZ3jP2lyaZX_oITTEJ3eeDDvmXbJKYp4), or visit the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E9rD56vzNOtAY4PXrI) and [Archive](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI). Reviewed exports are published here on GitHub and mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie).
 
 [Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
@@ -119,7 +119,7 @@ The data is available here on GitHub, mirrored to [Codeberg](https://codeberg.or
 
 ### Contributing
 
-Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also [open a public GitHub issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). A curator reviews each request. See the [contribution guidelines](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md) for the listing criteria.
+Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also [open a public GitHub issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). A curator reviews each request. You can [track provider submissions](https://baserow.io/public/grid/OuRAljpjbC-tyB_orliU1lvw4CLHWmPJn5hc4iIxygo) by name and review status. See the [contribution guidelines](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md) for the listing criteria.
 
 ### Thank You
 

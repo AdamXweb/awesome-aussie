@@ -62,8 +62,11 @@ export function renderDirectory(data) {
   return {
     'README.md': providerPage(data, 'Main'), 'EXTENDED.md': providerPage(data, 'Extended'),
     'GAMES.md': ['# Australian games', lists, '## Games', table(['Title', 'Description', 'Developer', 'Platforms', 'Genre', 'Store'], gameRows),
-      '## Game developers', table(['Developer', 'Description', 'HQ'], developerRows)].join('\n\n') + '\n',
-    'ARCHIVE.md': ['# Archived providers', lists, table(['Provider', 'Reviewed on', 'Decision', 'Evidence'], archiveRows)].join('\n\n') + '\n',
+      '## Game developers', '[Browse game developers on Baserow](https://baserow.io/public/grid/V0jpD5uZjI9OB-zm3uqGqqT1lJ-SXupSEp-RM5kWKXI)',
+      table(['Developer', 'Description', 'HQ'], developerRows)].join('\n\n') + '\n',
+    'ARCHIVE.md': ['# Archived providers', lists,
+      '[Browse the live archive on Baserow](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI)',
+      table(['Provider', 'Reviewed on', 'Decision', 'Evidence'], archiveRows)].join('\n\n') + '\n',
   };
 }
 

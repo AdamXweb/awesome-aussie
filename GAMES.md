@@ -10,6 +10,8 @@
 
 ## Game developers
 
+[Browse game developers on Baserow](https://baserow.io/public/grid/V0jpD5uZjI9OB-zm3uqGqqT1lJ-SXupSEp-RM5kWKXI)
+
 | Developer | Description | HQ |
 | --- | --- | --- |
 | [Effort Star](https://effortstar.games/) | Effort Star is a brand new indie game company with something to prove. | Melbourne |
