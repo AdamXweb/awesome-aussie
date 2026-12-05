@@ -8,7 +8,7 @@ Include the official product URL, a short factual description and a source for t
 
 You can [track provider submissions](https://baserow.io/public/grid/OuRAljpjbC-tyB_orliU1lvw4CLHWmPJn5hc4iIxygo) by name and review status.
 
-Curators check the listing name before marking a form request **In review**. Its queue entry shows the listing name, request type and review status. The submission text, evidence as submitted, affiliation and curator notes stay in the inbox. Curators can cite verified public evidence in the final decision.
+Curators check the listing name before marking a form request **In review**. The [form submissions queue](https://baserow.io/public/grid/98UuYbnZNOUIGO-jeRsTUXpyPFplwA9Y6dlqTmaxMxY) shows the listing name, request type and review status. The submission text, evidence as submitted, affiliation and curator notes stay in the inbox. Curators can cite verified public evidence in the final decision.
 
 ## Where a listing belongs
 

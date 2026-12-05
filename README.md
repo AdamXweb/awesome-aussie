@@ -238,7 +238,7 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 
 ### Contributing
 
-Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also [open a public GitHub issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). A curator reviews each request. You can [track provider submissions](https://baserow.io/public/grid/OuRAljpjbC-tyB_orliU1lvw4CLHWmPJn5hc4iIxygo) by name and review status. See the [contribution guidelines](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md) for the listing criteria.
+Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also [open a public GitHub issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). A curator reviews each request. Once a curator marks a form request **In review**, it appears in the [form submissions queue](https://baserow.io/public/grid/98UuYbnZNOUIGO-jeRsTUXpyPFplwA9Y6dlqTmaxMxY). You can also [track existing provider submissions](https://baserow.io/public/grid/OuRAljpjbC-tyB_orliU1lvw4CLHWmPJn5hc4iIxygo) by name and review status. See the [contribution guidelines](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md) for the listing criteria.
 
 ### Thank You
 
