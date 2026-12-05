@@ -1,0 +1,2372 @@
+{
+  "version": 1,
+  "statusCounts": {
+    "providers": {
+      "(blank)": 30,
+      "Active - Awesome List": 51,
+      "Active - Extended List": 20,
+      "Active - Game Developer List": 5,
+      "Archived": 17,
+      "Checking category and validity": 17,
+      "Rejected": 4,
+      "Submitted": 20
+    }
+  },
+  "blocks": {
+    "GithubAbout": "<p align=\"center\"><a href=\"https://github.com/adamxweb/awesome-aussie\"><img src=\"https://user-images.githubusercontent.com/6800453/186379269-07a5a3d0-7c83-4db6-98cf-ca62d77b6303.png\" /></a></p>\n\n*<p align=\"center\">A curated list of Australian based apps, software, and providers 🦘🇦🇺</p>*\n\n[⏬ Skip to Content ⏬](#categories)\n\n## Intro [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\nLooking for an Australian alternative to a global product? Start here. We look for a working product, a team operating in Australia and a clear reason someone would choose it for the same task. Small teams and established providers can both qualify.\n\nThe [Extended list](EXTENDED.md) covers useful products with a different fit, including businesses whose Australian connection has changed.\n\n### Browse the directory\nBrowse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E9rD56vzNOtAY4PXrI) on Baserow by [category](https://baserow.io/public/grid/mbRPUypNyUyZKsiG1BE-LkTnxMNqPz0JIZMm-hba5pE), [size](https://baserow.io/public/grid/YR3OQX7-t-qC39dcS2sM2R1uaV9cMO4KYbdQ3A8j6Y4) or [location](https://baserow.io/public/grid/iHkM2zAyKV-ny83njWkAQbQLWUeh5Gj6FzkqZhLZLjg), or see [recently updated entries](https://baserow.io/public/grid/DL-14_85Cd6le5FMEiR9nhKRUvwG7ac58lG6gtR3LzA). You can also browse the [Extended list](https://baserow.io/public/grid/ffGQXQtEfToYZ3jP2lyaZX_oITTEJ3eeDDvmXbJKYp4) and [Archive](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI). Reviewed exports are published here on GitHub and mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie).",
+    "GithubAboutExtended": "<p align=\"center\"><a href=\"https://github.com/adamxweb/awesome-aussie\"><img src=\"https://user-images.githubusercontent.com/6800453/186379269-07a5a3d0-7c83-4db6-98cf-ca62d77b6303.png\" /></a></p>\n\n*<p align=\"center\">The extended curated list of Australian based apps, software, and providers 🦘🇦🇺</p>*\n\n[⏬ Skip to Content ⏬](#categories)\n\n## Intro [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\nThe Extended list covers products and services with an Australian connection that fall outside the [Main list](README.md) criteria. An entry might serve a specialised audience, sell hardware, or have moved its headquarters overseas. The Reason column records the curator’s explanation where one is available.\n\n### Browse the directory\nBrowse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQtEfToYZ3jP2lyaZX_oITTEJ3eeDDvmXbJKYp4), or visit the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E9rD56vzNOtAY4PXrI) and [Archive](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI). Reviewed exports are published here on GitHub and mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie).",
+    "Contributing": "Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also [open a public GitHub issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). A curator reviews each request. Once a curator marks a form request **In review**, it appears in the [form submissions queue](https://baserow.io/public/grid/98UuYbnZNOUIGO-jeRsTUXpyPFplwA9Y6dlqTmaxMxY). You can also [track existing provider submissions](https://baserow.io/public/grid/OuRAljpjbC-tyB_orliU1lvw4CLHWmPJn5hc4iIxygo) by name and review status. See the [contribution guidelines](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md) for the listing criteria.",
+    "Thank You": "Thank you for checking out this project, I hope you found it useful!\n\nThis list was initially compiled by Adam Kostarelas [@AdamXweb](https://github.com/adamxweb) with help from the community.\n\nIf you found this project helpful, consider dropping us a star, and sharing with your network",
+    "LICENSE": "[![Attribution 1.0 International](https://licensebuttons.net/l/by/1.0/88x31.png)](https://github.com/AdamXweb/awesome-aussie/blob/main/LICENSE)\n\n*Licensed under [Creative Commons, CC BY 1.0](https://creativecommons.org/licenses/by/1.0/), © [Adam Kostarelas](https://adam.kostarelas.com) 2022*"
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Fintech",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 2,
+      "name": "Proptech",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 3,
+      "name": "Healthtech",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 4,
+      "name": "Research tools",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 5,
+      "name": "Website builders",
+      "description": "",
+      "parentIds": [
+        6
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Design",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 7,
+      "name": "Design Tools",
+      "description": "",
+      "parentIds": [
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Cyber Security",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 9,
+      "name": "Biotech",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 10,
+      "name": "Blockchain",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 11,
+      "name": "Aerospace",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 12,
+      "name": "Company Culture",
+      "description": "",
+      "parentIds": [
+        27
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Gaming",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 14,
+      "name": "Edtech",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 15,
+      "name": "IoT",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 16,
+      "name": "Job Search",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 17,
+      "name": "Logistics",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 18,
+      "name": "Marketing",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 19,
+      "name": "SaaS",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 20,
+      "name": "People Management",
+      "description": "",
+      "parentIds": [
+        27
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Product Management",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 22,
+      "name": "Recruiting",
+      "description": "",
+      "parentIds": [
+        27
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Robotics",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 24,
+      "name": "VC",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 25,
+      "name": "Women in Tech",
+      "description": "A highlight for founders",
+      "parentIds": []
+    },
+    {
+      "id": 26,
+      "name": "Local Business",
+      "description": "",
+      "parentIds": [
+        47
+      ]
+    },
+    {
+      "id": 27,
+      "name": "HR",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 28,
+      "name": "Engineering",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 29,
+      "name": "Consulting",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 30,
+      "name": "Hardware",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 31,
+      "name": "TBC",
+      "description": "Unknown, needs to be categorised",
+      "parentIds": []
+    },
+    {
+      "id": 32,
+      "name": "Travel",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 33,
+      "name": "Pet",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 34,
+      "name": "Real Estate",
+      "description": "",
+      "parentIds": [
+        2
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Payments",
+      "description": "",
+      "parentIds": [
+        1
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Sharing Economy",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 37,
+      "name": "Marketplace",
+      "description": "",
+      "parentIds": [
+        45
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Insurance",
+      "description": "",
+      "parentIds": [
+        1
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Greentech",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 40,
+      "name": "Business Intelligence",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 41,
+      "name": "Big Data",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 42,
+      "name": "Automotive",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 43,
+      "name": "Artificial Intelligence",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 44,
+      "name": "Developer Tools",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 45,
+      "name": "eCommerce",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 46,
+      "name": "Deal Sites",
+      "description": "",
+      "parentIds": [
+        45
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Other",
+      "description": "Meets a category on the list, however isn't software, a tool or popular service. Lives in a separate list",
+      "parentIds": []
+    },
+    {
+      "id": 48,
+      "name": "Food",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 49,
+      "name": "Productivity",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 50,
+      "name": "Events Services",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 51,
+      "name": "Social",
+      "description": "",
+      "parentIds": []
+    },
+    {
+      "id": 52,
+      "name": "Mobile App",
+      "description": "Only offer a mobile app, no web interface",
+      "parentIds": []
+    },
+    {
+      "id": 53,
+      "name": "Education Course",
+      "description": "Online or in person courses or programs",
+      "parentIds": []
+    },
+    {
+      "id": 54,
+      "name": "Legal",
+      "description": "Legal / Compliance / Governance.",
+      "parentIds": []
+    }
+  ],
+  "providers": [
+    {
+      "id": 1,
+      "name": "Eucalyptus",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://eucalyptus.vc/",
+      "description": "Eucalyptus builds and runs digital healthcare companies",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        3
+      ],
+      "alternativeTo": "",
+      "linkedIn": "https://www.linkedin.com/company/eucalyptusvc/",
+      "crunchbase": "https://www.crunchbase.com/organization/eucalyptus",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 2,
+      "name": "Tability",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.tability.io/",
+      "description": "Tability develops a goal-tracking software designed for OKRs, KPIs, and projects.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        49
+      ],
+      "alternativeTo": "Ally",
+      "linkedIn": "https://www.linkedin.com/company/tability/",
+      "crunchbase": "https://www.crunchbase.com/organization/tability",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 3,
+      "name": "Earlywork",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.earlywork.co/",
+      "description": "The professional social community for the next generation of tech talent",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        16
+      ],
+      "alternativeTo": "Seek",
+      "linkedIn": "https://www.linkedin.com/company/earlyworkcareers/",
+      "crunchbase": "https://www.crunchbase.com/organization/earlywork",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 4,
+      "name": "Soundsmith",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 11,
+      "name": "furnishd",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 12,
+      "name": "Buildpass",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://buildpass.com.au/",
+      "description": "Construction safety software for businesses of all sizes.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        2
+      ],
+      "alternativeTo": "Breadcrumb, HazardCo",
+      "linkedIn": "https://www.linkedin.com/company/buildpass/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3BfP08a7p%2BSHWOfbdaWDTZqA%3D%3D",
+      "crunchbase": "https://www.crunchbase.com/organization/buildpass",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 13,
+      "name": "Safetyculture",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://safetyculture.com/",
+      "description": "Mobile-first operations platform that helps users identify issues and opportunities for businesses",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "",
+      "linkedIn": "https://www.linkedin.com/company/safetyculturehq/",
+      "crunchbase": "https://www.crunchbase.com/organization/safetyculture",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 14,
+      "name": "Dovetail",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://dovetailapp.com/",
+      "description": "Dovetail is cloud-based user research and customer feedback software for the analysis, organization, collaboration and storage of data.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        4
+      ],
+      "alternativeTo": "Productboard",
+      "linkedIn": "https://www.linkedin.com/company/heydovetail/",
+      "crunchbase": "https://www.crunchbase.com/organization/dovetail-app",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 15,
+      "name": "Humanitix",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.humanitix.com/au/",
+      "description": "Humanitix is the humane choice for tickets. We're the first and only not-for-profit ticketing platform that gives 100% of the profit from booking fees to children's charities to create a fairer and more equitable world.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        50
+      ],
+      "alternativeTo": "Eventbrite",
+      "linkedIn": "https://www.linkedin.com/company/humanitix/",
+      "crunchbase": "https://www.crunchbase.com/organization/humanitix",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 16,
+      "name": "Canva",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://canva.com/",
+      "description": "Canva is an online design and publishing platform that provides user friendly design tools for non-designers.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        7
+      ],
+      "alternativeTo": "Adobe, Prezi",
+      "linkedIn": "https://www.linkedin.com/company/canva/",
+      "crunchbase": "https://www.crunchbase.com/organization/canva",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/3",
+      "extendedReason": ""
+    },
+    {
+      "id": 17,
+      "name": "Atlassian",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://atlassian.com/",
+      "description": "Tools for teams, from startup to enterprise: Atlassian provides tools such as Jira, Confluence and Trello",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Monday.com, Asana, Clickup",
+      "linkedIn": "https://www.linkedin.com/company/atlassian/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3BBM7spY%2FxRqaFbYM1pGGRSQ%3D%3D",
+      "crunchbase": "https://www.crunchbase.com/organization/atlassian",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "Moved HQ to the US. Now a Delaware company"
+    },
+    {
+      "id": 20,
+      "name": "Linktree",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://linktr.ee/",
+      "description": "Linktree is a company that provides a platform that makes users' online content more discoverable & easy to manage.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "link in bio",
+      "linkedIn": "https://www.linkedin.com/company/linktree/",
+      "crunchbase": "https://www.crunchbase.com/organization/linktree",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 21,
+      "name": "Up",
+      "placement": "Extended",
+      "previousNames": "Ferocia",
+      "url": "https://up.com.au/",
+      "description": "Up is a digital bank designed to help you organise your money and simplify your life. Join in minutes and pay no monthly fees. - Owned by Bendigo Bank",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Acquired"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Big 4 Banks",
+      "linkedIn": "https://www.linkedin.com/company/upbanking/",
+      "crunchbase": "https://www.crunchbase.com/organization/ferocia",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "More of a financial organisation that happens to have an app, not main focus of list"
+    },
+    {
+      "id": 22,
+      "name": "July",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://july.com/",
+      "description": "Designs Travel gear inc luggage, bags and accessories.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        45
+      ],
+      "alternativeTo": "Big luggage brands",
+      "linkedIn": "https://www.linkedin.com/company/july/",
+      "crunchbase": "https://www.crunchbase.com/organization/july",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "Ecommerce not the focus of main list, great to showcase an aussie brand"
+    },
+    {
+      "id": 23,
+      "name": "Zai",
+      "placement": "Main",
+      "previousNames": "Assembly Payments",
+      "url": "https://www.hellozai.com/",
+      "description": "Collect, refund, disburse & reconcile online payments with API automation to simplify complex payment flows. Pay & get paid instantly for operational efficiency.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        35
+      ],
+      "alternativeTo": "Stripe, Paypal",
+      "linkedIn": "https://www.linkedin.com/company/hellozai/",
+      "crunchbase": "https://www.crunchbase.com/organization/zai-0b91",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 24,
+      "name": "Kolmeo",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://kolmeo.com/",
+      "description": "Kolmeo property management software that brings together owner, tenant and property manager all in one place, securely and in the cloud.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        2
+      ],
+      "alternativeTo": "Bpay, DEFT, Rentalrewards",
+      "linkedIn": "https://www.linkedin.com/company/kolmeo/",
+      "crunchbase": "https://www.crunchbase.com/organization/kolmeo",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 25,
+      "name": "mydeal",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 26,
+      "name": "Little Birdie",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 28,
+      "name": "Pory",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://pory.io/",
+      "description": "Visually create apps, portals, membership websites, internal tools and embeddable listings with Airtable.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        5
+      ],
+      "alternativeTo": "squarespace, wix",
+      "linkedIn": "https://www.linkedin.com/company/poryhq/",
+      "crunchbase": "https://www.crunchbase.com/organization/pory-io",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 29,
+      "name": "Cloutly",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://cloutly.com/",
+      "description": "Cloutly brings all your reviews into one place, helps you collect reviews from multiple sources",
+      "headquarters": [
+        "Gold Coast"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Birdeye",
+      "linkedIn": "https://www.linkedin.com/company/cloutly/",
+      "crunchbase": "https://www.crunchbase.com/organization/cloutly",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 30,
+      "name": "Tashi",
+      "placement": "Main",
+      "previousNames": "Clean travel",
+      "url": "https://tashi.travel/",
+      "description": "Online booking software for accommodation providers and and tour operators. Grow your revenue, boost your bookings and delight your guests. Easy set up,…",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        32
+      ],
+      "alternativeTo": "Cloudbeds, Expedia",
+      "linkedIn": "https://www.linkedin.com/company/meettashi/",
+      "crunchbase": "https://www.crunchbase.com/organization/tashi",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 31,
+      "name": "Compono",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.compono.com/",
+      "description": "Compono is a software company that provides intelligent solutions to hire, develop and engage people, by uniquely harnessing the power of data, science and technology.",
+      "headquarters": [
+        "Brisbane"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        27
+      ],
+      "alternativeTo": "Oracle, Workday",
+      "linkedIn": "https://www.linkedin.com/company/compono/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3B29pQzKdaThe%2BtIxL1n%2FxfQ%3D%3D",
+      "crunchbase": "https://www.crunchbase.com/organization/shortlyster",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 32,
+      "name": "Cultureamp",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.cultureamp.com/",
+      "description": "Employee engagement, performance & development tools and insights you need to build better employee experiences",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        12
+      ],
+      "alternativeTo": "Oracle, Salesforce",
+      "linkedIn": "https://www.linkedin.com/company/cultureamp/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3Bn8KR%2Fw2vQWmH6rb%2BM0%2Fy8w%3D%3D",
+      "crunchbase": "https://www.crunchbase.com/organization/cultureamp",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 33,
+      "name": "Pixeltogether",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://pixeltogether.com/",
+      "description": "Website builder for designers and all visual thinkers. Design responsive websites online and publish live with one click.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        5
+      ],
+      "alternativeTo": "squarespace, wix",
+      "linkedIn": "https://www.linkedin.com/company/pixel_together/",
+      "crunchbase": "https://www.crunchbase.com/organization/pixel-together",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 34,
+      "name": "Judo Bank",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.judo.bank/",
+      "description": "Judo is a lender powered by the latest tech that provides personal services to SMEs",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Big banks",
+      "linkedIn": "https://www.linkedin.com/company/judobank/?lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_all%3B9cX9dRj8Q8W8J2iRadEx7Q%3D%3D",
+      "crunchbase": "https://www.crunchbase.com/organization/judo-capital",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "More of a financial organisation that happens to have an app, not main focus of list"
+    },
+    {
+      "id": 35,
+      "name": "Good Citizens",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.goodcitizens.com.au/",
+      "description": "Sustainable sunglsses",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        26
+      ],
+      "alternativeTo": "Big sunglass brands",
+      "linkedIn": "https://www.linkedin.com/company/good-citizens-official/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "Ecommerce not the focus of main list, great to showcase an aussie brand"
+    },
+    {
+      "id": 36,
+      "name": "Cake",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://cakeequity.com/au/",
+      "description": "Equity management platform. Tools to grow your company and manage equity related matters",
+      "headquarters": [
+        "Brisbane"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Capdesk, Pulley",
+      "linkedIn": "https://www.linkedin.com/company/cake-equity/",
+      "crunchbase": "https://www.crunchbase.com/organization/cake-equity",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 37,
+      "name": "Mr Yum",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 39,
+      "name": "go1",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.go1.com/",
+      "description": "Professional development, wellbeing, and compliance courses - for all employees, at all levels.",
+      "headquarters": [
+        "Brisbane"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        14
+      ],
+      "alternativeTo": "Linkedin, udemy, oracle",
+      "linkedIn": "https://www.linkedin.com/company/go1/",
+      "crunchbase": "https://www.crunchbase.com/organization/go1",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/4",
+      "extendedReason": ""
+    },
+    {
+      "id": 40,
+      "name": "Sauce",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://sauce.app/",
+      "description": "Provides a source of truth for product knowledge. They help product managers to manage features, monitor metrics and align stakeholders directly in Slack.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        21
+      ],
+      "alternativeTo": "zeda.io",
+      "linkedIn": "https://www.linkedin.com/company/sauceapp/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 41,
+      "name": "Omny Studio",
+      "placement": "Extended",
+      "previousNames": "121Cast",
+      "url": "https://omnystudio.com/",
+      "description": "Podcast technology platform helping teams share their content",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Acquired"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Stitcher, Apple, Google, Spotify",
+      "linkedIn": "https://www.linkedin.com/company/121cast/",
+      "crunchbase": "https://www.crunchbase.com/organization/121cast",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/15",
+      "extendedReason": "Acquired by a US based company, Triton Digital"
+    },
+    {
+      "id": 42,
+      "name": "Manager",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.manager.io/",
+      "description": "Accounting software for small business",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Xero",
+      "linkedIn": "",
+      "crunchbase": "https://www.crunchbase.com/organization/manager-2",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 43,
+      "name": "Rounded",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://rounded.com.au/",
+      "description": "Accounting software for freelancers and sole traders.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Xero, MYOB, Intuit Quickbooks",
+      "linkedIn": "https://www.linkedin.com/company/roundedapp/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 44,
+      "name": "Stile Education",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://stileeducation.com/",
+      "description": "Interactive science lessons based on real-world issues. The benefits of your favourite science textbook, workbook, videos, simulations, and assessments combined into a seamless teaching and learning experience.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        14
+      ],
+      "alternativeTo": "Canvas, Edrolo",
+      "linkedIn": "https://www.linkedin.com/company/stileeducation/",
+      "crunchbase": "https://www.crunchbase.com/organization/stile",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/16",
+      "extendedReason": ""
+    },
+    {
+      "id": 45,
+      "name": "Lyssna",
+      "placement": "Main",
+      "previousNames": "UsabilityHub",
+      "url": "https://www.lyssna.com/",
+      "description": "Lyssna is a remote user research platform that takes the guesswork out of design decisions by validating them with real users. The world’s best companies rely on Lyysna to make better design decisions.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        4
+      ],
+      "alternativeTo": "User Testing",
+      "linkedIn": "https://www.linkedin.com/company/usabilityhub/",
+      "crunchbase": "https://www.crunchbase.com/organization/usabilityhub",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/17",
+      "extendedReason": ""
+    },
+    {
+      "id": 46,
+      "name": "Nitro",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://gonitro.com/",
+      "description": "PDF and e-sign tools to create, manage and share documents",
+      "headquarters": [
+        "Moved OS - Aussie born"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Adobe, docusign",
+      "linkedIn": "https://www.linkedin.com/company/go-nitro/",
+      "crunchbase": "https://www.crunchbase.com/organization/nitropdf",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/19",
+      "extendedReason": "HQ has moved Overseas to the US. see #19 to discuss."
+    },
+    {
+      "id": 47,
+      "name": "RedBubble",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://redbubble.com/",
+      "description": "Redbubble is a marketplace of over 750,000 independent artists. They offer print on demand for popular designs.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        37
+      ],
+      "alternativeTo": "society6",
+      "linkedIn": "https://www.linkedin.com/company/redbubble/",
+      "crunchbase": "https://www.crunchbase.com/organization/redbubble",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/20",
+      "extendedReason": ""
+    },
+    {
+      "id": 48,
+      "name": "Envato",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.envato.com/",
+      "description": "The world's leading community for creative assets and creative people,",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        37
+      ],
+      "alternativeTo": "Adobe, Figma, webflow",
+      "linkedIn": "https://www.linkedin.com/company/envato/",
+      "crunchbase": "https://www.crunchbase.com/organization/envato",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/21",
+      "extendedReason": ""
+    },
+    {
+      "id": 50,
+      "name": "Waddle",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 51,
+      "name": "Zip Co",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.linkedin.com/company/zip-co-limited/",
+      "description": "Buy Now, Pay Later (BNPL) provider available at over 90,000 locations",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Afterpay/Block, Paypal",
+      "linkedIn": "https://www.linkedin.com/company/zip-co-limited/",
+      "crunchbase": "https://www.crunchbase.com/organization/zipmoney-payments",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/25",
+      "extendedReason": ""
+    },
+    {
+      "id": 53,
+      "name": "Siteminder",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.siteminder.com/",
+      "description": "Hotel commerce solution for independents and multi-property groups: channel manager, booking engine, website design, insights and hotel apps.\"",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        32
+      ],
+      "alternativeTo": "Cloudbeds, Expedia",
+      "linkedIn": "https://www.linkedin.com/company/siteminder/",
+      "crunchbase": "https://www.crunchbase.com/organization/siteminder",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/27",
+      "extendedReason": ""
+    },
+    {
+      "id": 54,
+      "name": "Whispir",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.whispir.com/en-au/",
+      "description": "Whispir is a cloud platform for automating intelligent, rich communications and enabling smarter, data-driven engagement.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Twilio, Sendinblue",
+      "linkedIn": "https://www.linkedin.com/company/whispir/",
+      "crunchbase": "https://www.crunchbase.com/organization/whispir",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/28",
+      "extendedReason": ""
+    },
+    {
+      "id": 55,
+      "name": "Shippit",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.shippit.com/",
+      "description": "Shippit makes multi-carrier connectivity and carrier allocation simple.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        17
+      ],
+      "alternativeTo": "Sendle, standard postage",
+      "linkedIn": "https://www.linkedin.com/company/shippit/",
+      "crunchbase": "https://www.crunchbase.com/organization/shippt",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/29",
+      "extendedReason": ""
+    },
+    {
+      "id": 56,
+      "name": "Hello Clever",
+      "placement": "Main",
+      "previousNames": "aircrex",
+      "url": "https://helloclever.co/",
+      "description": "Hello Clever is a buy-to-earn ecosystem that offers payments and financial management platforms for individuals and businesses.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Stripe, Paypal",
+      "linkedIn": "https://www.linkedin.com/company/helloclever/",
+      "crunchbase": "https://www.crunchbase.com/organization/aircrex",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/30",
+      "extendedReason": ""
+    },
+    {
+      "id": 57,
+      "name": "Ento",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://ento.com/",
+      "description": "Ento provide end-to-end staff management software for large shift-based workforces",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        27
+      ],
+      "alternativeTo": "UKG, Bamboo, ADP",
+      "linkedIn": "https://www.linkedin.com/company/ento-com/",
+      "crunchbase": "https://www.crunchbase.com/organization/ento",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/31",
+      "extendedReason": ""
+    },
+    {
+      "id": 58,
+      "name": "Weel",
+      "placement": "Main",
+      "previousNames": "divipay",
+      "url": "https://letsweel.com/",
+      "description": "Weel is an all-in-one smart corporate card and spend management platform.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "SAP, payhawk",
+      "linkedIn": "https://www.linkedin.com/company/letsweel/",
+      "crunchbase": "https://www.crunchbase.com/organization/divipay",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/32",
+      "extendedReason": ""
+    },
+    {
+      "id": 59,
+      "name": "Advanced Navigation",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.advancednavigation.com/",
+      "description": "Advanced Navigation specialises in the development of navigation technologies and robotics.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        43
+      ],
+      "alternativeTo": "Inertial Labs",
+      "linkedIn": "https://www.linkedin.com/company/advanced-navigation/",
+      "crunchbase": "https://www.crunchbase.com/organization/advanced-navigation",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/34",
+      "extendedReason": "Focus is on physical sale of products over a platform/SaaS offering. Not available for most consumers"
+    },
+    {
+      "id": 60,
+      "name": "Rezdy",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://rezdy.com/",
+      "description": "An online booking and distribution platform powering the experiences industry.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        50
+      ],
+      "alternativeTo": "Bookinglive, ticketek",
+      "linkedIn": "https://www.linkedin.com/company/rezdy/",
+      "crunchbase": "https://www.crunchbase.com/organization/rezdy",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/35",
+      "extendedReason": ""
+    },
+    {
+      "id": 61,
+      "name": "Marmalade",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.withmarmalade.com.au/",
+      "description": "Marmalade is a world-first invoice payments platform that empowers businesses to take complete control of their cash-flow.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        35
+      ],
+      "alternativeTo": "Bpay",
+      "linkedIn": "https://www.linkedin.com/company/marmalade-group/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/36",
+      "extendedReason": ""
+    },
+    {
+      "id": 62,
+      "name": "Dubber",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.dubber.net/",
+      "description": "A cloud based call recording and voice AI platform.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Avoxi, Calln",
+      "linkedIn": "https://www.linkedin.com/company/dubber/",
+      "crunchbase": "https://www.crunchbase.com/organization/dubber",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/37",
+      "extendedReason": ""
+    },
+    {
+      "id": 63,
+      "name": "Tyro",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.tyro.com/",
+      "description": "Providing tailored payment solutions and value-adding business banking products to Australian businesses. (Provide EFTPOS machines)",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Public Company"
+      ],
+      "categoryIds": [
+        35
+      ],
+      "alternativeTo": "ingenico",
+      "linkedIn": "https://www.linkedin.com/company/tyro-payments/",
+      "crunchbase": "https://www.crunchbase.com/organization/tyro-payments",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/38",
+      "extendedReason": ""
+    },
+    {
+      "id": 64,
+      "name": "Metigy",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 65,
+      "name": "Moneyme",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.moneyme.com.au/",
+      "description": "MoneyMe is a platform providing unsecured personal loans to the tech-savvy, convenience-driven millennial market in Australia.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Judo Bank",
+      "linkedIn": "https://www.linkedin.com/company/moneyme/",
+      "crunchbase": "https://www.crunchbase.com/organization/moneyme",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/40",
+      "extendedReason": "More of a credit facility than an app"
+    },
+    {
+      "id": 66,
+      "name": "Willow",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.willowinc.com/",
+      "description": "Willow is a digital technology company that deploys digital twins for the built world to collect, organize, and analyze data.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        40
+      ],
+      "alternativeTo": "Autodesk Revit",
+      "linkedIn": "https://www.linkedin.com/company/willowinc/",
+      "crunchbase": "https://www.crunchbase.com/organization/willow-inc",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/41",
+      "extendedReason": ""
+    },
+    {
+      "id": 67,
+      "name": "Employment Hero",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://employmenthero.com/",
+      "description": "Employment Hero is a cloud-based platform that helps businesses manage HR, payroll, and employee benefits",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        27
+      ],
+      "alternativeTo": "Workday, paycor",
+      "linkedIn": "https://www.linkedin.com/company/employment-hero/",
+      "crunchbase": "https://www.crunchbase.com/organization/employment-hero",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/42",
+      "extendedReason": ""
+    },
+    {
+      "id": 68,
+      "name": "Airtrack",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 69,
+      "name": "OmniStar",
+      "placement": "Main",
+      "previousNames": "F1 Solutions Australia",
+      "url": "https://www.omnistar.cloud/",
+      "description": "OmniStar is a cloud-based grants, ethics, and research management solution. OmniStar unifies the administration, reporting, and user experience of grants giving/receiving, human and/or animal ethics accountability, and research management lifecycle.",
+      "headquarters": [
+        "Canberra"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        4
+      ],
+      "alternativeTo": "InfoReady, ProposalCentral",
+      "linkedIn": "https://www.linkedin.com/company/omnistar-grants-ethics-and-research-platform/",
+      "crunchbase": "https://www.crunchbase.com/organization/f1-solutions-australia",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/pull/33",
+      "extendedReason": ""
+    },
+    {
+      "id": 70,
+      "name": "Shortcat",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://shortcat.app/",
+      "description": "A keyboard productivity tool for the Mac, to enable you to control your Mac without needing to use the mouse or trackpad.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        49
+      ],
+      "alternativeTo": "using a mouse",
+      "linkedIn": "",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/46",
+      "extendedReason": "Project with single function, limited business information"
+    },
+    {
+      "id": 71,
+      "name": "Timelio",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 72,
+      "name": "Zeller",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.myzeller.com/",
+      "description": "Zeller is a payments and financial services solution for businesses to accept payments, manage their finances, and pay recipients fast.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        35
+      ],
+      "alternativeTo": "Big 4 banks, Square/Block, Ingenico",
+      "linkedIn": "https://www.linkedin.com/company/zeller/",
+      "crunchbase": "https://www.crunchbase.com/organization/zeller",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/48",
+      "extendedReason": ""
+    },
+    {
+      "id": 73,
+      "name": "Swyftx",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://swyftx.com/au/",
+      "description": "Swyftx is the most progressive cryptocurrency trading site to fix several problems similar to conventional cryptocurrency platforms.",
+      "headquarters": [
+        "Brisbane"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Coinbase, Coinspot, FTX",
+      "linkedIn": "https://www.linkedin.com/company/swyftx/",
+      "crunchbase": "https://www.crunchbase.com/organization/swyftx",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/49",
+      "extendedReason": "Cryptocurrency and trading markets not the focus of main list"
+    },
+    {
+      "id": 74,
+      "name": "Airtasker",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.airtasker.com/",
+      "description": "Airtasker is an online and mobile marketplace that connects people and businesses with local community members.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        37
+      ],
+      "alternativeTo": "Hipages",
+      "linkedIn": "https://www.linkedin.com/company/airtasker/",
+      "crunchbase": "https://www.crunchbase.com/organization/airtasker",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/50",
+      "extendedReason": ""
+    },
+    {
+      "id": 75,
+      "name": "Me & U",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.meandu.com/",
+      "description": "A mobile ordering platform that provides a visual menu and tool for table-ordering, pickup, and delivery.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        48
+      ],
+      "alternativeTo": "Uber, Deliveroo, Mr Yum",
+      "linkedIn": "https://www.linkedin.com/company/meandu/",
+      "crunchbase": "https://www.crunchbase.com/organization/me-u",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/51",
+      "extendedReason": ""
+    },
+    {
+      "id": 76,
+      "name": "Hivery",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 77,
+      "name": "Buildkite",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://buildkite.com/",
+      "description": "Buildkite is a platform for running fast, secure, and scalable continuous integration pipelines on your own infrastructure.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        44
+      ],
+      "alternativeTo": "Jenkins, CircleCI, AWS",
+      "linkedIn": "https://www.linkedin.com/company/buildkite/",
+      "crunchbase": "https://www.crunchbase.com/organization/buildkite",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/53",
+      "extendedReason": ""
+    },
+    {
+      "id": 79,
+      "name": "Deputy",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.deputy.com/",
+      "description": "Deputy is an employee management tool, simplifying scheduling, timesheets, tasks and workplace communication.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        27
+      ],
+      "alternativeTo": "Ento, UKG, ADP",
+      "linkedIn": "https://www.linkedin.com/company/deputyapp/",
+      "crunchbase": "https://www.crunchbase.com/organization/deputy",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/55",
+      "extendedReason": ""
+    },
+    {
+      "id": 80,
+      "name": "Moodle",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "http://moodle.com/",
+      "description": "Moodle is a free and open-source software learning platform.",
+      "headquarters": [
+        "Perth"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        14
+      ],
+      "alternativeTo": "Canvas, Blackboard",
+      "linkedIn": "https://www.linkedin.com/company/moodle/",
+      "crunchbase": "https://www.crunchbase.com/organization/moodle",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/56",
+      "extendedReason": ""
+    },
+    {
+      "id": 82,
+      "name": "Fastmail",
+      "placement": "Main",
+      "previousNames": "pobox, listbox, topicbox",
+      "url": "https://www.fastmail.com/",
+      "description": "Email, calendars and contacts done right.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        49
+      ],
+      "alternativeTo": "Gmail, Office365",
+      "linkedIn": "https://www.linkedin.com/company/fastmail/",
+      "crunchbase": "https://www.crunchbase.com/organization/fastmail-fm",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/60",
+      "extendedReason": ""
+    },
+    {
+      "id": 84,
+      "name": "Limepay",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 86,
+      "name": "search.io",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 87,
+      "name": "Thriday",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.thriday.com.au/",
+      "description": "Thriday is an all-in-one business financial management platform.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Xero, Intuit",
+      "linkedIn": "https://www.linkedin.com/company/thriday/",
+      "crunchbase": "https://www.crunchbase.com/organization/thriday",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/65",
+      "extendedReason": ""
+    },
+    {
+      "id": 89,
+      "name": "EntryLevel",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 91,
+      "name": "Hyper Anna",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.hyperanna.com/",
+      "description": "AI-powered data insights meets interactive storytelling in real time.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Acquired"
+      ],
+      "categoryIds": [
+        43
+      ],
+      "alternativeTo": "Tellius, tableau, oracle",
+      "linkedIn": "https://www.linkedin.com/company/alteryx-auto-insights/",
+      "crunchbase": "https://www.crunchbase.com/organization/baraja",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/69",
+      "extendedReason": "Acquired by a US based company, Alteryx"
+    },
+    {
+      "id": 95,
+      "name": "Cascade",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.cascade.app/",
+      "description": "Strategy execution platform that helps organizations make their visions happen, through building their business and departmental plans, right through to tracking and execution of initiatives, team performance and more.",
+      "headquarters": [
+        "Moved OS - Aussie born"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "gtmhub, creately",
+      "linkedIn": "https://www.linkedin.com/company/cascadestrategy/",
+      "crunchbase": "https://www.crunchbase.com/organization/cascade-strategy",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/75",
+      "extendedReason": "HQ has moved Overseas to the US. see #75 to discuss."
+    },
+    {
+      "id": 101,
+      "name": "Frankieone",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.frankieone.com/",
+      "description": "FrankieOne helps banks and fintechs make better decisions using a single API and dashboard to manage KYC, AML and fraud.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        8
+      ],
+      "alternativeTo": "",
+      "linkedIn": "https://www.linkedin.com/company/frankie-financial/",
+      "crunchbase": "https://www.crunchbase.com/organization/FrankieOne",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/81",
+      "extendedReason": ""
+    },
+    {
+      "id": 105,
+      "name": "Saasu",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.saasu.com/",
+      "description": "Web based accounting software for small and medium businesses",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Acquired"
+      ],
+      "categoryIds": [
+        1
+      ],
+      "alternativeTo": "Xero, MYOB, Intuit Quickbooks",
+      "linkedIn": "https://www.linkedin.com/company/saasu/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/86",
+      "extendedReason": "Acquired by https://erly.app/"
+    },
+    {
+      "id": 106,
+      "name": "Sublime Text",
+      "placement": "Main",
+      "previousNames": "Also known as Sublime HQ",
+      "url": "https://www.sublimetext.com/",
+      "description": "A sophisticated text editor for code, markup and prose.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        44
+      ],
+      "alternativeTo": "VS Code, Jetbrain, Atom",
+      "linkedIn": "https://www.linkedin.com/company/sublimehq/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/87",
+      "extendedReason": ""
+    },
+    {
+      "id": 131,
+      "name": "Academy Xi",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 134,
+      "name": "Kynd",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 137,
+      "name": "BeNoisy",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 138,
+      "name": "WhyHive",
+      "placement": "Archive",
+      "previousNames": ""
+    },
+    {
+      "id": 152,
+      "name": "Snapforms",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://snapforms.com.au/",
+      "description": "Secure online forms and workflow automation platform. Enables businesses and teams to collect, manage, and integrate data safely - with strong emphasis on Australian data residency, privacy compliance, and enterprise-grade security.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Established company"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Typeform, Jotform, Google Forms, Microsoft Forms",
+      "linkedIn": "https://www.linkedin.com/company/34691957/",
+      "crunchbase": "https://www.crunchbase.com/organization/snapforms",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 154,
+      "name": "PPSR Security Check",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://ppsrsecuritycheck.com.au/",
+      "description": "Australian online service that provides paid vehicle history reports using PPSR data, covering finance encumbrances, stolen status and written-off records.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        42
+      ],
+      "alternativeTo": "CARFAX",
+      "linkedIn": "https://www.linkedin.com/company/ppsrsecuritycheck",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "Project with single function, limited business information"
+    },
+    {
+      "id": 155,
+      "name": "PropRetire",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://www.propretire.com.au/",
+      "description": "An Australian household's rental properties, loans, income and tax in one place, with the working shown. Accountants, brokers and advisers use it for their clients.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        1,
+        2
+      ],
+      "alternativeTo": "TaxTank, PropertyDirector",
+      "linkedIn": "https://www.linkedin.com/company/propretire-pty-ltd",
+      "crunchbase": "https://www.crunchbase.com/organization/propretire",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "ABN active for less than a year - trial period"
+    },
+    {
+      "id": 156,
+      "name": "Rolly",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://rolly.app/",
+      "description": "Unified business platform providing point-of-sale (POS), online store builder, inventory tracking, and ordering systems for cafes, retail, and service businesses.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        45
+      ],
+      "alternativeTo": "Square, Shopify",
+      "linkedIn": "https://www.linkedin.com/company/rolly-ecom",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "ABN active for less than a year - trial period"
+    },
+    {
+      "id": 158,
+      "name": "AutoReception",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://autoreception.com.au/",
+      "description": "Australian AI receptionist that answers calls 24/7, books appointments and sends call summaries, with local AU numbers and support. Paid plans only.",
+      "headquarters": [
+        "Brisbane"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        43
+      ],
+      "alternativeTo": "Answering services",
+      "linkedIn": "https://www.linkedin.com/company/autoreception/",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "ABN active for less than a year - trial period"
+    },
+    {
+      "id": 159,
+      "name": "Australis",
+      "placement": "Extended",
+      "previousNames": "",
+      "url": "https://australis.io/",
+      "description": "An IDE for non-technical people. Describe a website or app in plain English; it is built on your Mac, Windows or Linux computer, then every page is tested. Private beta; still a little buggy.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        5,
+        43
+      ],
+      "alternativeTo": "Bubble, Lovable, FlutterFlow",
+      "linkedIn": "",
+      "crunchbase": "https://www.crunchbase.com/organization/australis-5989",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": "ABN active for less than a year - trial period"
+    },
+    {
+      "id": 164,
+      "name": "Extrua Dispatch",
+      "placement": "Main",
+      "previousNames": "",
+      "url": "https://www.extrua.com.au/dispatch",
+      "description": "Job management software for Australian service businesses, built cleaning-first: quotes, scheduling, GPS clock-on, invoicing to Xero and a client portal.",
+      "headquarters": [
+        "Sydney"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        19
+      ],
+      "alternativeTo": "Jobber, Housecall Pro",
+      "linkedIn": "https://www.linkedin.com/company/extrua",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    }
+  ],
+  "decisions": [
+    {
+      "providerId": 4,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "The Australian creator platform’s co-founder announced the wind-up in March 2024. No continuation of the listed creator platform was verified.",
+      "sources": [
+        "https://www.linkedin.com/posts/david-hartley-829a9217a_we-have-made-the-difficult-decision-to-wind-activity-7176336704113385473-L9fD",
+        "https://publishednotices.asic.gov.au/browsesearch-notices/notice-details/SOUNDSMITH-PTY-LTD-662807794/e08e6ae5-f869-4819-b85d-f01d700dc946",
+        "https://abr.business.gov.au/ABN/View?id=74662807794"
+      ]
+    },
+    {
+      "providerId": 11,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "Editorial scope. A Melbourne studio sells fixed-fee interior decoration and full-service design delivered by designers. Remote consultations are one way to receive the service.",
+      "sources": [
+        "https://furnishd.com.au/"
+      ]
+    },
+    {
+      "providerId": 25,
+      "date": "2026-12-03",
+      "from": "Extended",
+      "to": "Archive",
+      "reason": "Woolworths confirmed the Australian MyDeal consumer marketplace closed on 30 September 2025. Its technology and seller relationships continue through Woolworths MarketPlus, BIG W Market and Everyday Market.",
+      "sources": [
+        "https://www.woolworthsgroup.com.au/content/dam/wwg/investors/reports/f26/2973609.pdf",
+        "https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2025/2908067.pdf",
+        "https://help.mydeal.com.au/hc/en-us/articles/13865588407823-Customer-Data-Transfer-to-BIG-W-FAQs"
+      ]
+    },
+    {
+      "providerId": 26,
+      "date": "2026-12-03",
+      "from": "Extended",
+      "to": "Archive",
+      "reason": "The Melbourne-origin shopping comparison service announced the end of its consumer product following Cashrewards’ acquisition and attempted relaunch.",
+      "sources": [
+        "https://www.littlebirdie.com.au/",
+        "https://abr.business.gov.au/AbnHistory/View?id=14678978419"
+      ]
+    },
+    {
+      "providerId": 37,
+      "date": "2026-12-03",
+      "from": "Main",
+      "to": "Archive",
+      "reason": "The two businesses completed their merger and publicly chose me&u as the combined brand. Link to the existing me&u record recqylSr4y5N3IyKm.",
+      "sources": [
+        "https://www.meandu.com/blog/better-together"
+      ]
+    },
+    {
+      "providerId": 50,
+      "date": "2026-12-03",
+      "from": "Extended",
+      "to": "Archive",
+      "reason": "Xero disclosed the completed sale to CBA New Digital Businesses on 3 October 2023. CommBank now identifies the Waddle platform as the technology behind its Stream Working Capital offer.",
+      "sources": [
+        "https://www.commbank.com.au/about-us/x15ventures.html",
+        "https://announcements.asx.com.au/asxpdf/20231109/pdf/05x3zx0mk03s49.pdf#page=34"
+      ]
+    },
+    {
+      "providerId": 64,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "The Sydney AI marketing platform’s operator entered liquidation in 2022. No operating successor to the advertised platform was verified.",
+      "sources": [
+        "https://cathropartners.com.au/media-release/liquidators-appointed-for-metigy/",
+        "https://cathropartners.com.au/media-release/cathro-partners-explore-sale-of-metigy/"
+      ]
+    },
+    {
+      "providerId": 68,
+      "date": "2026-12-03",
+      "from": "Main",
+      "to": "Archive",
+      "reason": "Atlassian explicitly says it renamed AirTrack to Assets Data Manager and fully integrated it into Jira Service Management.",
+      "sources": [
+        "https://www.atlassian.com/software/jira/service-management/features/assets-data-manager"
+      ]
+    },
+    {
+      "providerId": 71,
+      "date": "2026-12-03",
+      "from": "Main",
+      "to": "Archive",
+      "reason": "Timelio’s own landing page directs new visitors to Earlypay. It sends existing Timelio clients to an Earlypay-hosted facility login and provides Earlypay contact details.",
+      "sources": [
+        "https://timelio.com.au/",
+        "https://announcements.asx.com.au/asxpdf/20231103/pdf/05wy8y471y4jhp.pdf"
+      ]
+    },
+    {
+      "providerId": 76,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "The Australian operator Red Analytics entered liquidation and its liquidators completed the business and asset sale to US-based Vision Group Retail in January 2025. Curate now runs as Vision Group’s Assortment.AI platform component.",
+      "sources": [
+        "https://wexted-bucket.s3.ap-southeast-2.amazonaws.com/RAN_11_250307_Stat_Report_WXA_1f196fc897.pdf#page=2",
+        "https://visiongroupretail.com/products/curate",
+        "https://www.hivery.com/"
+      ]
+    },
+    {
+      "providerId": 84,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "Spenda identifies Limepay as trading under April. The April homepage directs customers to Spenda and says the business now uses the Spenda brand.",
+      "sources": [
+        "https://spenda.co/blog/spenda-looking-back-at-2024/",
+        "https://meetapril.com/"
+      ]
+    },
+    {
+      "providerId": 86,
+      "date": "2026-12-03",
+      "from": "Extended",
+      "to": "Archive",
+      "reason": "Algolia acquired Search.io and adopted its NeuralSearch technology. The public Search.io product address now redirects to Algolia, which offers the successor search service.",
+      "sources": [
+        "https://www.algolia.com/about/news/algolia-disrupts-market-with-search-io-acquisition-ushering-in-a-new-era-of-search-and-discovery",
+        "https://www.search.io/"
+      ]
+    },
+    {
+      "providerId": 89,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "Sydney-origin EntryLevel merged into HEX in January 2025. HEX incorporated the tech bootcamps, and the EntryLevel app now routes to the HEX app.",
+      "sources": [
+        "https://www.startwithhex.com/blog/hex-x-entry-level-expanding-reach-and-leading-the-future-of-education",
+        "https://app.entrylevel.net/",
+        "https://www.startwithhex.com/",
+        "https://www.entrylevel.net/courses"
+      ]
+    },
+    {
+      "providerId": 131,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "The original Sydney digital-skills provider entered liquidation on 28 July 2026. The liquidators’ work on Pearson courses begun before their appointment was a limited contract completion, and no Academy Xi enrolment relaunch was verified.",
+      "sources": [
+        "https://briferrier.com.au/about-us/current-matters/academy-xi-pty-ltd/",
+        "https://briferrier.com.au/wp-content/uploads/2026/08/academy-xi-statutory-report-to-creditors-211026.pdf#page=46"
+      ]
+    },
+    {
+      "providerId": 134,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "The Australian NDIS marketplace acquired by nib Thrive closed to bookings after 19 March 2026. Its public notice says Kynd services have ended.",
+      "sources": [
+        "https://kynd.com.au/",
+        "https://kynd.com.au/product-update/",
+        "https://www.nib.com.au/media/ndis/nib-thrive-buys-digital-ndis-marketplace-platform-kynd"
+      ]
+    },
+    {
+      "providerId": 137,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "Editorial scope. The Sydney agency sells managed media buying and campaign planning. Its proprietary portal is for agency bookings and reporting.",
+      "sources": [
+        "https://benoisy.com.au/",
+        "https://github.com/AdamXweb/awesome-aussie/issues/125"
+      ]
+    },
+    {
+      "providerId": 138,
+      "date": "2026-12-03",
+      "from": null,
+      "to": "Archive",
+      "reason": "The Melbourne-origin data-analysis app’s founders scheduled shutdown and customer subscription cancellation for 28 April 2025. The official homepage confirms closure.",
+      "sources": [
+        "https://www.whyhive.com/blog/shutting-down",
+        "https://www.whyhive.com/"
+      ]
+    }
+  ]
+}
