@@ -252,4 +252,4 @@ If you found this project helpful, consider dropping us a star, and sharing with
 
 [![Attribution 1.0 International](https://licensebuttons.net/l/by/1.0/88x31.png)](https://github.com/AdamXweb/awesome-aussie/blob/main/LICENSE)
 
-*Licensed under [Creative Commons, CC BY 1.0](https://creativecommons.org/licenses/by/1.0/), © [Adam Kostarelas](https://adam.kostarelas.com) 2022*
+*Licensed under [Creative Commons, CC BY 1.0](https://creativecommons.org/licenses/by/1.0/), © [Adam Kostarelas](https://adam.kostarelas.com) 2022–2026*

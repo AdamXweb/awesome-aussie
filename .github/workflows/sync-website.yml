@@ -29,12 +29,12 @@ jobs:
       pages: write
     steps:
       - name: Check out the latest approved data
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
           path: source
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: source/.nvmrc
           package-manager-cache: false
@@ -44,7 +44,7 @@ jobs:
           node scripts/build-directory.mjs
           git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
       - name: Check out the website
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
           path: site
