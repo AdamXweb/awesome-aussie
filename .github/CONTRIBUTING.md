@@ -2,9 +2,11 @@
 
 ## Suggest a listing or correction
 
-Use the [GitHub issue forms](https://github.com/AdamXweb/awesome-aussie/issues/new/choose) for an addition, amendment or removal. Search the current lists, archive and open issues first. Submit one change per issue and disclose any affiliation with the provider. GitHub issues are public.
+Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also use the [public GitHub issue forms](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). Search the lists, archive and open issues first. Submit one change at a time and disclose any affiliation.
 
 Include the official product URL, a short factual description and a source for the Australian connection. For a rebrand, move, acquisition or closure, link a dated announcement or another reliable source and identify which product it covers. Add verified LinkedIn, Crunchbase or social links when available.
+
+Curators check the listing name before marking a form request **In review**. Its queue entry shows the listing name, request type and review status. The submission text, evidence as submitted, affiliation and curator notes stay in the inbox. Curators can cite verified public evidence in the final decision.
 
 ## Where a listing belongs
 
@@ -15,6 +17,6 @@ Include the official product URL, a short factual description and a source for t
 
 ## How a review reaches the website
 
-Curators review evidence and edit the Baserow record. For a placement change, record the new status, public decision reason, evidence URL and review date. Use Notes for private review context. The export opens a GitHub pull request with the public records and generated lists. Readers can inspect the diff before a maintainer merges it. The website and SQLite download use the merged directory.
+Curators review evidence and edit the Baserow record. For a placement change, record the new status, public decision reason, evidence URL and review date. Use Notes for private review context. An approved status makes the record eligible for its Baserow browsing view immediately. The export opens a GitHub pull request with the public records and generated lists. Readers can inspect the diff before a maintainer merges it. The website and SQLite download use the merged directory.
 
 Use a pull request for publishing code and documentation changes. Changes to an entry start with its Baserow record so the next export carries them forward. Follow the [Contributor Covenant](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CODE_OF_CONDUCT.md).

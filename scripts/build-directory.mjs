@@ -20,7 +20,7 @@ function link(label, value) {
 function table(headings, rows) {
   return [headings, headings.map(() => '---'), ...rows].map(row => '| ' + row.join(' | ') + ' |').join('\n');
 }
-const lists = "[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)";
+const lists = "[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)";
 
 function providerPage(data, placement) {
   const extended = placement === 'Extended';

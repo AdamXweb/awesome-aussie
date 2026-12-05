@@ -12,7 +12,7 @@ The [Extended list](EXTENDED.md) covers useful products with a different fit, in
 ### Mirrors
 The data is available here on GitHub, mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie), and maintained in Baserow.
 
-[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
+[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
 ### Categories
 
@@ -238,7 +238,7 @@ The data is available here on GitHub, mirrored to [Codeberg](https://codeberg.or
 
 ### Contributing
 
-*Thanks for visiting! If you have suggestions, then you could [open an addition request](https://github.com/AdamXweb/awesome-aussie/issues/new?template=addition.yml), [open an issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose), or [submit a PR](https://github.com/AdamXweb/awesome-aussie/pull/new/main), see: [`CONTRIBUTING.md`](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md). Contributions are welcome, and always much appreciated* ☺️
+Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) to suggest a provider or game, correct a listing or request a removal. No account is needed. You can also [open a public GitHub issue](https://github.com/AdamXweb/awesome-aussie/issues/new/choose). A curator reviews each request. See the [contribution guidelines](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CONTRIBUTING.md) for the listing criteria.
 
 ### Thank You
 
