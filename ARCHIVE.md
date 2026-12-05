@@ -2,6 +2,8 @@
 
 [Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
+[Browse the live archive on Baserow](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI)
+
 | Provider | Reviewed on | Decision | Evidence |
 | --- | --- | --- | --- |
 | Academy Xi | 2026-12-03 | The original Sydney digital-skills provider entered liquidation on 28 July 2026. The liquidators’ work on Pearson courses begun before their appointment was a limited contract completion, and no Academy Xi enrolment relaunch was verified. | [Source 1](https://briferrier.com.au/about-us/current-matters/academy-xi-pty-ltd/), [Source 2](https://briferrier.com.au/wp-content/uploads/2026/08/academy-xi-statutory-report-to-creditors-211026.pdf#page=46) |

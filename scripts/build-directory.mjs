@@ -54,7 +54,9 @@ export function renderDirectory(data) {
   });
   return {
     'README.md': providerPage(data, 'Main'), 'EXTENDED.md': providerPage(data, 'Extended'),
-    'ARCHIVE.md': ['# Archived providers', lists, table(['Provider', 'Reviewed on', 'Decision', 'Evidence'], archiveRows)].join('\n\n') + '\n',
+    'ARCHIVE.md': ['# Archived providers', lists,
+      '[Browse the live archive on Baserow](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI)',
+      table(['Provider', 'Reviewed on', 'Decision', 'Evidence'], archiveRows)].join('\n\n') + '\n',
   };
 }
 

@@ -6,6 +6,8 @@ Use the [Baserow submission form](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqd
 
 Include the official product URL, a short factual description and a source for the Australian connection. For a rebrand, move, acquisition or closure, link a dated announcement or another reliable source and identify which product it covers. Add verified LinkedIn, Crunchbase or social links when available.
 
+You can [track provider submissions](https://baserow.io/public/grid/OuRAljpjbC-tyB_orliU1lvw4CLHWmPJn5hc4iIxygo) by name and review status.
+
 Curators check the listing name before marking a form request **In review**. Its queue entry shows the listing name, request type and review status. The submission text, evidence as submitted, affiliation and curator notes stay in the inbox. Curators can cite verified public evidence in the final decision.
 
 ## Where a listing belongs
