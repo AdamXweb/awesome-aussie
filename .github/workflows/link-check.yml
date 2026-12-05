@@ -1,0 +1,56 @@
+name: Weekly link and schema check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays 02:00 UTC (midday in Sydney), off-peak for the small sites the lists link to.
+    - cron: "0 2 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    concurrency: link-check
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Check published links and update the tracker issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-links.mjs --issue --report link-check-report.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: link-check-report
+          path: link-check-report.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Confirm the Baserow fields the export and inbox sync read
+        env:
+          BASEROW_API_TOKEN: ${{ secrets.BASEROW_READ_TOKEN }}
+          BASEROW_ISSUES_TOKEN: ${{ secrets.BASEROW_ISSUES_TOKEN }}
+        run: node scripts/check-schema.mjs

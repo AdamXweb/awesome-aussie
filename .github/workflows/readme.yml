@@ -1,69 +1,71 @@
-# Rebuilds README.md and EXTENDED.md from Airtable and opens a PR with the result
-
 name: Rebuild awesome aussie README.md
 
 on:
   push:
-    branches: "main"
-  workflow_dispatch: # Manual dispatch
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
   schedule:
-    # Daily at midnight utc
     - cron: "0 0 * * *"
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Test and rebuild from the committed public snapshot
+        run: |
+          node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs
+          node scripts/build-directory.mjs
+          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: awesome-aussie-sqlite
+          path: dist/awesome-aussie.sqlite
+          if-no-files-found: error
+
+  export:
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == github.event.repository.default_branch
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: baserow-publish
     permissions:
-      # create-pull-request pushes the update branch and opens the PR
       contents: write
       pull-requests: write
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
-          # create-pull-request authenticates with its own token input;
-          # don't leave credentials in the checkout.
           persist-credentials: false
-      - name: Setup pnpm
-        uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
-      - name: Setup Node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
-          cache: pnpm
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
-      - name: Build README from Airtable
-        run: pnpm run readme
+          package-manager-cache: false
+      - name: Export approved public records
         env:
-          AIRTABLE_API_KEY: ${{secrets.AIRTABLE_API_KEY}}
-          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
-      - name: Build EXTENDED list from Airtable
-        run: pnpm run extended
-        env:
-          AIRTABLE_API_KEY: ${{secrets.AIRTABLE_API_KEY}}
-          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
-
-      # Remove unwanted items
-      - name: Removing installed dependencies and committing changes
-        run: |
-          rm -rf node_modules
-          git config user.name "AdamXbot"
-          git config user.email 'adamxbot@users.noreply.github.com'
-          git add .
-          msg="rebuilding readme from airtable for $(date)"
-          git commit -m "$msg"
-      # Create pull request of changes to main branch
-      - name: Create Pull Request
+          BASEROW_API_TOKEN: ${{ secrets.BASEROW_READ_TOKEN }}
+        run: node scripts/export-directory.mjs
+      - run: node scripts/build-directory.mjs
+      - name: Open or refresh the directory review PR
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
-          branch: airtable-updates/patch
+          branch: baserow-updates/directory
           delete-branch: true
-          title: '[BUILD] Daily update readme from Airtable workflow'
-          base: main
-          author: AdamXbot <adamxbot@users.noreply.github.com>
-          reviewers: AdamXweb
+          title: Review approved Baserow directory changes
+          commit-message: Refresh approved directory records and generated lists
+          body: Review the public snapshot, evidence, and generated lists before merging.
+          add-paths: |
+            data/directory.json
+            README.md
+            EXTENDED.md
+            ARCHIVE.md

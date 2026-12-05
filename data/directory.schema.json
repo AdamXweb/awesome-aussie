@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Awesome Aussie approved public directory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "statusCounts", "blocks", "categories", "providers", "decisions"],
+  "properties": {
+    "version": { "const": 1 },
+    "statusCounts": {
+      "type": "object", "additionalProperties": false, "required": ["providers"],
+      "properties": { "providers": { "$ref": "#/$defs/counts" } }
+    },
+    "blocks": {
+      "type": "object", "additionalProperties": false,
+      "required": ["GithubAbout", "GithubAboutExtended", "Contributing", "Thank You", "LICENSE"],
+      "properties": {
+        "GithubAbout": { "type": "string" }, "GithubAboutExtended": { "type": "string" },
+        "Contributing": { "type": "string" }, "Thank You": { "type": "string" }, "LICENSE": { "type": "string" }
+      }
+    },
+    "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
+    "providers": { "type": "array", "items": { "$ref": "#/$defs/provider" } },
+    "decisions": { "type": "array", "items": { "$ref": "#/$defs/decision" } }
+  },
+  "$defs": {
+    "id": { "type": "integer", "minimum": 1 },
+    "ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+    "strings": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "link": { "anyOf": [{ "const": "" }, { "$ref": "#/$defs/url" }] },
+    "placement": { "enum": ["Main", "Extended", "Archive"] },
+    "category": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "description", "parentIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }, "parentIds": { "$ref": "#/$defs/ids" }
+      }
+    },
+    "provider": {
+      "type": "object", "additionalProperties": false, "required": ["id", "name", "placement", "previousNames"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1 }, "placement": { "$ref": "#/$defs/placement" },
+        "previousNames": { "type": "string" }, "url": { "$ref": "#/$defs/link" }, "description": { "type": "string" },
+        "headquarters": { "$ref": "#/$defs/strings" }, "size": { "$ref": "#/$defs/strings" }, "categoryIds": { "$ref": "#/$defs/ids" },
+        "alternativeTo": { "type": "string" }, "linkedIn": { "$ref": "#/$defs/link" }, "crunchbase": { "$ref": "#/$defs/link" },
+        "companyType": { "type": "string" }, "startDate": { "type": "string" }, "issueUrl": { "$ref": "#/$defs/link" },
+        "extendedReason": { "type": "string" }
+      },
+      "if": { "properties": { "placement": { "const": "Archive" } } },
+      "then": { "maxProperties": 4 },
+      "else": { "required": ["url", "description", "headquarters", "size", "categoryIds", "alternativeTo", "linkedIn", "crunchbase", "companyType", "startDate", "issueUrl", "extendedReason"] }
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false, "required": ["providerId", "date", "from", "to", "reason", "sources"],
+      "properties": {
+        "providerId": { "$ref": "#/$defs/id" }, "date": { "type": "string", "format": "date" },
+        "from": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/placement" }] }, "to": { "$ref": "#/$defs/placement" },
+        "reason": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/url" }, "minItems": 1, "uniqueItems": true }
+      }
+    }
+  }
+}
