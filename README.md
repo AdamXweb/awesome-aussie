@@ -12,7 +12,7 @@ The [Extended list](EXTENDED.md) covers useful products with a different fit, in
 ### Mirrors
 The data is available here on GitHub, mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie), and maintained in Baserow.
 
-[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
+[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
 ### Categories
 

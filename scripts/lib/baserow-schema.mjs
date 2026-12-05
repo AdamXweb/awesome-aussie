@@ -15,12 +15,20 @@ export const schema = {
       'Alternative to': text, LinkedIn: text, crunchbase: text, 'Company Type': text, 'Start date': text,
       'Github Issue URL': text, 'Reason in Extended List': text, 'Also / Previously known as': text,
       'Public decision reason': text, 'Reviewed on': text, 'Public evidence URL': text,
-      Status: select(['Active - Awesome List', 'Active - Extended List', 'Archived']),
+      Status: select(['Active - Awesome List', 'Active - Extended List', 'Active - Game Developer List', 'Archived']),
     },
   },
   categories: {
     label: 'Categories', env: 'BASEROW_CATEGORIES_TABLE_ID', defaultId: 1061297,
     fields: { Category: text, Description: text, 'Parent Category': links },
+  },
+  games: {
+    label: 'Games', env: 'BASEROW_GAMES_TABLE_ID', defaultId: 1061298,
+    fields: {
+      Game: text, 'Game Description': text, 'Game Website': text, 'Steam Link': text,
+      Genre: list, Platforms: list, 'Game Developer': links,
+      Status: select(['Active - Game list']),
+    },
   },
   blocks: {
     label: 'README blocks', env: 'BASEROW_README_TABLE_ID', defaultId: 1061300,

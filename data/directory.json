@@ -10,6 +10,11 @@
       "Checking category and validity": 17,
       "Rejected": 4,
       "Submitted": 20
+    },
+    "games": {
+      "(blank)": 4,
+      "Active - Game list": 1,
+      "Submitted": 54
     }
   },
   "blocks": {
@@ -1983,6 +1988,126 @@
       "extendedReason": ""
     },
     {
+      "id": 108,
+      "name": "Ghost Pattern",
+      "placement": "Game developer",
+      "previousNames": "",
+      "url": "https://ghostpattern.net/",
+      "description": "",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        13
+      ],
+      "alternativeTo": "",
+      "linkedIn": "",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 109,
+      "name": "Effort Star",
+      "placement": "Game developer",
+      "previousNames": "",
+      "url": "https://effortstar.games/",
+      "description": "Effort Star is a brand new indie game company with something to prove.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        13
+      ],
+      "alternativeTo": "",
+      "linkedIn": "",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 110,
+      "name": "Playside",
+      "placement": "Game developer",
+      "previousNames": "",
+      "url": "https://www.playsidestudios.com/",
+      "description": "PlaySide Studios is a world renown video game developer located in Melbourne, Australia. Developing titles for world class studios such as Disney & Warner Bros.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Scaleup"
+      ],
+      "categoryIds": [
+        13
+      ],
+      "alternativeTo": "",
+      "linkedIn": "",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 111,
+      "name": "Team Cherry",
+      "placement": "Game developer",
+      "previousNames": "",
+      "url": "https://www.teamcherry.com.au/",
+      "description": "",
+      "headquarters": [
+        "Adelaide"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        13
+      ],
+      "alternativeTo": "",
+      "linkedIn": "",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "",
+      "extendedReason": ""
+    },
+    {
+      "id": 112,
+      "name": "Robot Circus",
+      "placement": "Game developer",
+      "previousNames": "",
+      "url": "https://www.robot-circus.com/",
+      "description": "A passionate creative team, with a wealth of experience in games development. We love gaming and story-telling, and the spaces that exist between. We’ve joined forces to focus on innovation and creating fantastic new experiences for exciting new technology.",
+      "headquarters": [
+        "Melbourne"
+      ],
+      "size": [
+        "Startup"
+      ],
+      "categoryIds": [
+        13
+      ],
+      "alternativeTo": "",
+      "linkedIn": "",
+      "crunchbase": "",
+      "companyType": "",
+      "startDate": "",
+      "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/91",
+      "extendedReason": ""
+    },
+    {
       "id": 131,
       "name": "Academy Xi",
       "placement": "Archive",
@@ -2175,6 +2300,27 @@
       "startDate": "",
       "issueUrl": "",
       "extendedReason": ""
+    }
+  ],
+  "games": [
+    {
+      "id": 55,
+      "title": "Enter the Chronosphere",
+      "description": "Enjoy 82 hilarious mini-games as you attempt to collect all the charmingly dumb characters for your train station, achieve high scores and unlock the famous music video that started it all.",
+      "url": "",
+      "steamUrl": "https://store.steampowered.com/app/1969810/Enter_the_Chronosphere/",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Indie",
+        "RPG"
+      ],
+      "platforms": [
+        "PC"
+      ],
+      "developerIds": [
+        109
+      ]
     }
   ],
   "decisions": [

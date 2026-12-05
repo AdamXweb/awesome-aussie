@@ -5,10 +5,10 @@ import { pathToFileURL } from 'node:url';
 import { baserowRows } from './lib/directory-api.mjs';
 import { checkSchema } from './lib/baserow-schema.mjs';
 
-const tables = { providers: 1061296, categories: 1061297, blocks: 1061300 };
+const tables = { providers: 1061296, categories: 1061297, games: 1061298, blocks: 1061300 };
 const placements = new Map([
   ['Active - Awesome List', 'Main'], ['Active - Extended List', 'Extended'],
-  ['Archived', 'Archive'],
+  ['Active - Game Developer List', 'Game developer'], ['Archived', 'Archive'],
 ]);
 const blockNames = ['GithubAbout', 'GithubAboutExtended', 'Contributing', 'Thank You', 'LICENSE'];
 const string = value => typeof value === 'string' ? value.trim() : '';
@@ -92,28 +92,40 @@ export function projectDirectory(raw, previous) {
   const categories = raw.categories.map(row => ({ id: row.id, name: string(row.Category), description: string(row.Description), parentIds: ids(row['Parent Category']) })).sort(byId);
   const categoryIds = new Set(categories.map(row => row.id));
   if (categories.some(row => !row.name || row.parentIds.some(id => !categoryIds.has(id)))) throw new Error('Invalid category or parent.');
-  const publishedPlacements = new Set(placements.values());
-  const previousProviders = new Map(previous?.providers
-    .filter(item => publishedPlacements.has(item.placement))
-    .map(item => [item.id, item]));
+  const previousProviders = new Map(previous?.providers.map(item => [item.id, item]));
   const decisions = [];
   const providers = [];
   for (const row of [...raw.providers].sort(byId)) {
     const prior = previousProviders.get(row.id);
     const history = previous?.decisions.filter(item => item.providerId === row.id) ?? [];
     const placement = placements.get(choice(row.Status));
-    if (!placement && !prior) continue;
     if (placement) {
       decisionFor(row, placement, prior, history);
       providers.push(projectProvider(row, placement));
-    } else {
+    } else if (prior) {
       // An unapproved revision cannot withdraw the last published record.
       providers.push(prior);
     }
     decisions.push(...history);
   }
   if (providers.some(row => row.categoryIds?.some(id => !categoryIds.has(id)))) throw new Error('Published provider has an unknown category.');
-  return { version: 1, statusCounts: { providers: statusCounts(raw.providers) }, blocks, categories, providers, decisions };
+  const publicProviders = new Set(providers.map(row => row.id));
+  const previousGames = new Map(previous?.games?.map(item => [item.id, item]));
+  const games = [];
+  for (const row of [...raw.games].sort(byId)) {
+    if (choice(row.Status) === 'Active - Game list') {
+      if (!string(row.Game)) throw new Error(`Missing title on approved game ${row.id}.`);
+      games.push({
+        id: row.id, title: string(row.Game), description: string(row['Game Description']),
+        url: publicUrl(row['Game Website']), steamUrl: publicUrl(row['Steam Link']),
+        genres: choices(row.Genre), platforms: choices(row.Platforms),
+        developerIds: ids(row['Game Developer']).filter(id => publicProviders.has(id)),
+      });
+    } else if (previousGames.has(row.id) && !['Archived', 'Rejected'].includes(choice(row.Status))) {
+      games.push(previousGames.get(row.id));
+    }
+  }
+  return { version: 1, statusCounts: { providers: statusCounts(raw.providers), games: statusCounts(raw.games) }, blocks, categories, providers, games, decisions };
 }
 
 async function main() {
@@ -137,7 +149,7 @@ async function main() {
     await writeFile(temp, JSON.stringify(snapshot, null, 2) + '\n', { flag: 'wx' });
     await rename(temp, values.output);
   } finally { await rm(temp, { force: true }); }
-  console.log(`Exported ${snapshot.providers.length} providers and ${snapshot.decisions.length} public decisions.`);
+  console.log(`Exported ${snapshot.providers.length} approved providers, ${snapshot.games.length} games and ${snapshot.decisions.length} public decisions.`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
