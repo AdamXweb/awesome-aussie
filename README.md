@@ -12,7 +12,7 @@ The [Extended list](EXTENDED.md) covers useful products with a different fit, in
 ### Browse the directory
 Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E9rD56vzNOtAY4PXrI) on Baserow by [category](https://baserow.io/public/grid/mbRPUypNyUyZKsiG1BE-LkTnxMNqPz0JIZMm-hba5pE), [size](https://baserow.io/public/grid/YR3OQX7-t-qC39dcS2sM2R1uaV9cMO4KYbdQ3A8j6Y4) or [location](https://baserow.io/public/grid/iHkM2zAyKV-ny83njWkAQbQLWUeh5Gj6FzkqZhLZLjg), or see [recently updated entries](https://baserow.io/public/grid/DL-14_85Cd6le5FMEiR9nhKRUvwG7ac58lG6gtR3LzA). You can also browse the [Extended list](https://baserow.io/public/grid/ffGQXQtEfToYZ3jP2lyaZX_oITTEJ3eeDDvmXbJKYp4) and [Archive](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI). Reviewed exports are published here on GitHub and mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie).
 
-[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
+[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
 ### Categories
 

@@ -25,17 +25,17 @@ test('schema check accepts the expected tables and names every mismatch', async 
   const request = async (path, params, options) => { paths.push([path, options?.tokenName]); return fieldsFor(Object.values(schema).find(s => path.includes(`/${s.defaultId}/`))); };
   await checkSchema(['providers', 'issues'], { request });
   assert.deepEqual(paths, [['/api/database/fields/table/1061296/', undefined], ['/api/database/fields/table/1061299/', 'BASEROW_ISSUES_TOKEN']]);
-  await assert.rejects(checkSchema(['blocks'], { request: async () => [] }), /README blocks: missing field "Name"\./);
+  await assert.rejects(checkSchema(['games'], { request: async () => [] }), /Games: missing field "Game"\./);
 });
 
 const directory = {
   providers: [
     { id: 1, name: 'Wombat', placement: 'Main', url: 'https://wombat.example/' },
     { id: 2, name: 'Echidna', placement: 'Extended', url: 'https://gone.example/' },
-    { id: 4, name: 'Store', placement: 'Extended', url: 'https://store.example/app/1' },
     { id: 3, name: 'Former', placement: 'Archive' },
   ],
-  decisions: [{ providerId: 3, date: '2026-12-03', sources: ['https://news.example/closure', 'https://wombat.example/'] }],
+  games: [{ id: 1, title: 'Marble', url: 'https://wombat.example/', steamUrl: 'https://store.example/app/1' }],
+  decisions: [{ providerId: 3, date: '2026-12-03', sources: ['https://news.example/closure'] }],
 };
 
 test('link check covers published links once and classifies each result', async t => {
@@ -63,7 +63,7 @@ test('link check covers published links once and classifies each result', async 
   assert.equal(siteDomain('https://www.withmarmalade.com.au/'), 'withmarmalade.com.au');
   const markdown = reportMarkdown(report);
   assert.match(markdown, /\| https:\/\/gone\.example\/ \| HTTP 404 \| Echidna \(Extended website\) \|/);
-  assert.match(markdown, /Wombat \(Main website\)<br>Former \(evidence, 2026-12-03\)/);
+  assert.match(markdown, /Wombat \(Main website\)<br>Marble \(game website\)/);
 });
 
 test('tracker issue opens while links need review and closes once they are fixed', async t => {

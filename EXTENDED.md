@@ -10,7 +10,7 @@ The Extended list covers products and services with an Australian connection tha
 ### Browse the directory
 Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQtEfToYZ3jP2lyaZX_oITTEJ3eeDDvmXbJKYp4), or visit the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E9rD56vzNOtAY4PXrI) and [Archive](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI). Reviewed exports are published here on GitHub and mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie).
 
-[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
+[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
 ### Categories
 

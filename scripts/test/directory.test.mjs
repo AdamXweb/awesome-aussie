@@ -11,23 +11,19 @@ const raw = {
   providers: [
     { id: 12, Provider: 'Wombat | Software', Status: { value: 'Active - Extended List' }, HQ: [{ value: 'Sydney' }], Categories: [{ id: 1 }, { id: 2 }], URL: 'https://example.org/a_(b)', 'Reason in Extended List': 'Shipping <tools>.\nAnother line.', Notes: 'private-note' },
     { id: 14, Provider: 'Unannounced', Status: { value: 'Submitted' }, URL: 'https://private.example.org', 'Association Disclosure': 'private-association' },
-    { id: 19, Provider: 'Unreleased studio', Status: { value: 'Active - Game Developer List' } },
     { id: 21, Provider: 'Former provider', Status: { value: 'Archived' }, URL: 'https://retired.example.org', 'Public decision reason': 'Product closed.', 'Public evidence URL': 'https://example.org/closure', 'Reviewed on': '2026-12-03' },
   ],
   categories: [{ id: 1, Category: 'Shipping' }, { id: 2, Category: 'Other' }],
   blocks: ['GithubAbout', 'GithubAboutExtended', 'Thank You', 'Contributing', 'LICENSE', 'Internal'].map((Name, index) => ({ Name, id: index + 1, Notes: Name === 'Internal' ? 'private-block' : Name })),
+  games: [{ id: 2, Game: 'Marble', Status: { value: 'Active - Game list' }, 'Game Website': 'javascript:alert(1)', 'Game Developer': [{ id: 12 }, { id: 14 }] }],
 };
 
 test('only approved public fields, identities and valid links survive export', () => {
   const snapshot = projectDirectory(raw);
-  assert.deepEqual(snapshot.providers.map(row => row.id), [12, 21]);
-  const oldSnapshot = structuredClone(snapshot);
-  oldSnapshot.providers.push({ id: 19, name: 'Unreleased studio', placement: 'Game developer' });
-  assert.deepEqual(projectDirectory(raw, oldSnapshot), snapshot);
+  assert.deepEqual(snapshot.games[0].developerIds, [12]);
   assert.equal(snapshot.statusCounts.providers.Submitted, 1);
-  assert.doesNotMatch(JSON.stringify(snapshot), /private-|private\.example|retired\.example|javascript:|Unannounced|Unreleased studio/);
+  assert.doesNotMatch(JSON.stringify(snapshot), /private-|private\.example|retired\.example|javascript:|Unannounced/);
   const pages = renderDirectory(snapshot);
-  assert.deepEqual(Object.keys(pages).sort(), ['ARCHIVE.md', 'EXTENDED.md', 'README.md']);
   const extended = pages['EXTENDED.md'];
   assert.equal(extended.split('Wombat \\| Software').length - 1, 2);
   assert.match(extended, /\| Alternative to \| Reason \|/);
@@ -35,6 +31,19 @@ test('only approved public fields, identities and valid links survive export', (
   assert.match(extended, /a_%28b%29/);
   assert.match(pages['ARCHIVE.md'], /2026-12-03/);
   assert.match(pages['ARCHIVE.md'], /https:\/\/example.org\/closure/);
+});
+
+test('first games export upgrades the provider-only snapshot and keeps its published history', () => {
+  const previous = projectDirectory(raw);
+  delete previous.games;
+  delete previous.statusCounts.games;
+  previous.decisions[0].sources.push('https://example.org/second');
+  const next = projectDirectory(raw, previous);
+  assert.deepEqual(next.providers, previous.providers);
+  assert.deepEqual(next.decisions, previous.decisions);
+  assert.deepEqual(next.games.map(game => game.title), ['Marble']);
+  assert.deepEqual(next.statusCounts.games, { 'Active - Game list': 1 });
+  assert.match(renderDirectory(previous)['GAMES.md'], /# Australian games/);
 });
 
 test('pending revisions retain prior approval, and archive records need evidence', () => {
@@ -55,7 +64,7 @@ test('pending revisions retain prior approval, and archive records need evidence
   next.providers[0]['Reviewed on'] = '2026-12-03';
   assert.equal(projectDirectory(next, previous).decisions[0].from, 'Extended');
   assert.throws(() => projectDirectory({ ...raw, providers: raw.providers.slice(1) }, previous), /disappeared/);
-  assert.throws(() => projectDirectory({ ...raw, providers: [...raw.providers, ...raw.providers] }, previous), /duplicate/);
+  assert.throws(() => projectDirectory({ ...raw, games: [...raw.games, ...raw.games] }, previous), /duplicate/);
 });
 
 test('SQLite is reproducible and relationally complete', async () => {
@@ -68,7 +77,7 @@ test('SQLite is reproducible and relationally complete', async () => {
     try {
       assert.equal(db.prepare('SELECT count(*) AS n FROM providers').get().n, 2);
       assert.equal(db.prepare('SELECT count(*) AS n FROM provider_categories').get().n, 2);
-      assert.deepEqual(db.prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name GLOB 'game*'").all(), []);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM game_developers').get().n, 1);
       assert.equal(db.prepare('SELECT count(*) AS n FROM decision_sources').get().n, 1);
       assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(), []);
     } finally { db.close(); }

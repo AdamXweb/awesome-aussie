@@ -27,7 +27,7 @@ jobs:
         run: |
           node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs
           node scripts/build-directory.mjs
-          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
+          git diff --exit-code -- README.md EXTENDED.md GAMES.md ARCHIVE.md
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: awesome-aussie-sqlite
@@ -68,4 +68,5 @@ jobs:
             data/directory.json
             README.md
             EXTENDED.md
+            GAMES.md
             ARCHIVE.md

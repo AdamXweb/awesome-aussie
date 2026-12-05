@@ -20,7 +20,7 @@ function link(label, value) {
 function table(headings, rows) {
   return [headings, headings.map(() => '---'), ...rows].map(row => '| ' + row.join(' | ') + ' |').join('\n');
 }
-const lists = "[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)";
+const lists = "[Main](README.md) · [Extended](EXTENDED.md) · [Games](GAMES.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)";
 
 function providerPage(data, placement) {
   const extended = placement === 'Extended';
@@ -47,6 +47,13 @@ function providerPage(data, placement) {
 
 export function renderDirectory(data) {
   if (data.version !== 1) throw new Error('Unsupported snapshot version.');
+  const providers = new Map(data.providers.map(row => [row.id, row]));
+  const gameRows = [...(data.games ?? [])].sort((a, b) => compare(a.title.toLowerCase(), b.title.toLowerCase()) || a.id - b.id).map(game => [
+    link(game.title, game.url || game.steamUrl), cell(game.description), cell(game.developerIds.map(id => providers.get(id).name).join(', ')),
+    cell(game.platforms.join(', ')), cell(game.genres.join(', ')), game.steamUrl ? link('Steam', game.steamUrl) : '',
+  ]);
+  const developerRows = data.providers.filter(row => row.placement === 'Game developer').sort(byName)
+    .map(row => [link(row.name, row.url), cell(row.description), cell(row.headquarters.join(', '))]);
   const archiveRows = data.providers.filter(row => row.placement === 'Archive').sort(byName).map(row => {
     const decision = data.decisions.filter(item => item.providerId === row.id).at(-1);
     if (!decision || decision.to !== 'Archive') throw new Error(`Missing archive decision for provider ${row.id}.`);
@@ -54,6 +61,9 @@ export function renderDirectory(data) {
   });
   return {
     'README.md': providerPage(data, 'Main'), 'EXTENDED.md': providerPage(data, 'Extended'),
+    'GAMES.md': ['# Australian games', lists, '## Games', table(['Title', 'Description', 'Developer', 'Platforms', 'Genre', 'Store'], gameRows),
+      '## Game developers', '[Browse game developers on Baserow](https://baserow.io/public/grid/V0jpD5uZjI9OB-zm3uqGqqT1lJ-SXupSEp-RM5kWKXI)',
+      table(['Developer', 'Description', 'HQ'], developerRows)].join('\n\n') + '\n',
     'ARCHIVE.md': ['# Archived providers', lists,
       '[Browse the live archive on Baserow](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI)',
       table(['Provider', 'Reviewed on', 'Decision', 'Evidence'], archiveRows)].join('\n\n') + '\n',
@@ -74,6 +84,10 @@ export function buildSqlite(data, path) {
       CREATE TABLE provider_categories (provider_id INTEGER REFERENCES providers, category_id INTEGER REFERENCES categories, PRIMARY KEY (provider_id,category_id));
       CREATE TABLE provider_headquarters (provider_id INTEGER REFERENCES providers, location TEXT, PRIMARY KEY (provider_id,location));
       CREATE TABLE provider_sizes (provider_id INTEGER REFERENCES providers, size TEXT, PRIMARY KEY (provider_id,size));
+      CREATE TABLE games (id INTEGER PRIMARY KEY, title TEXT NOT NULL, description TEXT, url TEXT, steam_url TEXT);
+      CREATE TABLE game_developers (game_id INTEGER REFERENCES games, provider_id INTEGER REFERENCES providers, PRIMARY KEY (game_id,provider_id));
+      CREATE TABLE game_genres (game_id INTEGER REFERENCES games, genre TEXT, PRIMARY KEY (game_id,genre));
+      CREATE TABLE game_platforms (game_id INTEGER REFERENCES games, platform TEXT, PRIMARY KEY (game_id,platform));
       CREATE TABLE decisions (id INTEGER PRIMARY KEY, provider_id INTEGER REFERENCES providers, reviewed_on TEXT NOT NULL, previous_placement TEXT, placement TEXT NOT NULL, reason TEXT NOT NULL);
       CREATE TABLE decision_sources (decision_id INTEGER REFERENCES decisions, url TEXT, PRIMARY KEY (decision_id,url));
       CREATE TABLE status_counts (collection TEXT, status TEXT, count INTEGER NOT NULL, PRIMARY KEY (collection,status));
@@ -91,6 +105,12 @@ export function buildSqlite(data, path) {
       for (const category of p.categoryIds ?? []) insert('provider_categories', p.id, category);
       for (const location of p.headquarters ?? []) insert('provider_headquarters', p.id, location);
       for (const size of p.size ?? []) insert('provider_sizes', p.id, size);
+    }
+    for (const g of data.games ?? []) {
+      insert('games', g.id, g.title, g.description, g.url, g.steamUrl);
+      for (const developer of g.developerIds) insert('game_developers', g.id, developer);
+      for (const genre of g.genres) insert('game_genres', g.id, genre);
+      for (const platform of g.platforms) insert('game_platforms', g.id, platform);
     }
     for (const decision of data.decisions) {
       const { lastInsertRowid } = insert('decisions', null, decision.providerId, decision.date, decision.from, decision.to, decision.reason);
@@ -119,7 +139,7 @@ async function main() {
     await rename(temporary, path);
   } finally { await rm(temporary, { force: true }); }
   for (const [name, markdown] of Object.entries(pages)) await writeFile(join(directory, name), markdown);
-  console.log('Built the three directory pages and dist/awesome-aussie.sqlite.');
+  console.log('Built the four directory pages and dist/awesome-aussie.sqlite.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
