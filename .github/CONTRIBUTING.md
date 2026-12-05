@@ -17,6 +17,6 @@ Curators check the listing name before marking a form request **In review**. Its
 
 ## How a review reaches the website
 
-Curators review evidence and edit the Baserow record. For a placement change, record the new status, public decision reason, evidence URL and review date. Use Notes for private review context. An approved status makes the record eligible for its Baserow browsing view immediately. The export opens a GitHub pull request with the public records and generated lists. Readers can inspect the diff before a maintainer merges it. The website and SQLite download use the merged directory.
+Curators review evidence and edit the Baserow record. For a placement change, record the new status, public decision reason, evidence URL and review date. Use Notes for private review context. An approved status makes the record eligible for its Baserow browsing view immediately. The export opens a GitHub pull request with the public records and generated lists. Readers can inspect the diff before a maintainer merges it. The website and SQLite download use the merged directory. The export stops if a Baserow field it reads has been renamed, removed or retyped. A weekly check tests every published link and keeps one `link-check` issue open while any are broken or redirect to another domain.
 
 Use a pull request for publishing code and documentation changes. Changes to an entry start with its Baserow record so the next export carries them forward. Follow the [Contributor Covenant](https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CODE_OF_CONDUCT.md).

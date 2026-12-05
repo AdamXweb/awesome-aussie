@@ -9,6 +9,8 @@
     "extended": "node scripts/build-directory.mjs",
     "export": "node scripts/export-directory.mjs",
     "issues": "node scripts/sync-github-issues.mjs",
+    "check-schema": "node scripts/check-schema.mjs",
+    "check-links": "node scripts/check-links.mjs",
     "test": "node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs"
   },
   "author": "@adamxweb",

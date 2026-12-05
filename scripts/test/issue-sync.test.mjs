@@ -5,9 +5,10 @@ import { syncIssues } from '../sync-github-issues.mjs';
 test('issue sync recovers older submissions and is idempotent with a table-only token', async t => {
   const labels = ['Addition', 'Amendment', 'Removal'];
   const fields = [
-    { name: 'Labels', select_options: labels.map((value, i) => ({ id: i + 1, value })) },
-    { name: 'State', select_options: [{ id: 8, value: 'closed' }] },
-    { name: 'Milestone', select_options: [] }, { name: 'Priority', select_options: [] },
+    ...['Number', 'Title', 'Body', 'Link', 'CreatedAt', 'UpdatedAt'].map(name => ({ name, type: 'text' })),
+    { name: 'Labels', type: 'multiple_select', select_options: labels.map((value, i) => ({ id: i + 1, value })) },
+    { name: 'State', type: 'single_select', select_options: [{ id: 7, value: 'open' }, { id: 8, value: 'closed' }] },
+    { name: 'Milestone', type: 'single_select', select_options: [] }, { name: 'Priority', type: 'single_select', select_options: [] },
   ];
   function issue(number, label) {
     return { number, title: `Issue ${number}`, body: 'Example', state: 'closed', milestone: null, created_at: '2020-01-01T00:00:00Z',

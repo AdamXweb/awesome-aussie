@@ -3,6 +3,7 @@ import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { baserowRows } from './lib/directory-api.mjs';
+import { checkSchema } from './lib/baserow-schema.mjs';
 
 const tables = { providers: 1061296, categories: 1061297, games: 1061298, blocks: 1061300 };
 const placements = new Map([
@@ -132,6 +133,7 @@ async function main() {
   let raw;
   if (values.input) raw = JSON.parse(await readFile(values.input, 'utf8'));
   else {
+    await checkSchema(Object.keys(tables));
     const entries = await Promise.all(Object.entries(tables).map(async ([key, defaultId]) => {
       const envKey = key === 'blocks' ? 'README' : key.toUpperCase();
       return [key, await baserowRows(process.env[`BASEROW_${envKey}_TABLE_ID`] || defaultId)];

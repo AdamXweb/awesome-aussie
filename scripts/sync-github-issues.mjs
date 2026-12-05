@@ -1,5 +1,6 @@
 import { pathToFileURL } from 'node:url';
 import { baserowRequest, baserowRows } from './lib/directory-api.mjs';
+import { schema, schemaProblems } from './lib/baserow-schema.mjs';
 
 const repository = process.env.GITHUB_REPOSITORY || 'AdamXweb/awesome-aussie';
 const table = encodeURIComponent(process.env.BASEROW_GITHUB_ISSUES_TABLE_ID || '1061299');
@@ -51,6 +52,8 @@ export async function syncIssues() {
   const issues = await submittedIssues();
   if (!issues.length) { console.log('No directory submission issues.'); return; }
   const [fields, rows] = await Promise.all([baserowRequest(`/api/database/fields/table/${table}/`, {}, auth), baserowRows(table, auth)]);
+  const problems = schemaProblems(fields, schema.issues);
+  if (problems.length) throw new Error(`Baserow schema check failed:\n- ${problems.join('\n- ')}`);
   const existing = new Map();
   for (const row of rows) {
     const key = Number(row.Number);

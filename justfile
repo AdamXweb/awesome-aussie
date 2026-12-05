@@ -22,3 +22,13 @@ setup:
 [group("ship")]
 issues:
     node scripts/sync-github-issues.mjs
+
+# Confirm the Baserow fields the export and inbox sync read (read-only)
+[group("check")]
+check-schema:
+    node scripts/check-schema.mjs
+
+# Check the links in the published lists against the committed snapshot
+[group("check")]
+check-links:
+    node scripts/check-links.mjs
