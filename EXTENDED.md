@@ -8,7 +8,7 @@
 The Extended list covers products and services with an Australian connection that fall outside the [Main list](README.md) criteria. An entry might serve a specialised audience, sell hardware, or have moved its headquarters overseas. The Reason column records the curator’s explanation where one is available.
 
 ### Mirrors
-The data is available here on GitHub, mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie), and maintained in Baserow.
+Browse the [live Main list on Baserow](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E9rD56vzNOtAY4PXrI). Reviewed exports are published here on GitHub and mirrored to [Codeberg](https://codeberg.org/adamxweb/awesome-aussie).
 
 [Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)
 
