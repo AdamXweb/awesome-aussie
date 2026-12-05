@@ -6,7 +6,6 @@ on:
     paths:
       - README.md
       - EXTENDED.md
-      - GAMES.md
       - ARCHIVE.md
       - data/directory.json
       - scripts/build-directory.mjs
@@ -43,7 +42,7 @@ jobs:
         working-directory: source
         run: |
           node scripts/build-directory.mjs
-          git diff --exit-code -- README.md EXTENDED.md GAMES.md ARCHIVE.md
+          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
       - name: Check out the website
         uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
@@ -52,11 +51,11 @@ jobs:
       - name: Copy the approved files into the existing site
         run: |
           mkdir -p site/data
-          cp source/{README,EXTENDED,GAMES,ARCHIVE}.md site/
+          cp source/{README,EXTENDED,ARCHIVE}.md site/
           cp source/data/directory.json site/data/
           cp source/dist/awesome-aussie.sqlite site/
           cd site
-          git add -- README.md EXTENDED.md GAMES.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
+          git add -- README.md EXTENDED.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

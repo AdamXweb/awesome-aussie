@@ -3,12 +3,12 @@
   "title": "Awesome Aussie approved public directory",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "statusCounts", "blocks", "categories", "providers", "games", "decisions"],
+  "required": ["version", "statusCounts", "blocks", "categories", "providers", "decisions"],
   "properties": {
     "version": { "const": 1 },
     "statusCounts": {
-      "type": "object", "additionalProperties": false, "required": ["providers", "games"],
-      "properties": { "providers": { "$ref": "#/$defs/counts" }, "games": { "$ref": "#/$defs/counts" } }
+      "type": "object", "additionalProperties": false, "required": ["providers"],
+      "properties": { "providers": { "$ref": "#/$defs/counts" } }
     },
     "blocks": {
       "type": "object", "additionalProperties": false,
@@ -20,7 +20,6 @@
     },
     "categories": { "type": "array", "items": { "$ref": "#/$defs/category" } },
     "providers": { "type": "array", "items": { "$ref": "#/$defs/provider" } },
-    "games": { "type": "array", "items": { "$ref": "#/$defs/game" } },
     "decisions": { "type": "array", "items": { "$ref": "#/$defs/decision" } }
   },
   "$defs": {
@@ -30,7 +29,7 @@
     "counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
     "url": { "type": "string", "pattern": "^https?://" },
     "link": { "anyOf": [{ "const": "" }, { "$ref": "#/$defs/url" }] },
-    "placement": { "enum": ["Main", "Extended", "Game developer", "Archive"] },
+    "placement": { "enum": ["Main", "Extended", "Archive"] },
     "category": {
       "type": "object", "additionalProperties": false, "required": ["id", "name", "description", "parentIds"],
       "properties": {
@@ -51,15 +50,6 @@
       "if": { "properties": { "placement": { "const": "Archive" } } },
       "then": { "maxProperties": 4 },
       "else": { "required": ["url", "description", "headquarters", "size", "categoryIds", "alternativeTo", "linkedIn", "crunchbase", "companyType", "startDate", "issueUrl", "extendedReason"] }
-    },
-    "game": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "title", "description", "url", "steamUrl", "genres", "platforms", "developerIds"],
-      "properties": {
-        "id": { "$ref": "#/$defs/id" }, "title": { "type": "string", "minLength": 1 }, "description": { "type": "string" },
-        "url": { "$ref": "#/$defs/link" }, "steamUrl": { "$ref": "#/$defs/link" }, "genres": { "$ref": "#/$defs/strings" },
-        "platforms": { "$ref": "#/$defs/strings" }, "developerIds": { "$ref": "#/$defs/ids" }
-      }
     },
     "decision": {
       "type": "object", "additionalProperties": false, "required": ["providerId", "date", "from", "to", "reason", "sources"],

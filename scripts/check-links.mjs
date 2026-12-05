@@ -2,8 +2,7 @@ import { readFile, writeFile, appendFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
-// Checks the links readers can follow in the published lists: provider and game websites, Steam
-// pages and archive evidence. It reads the committed snapshot, so it needs no Baserow credential.
+// Checks published provider websites and archive evidence from the committed snapshot.
 // LinkedIn and Crunchbase refuse automated requests, so those links are not checked.
 const repository = process.env.GITHUB_REPOSITORY || 'AdamXweb/awesome-aussie';
 const label = 'link-check';
@@ -24,10 +23,6 @@ export function linkTargets(directory) {
   const names = new Map(directory.providers.map(provider => [provider.id, provider.name]));
   for (const provider of directory.providers) {
     if (provider.placement !== 'Archive') add(provider.url, `${provider.name} (${provider.placement} website)`);
-  }
-  for (const game of directory.games) {
-    add(game.url, `${game.title} (game website)`);
-    add(game.steamUrl, `${game.title} (Steam page)`);
   }
   for (const decision of directory.decisions) {
     for (const source of decision.sources) add(source, `${names.get(decision.providerId) ?? `Provider ${decision.providerId}`} (evidence, ${decision.date})`, true);

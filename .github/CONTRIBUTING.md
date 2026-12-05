@@ -12,7 +12,6 @@ Curators check the listing name before marking a form request **In review**. Its
 
 - **Main** helps readers choose a working Australian software product or digital service for a job they might otherwise use a global product for. Name the alternative, describe what someone can do with the product today, and show where the team operates. Company size alone does not decide placement.
 - **Extended** covers relevant Australian businesses and products with a looser fit. Explain the difference, such as a change in ownership, an overseas headquarters or a specialised audience.
-- **Games** lists Australian games and developers. Link the developer and evidence of their work on the title.
 - **Archive** records reviewed exits, including closures and products absorbed into another offering. A reason, review date and public evidence stay available.
 
 ## How a review reaches the website
