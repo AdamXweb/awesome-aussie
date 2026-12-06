@@ -132,7 +132,7 @@ function about(blocks = {}) {
 function search(count, categoryCount, current) {
   const otherLists = Object.entries(views).filter(([key]) => key !== current && key !== 'About');
   return `<div class="toolbar"><div class="search" hidden><label for="search" class="sr-only">Search the ${views[current].label} listings</label>
-    <span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Search products or decisions' : 'Search products or alternatives'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+    <span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Search the archive' : 'Search this list'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
     <p class="count" role="status" aria-live="polite" data-total="${count}">${count} products${categoryCount ? ` · ${categoryCount} categories` : ''}</p></div>
     <div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(([, v]) => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`;
 }

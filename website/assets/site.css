@@ -154,9 +154,9 @@ footer { border-top: 1px solid var(--line); }
   .intro { padding-top: 1.9rem; }
   .intro h1 em { display: inline-block; }
   .intro p { font-size: .95rem; }
-  .name-col { width: 30%; }
+  .name-col { width: max(7.5rem, 30%); }
   tbody th, td { font-size: .92rem; }
-  .facts > div, .quick-facts > div { grid-template-columns: minmax(3.8rem, 36%) minmax(0, 1fr); gap: .45rem; }
+  .facts > div, .quick-facts > div { grid-template-columns: minmax(5.5rem, 36%) minmax(0, 1fr); gap: .45rem; }
   .facts > div, .quick-facts > div, .reason { font-size: .79rem; }
 }
 @media print {
