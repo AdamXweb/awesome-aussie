@@ -1,0 +1,121 @@
+function restoreBookmark() {
+  if (!location.hash.startsWith('#/')) return;
+  const [route, query] = location.hash.slice(2).split('?');
+  const pages = {
+    '': 'index.html', readme: 'index.html', extended: 'EXTENDED.html', archive: 'ARCHIVE.html',
+    '.github/contributing': 'about.html#contributing', '.github/credits': 'about.html#thank-you',
+    '.github/code_of_conduct': 'https://github.com/AdamXweb/awesome-aussie/blob/main/.github/CODE_OF_CONDUCT.md',
+  };
+  const path = route.toLowerCase().replace(/\.md$/, '');
+  if (!Object.hasOwn(pages, path)) return;
+  const id = new URLSearchParams(query).get('id') || '';
+  const aboutIds = { contributing: 'contributing', 'thank-you': 'thank-you', license: 'license', 'browse-the-directory': 'data' };
+  let destination = pages[path];
+  if (!destination.includes('#') && !destination.startsWith('https:')) {
+    if (Object.hasOwn(aboutIds, id)) destination = 'about.html#' + aboutIds[id];
+    else if (id && id !== 'intro') destination += '#' + encodeURIComponent(id);
+  }
+  location.replace(destination);
+}
+
+function restoreCategory() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  if (!id || document.getElementById(id)) return;
+  const category = [...document.querySelectorAll('[data-slug]')].find(group => group.dataset.slug === id);
+  if (category) {
+    location.replace('#' + category.id);
+    category.scrollIntoView();
+  }
+}
+
+function enableAppearance() {
+  const select = document.querySelector('#appearance');
+  select.value = document.documentElement.dataset.appearance || 'system';
+  select.parentElement.hidden = false;
+  select.addEventListener('change', () => {
+    document.documentElement.dataset.appearance = select.value;
+    try { localStorage.setItem('awesome-aussie-appearance', select.value); } catch { /* Use the selection for this page. */ }
+  });
+}
+
+function enableSearch() {
+  const input = document.getElementById('search');
+  if (!input) return;
+  const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en-AU');
+  const records = [...document.querySelectorAll('[data-entry]')].map(row => ({
+    row, text: fold(row.dataset.search),
+  }));
+  const groups = [...document.querySelectorAll('[data-group]')].map(group => ({
+    group, link: document.querySelector(`[data-index="${group.dataset.group}"]`),
+  }));
+  const status = document.querySelector('.count');
+  const original = status.textContent;
+  const empty = document.querySelector('.empty');
+  const content = document.querySelector('.list-layout') || document.querySelector('main table');
+  const otherLinks = [...empty.querySelectorAll('[data-other]')];
+  const url = new URL(location.href);
+  function apply() {
+    const query = input.value.trim();
+    const words = fold(query).split(/\s+/).filter(Boolean);
+    const matches = new Set();
+    for (const { row, text } of records) {
+      row.hidden = !words.every(word => text.includes(word));
+      if (!row.hidden) matches.add(row.dataset.entry);
+    }
+    for (const { group, link } of groups) {
+      const visible = group.querySelectorAll('tr[data-entry]:not([hidden])').length;
+      group.hidden = !visible;
+      link.hidden = !visible;
+      link.querySelector('.index-count').textContent = visible;
+    }
+    status.textContent = words.length ? `${matches.size} of ${status.dataset.total} products` : original;
+    empty.hidden = !words.length || matches.size > 0;
+    content.hidden = !empty.hidden;
+    for (const link of otherLinks) {
+      const target = new URL(link.getAttribute('href'), location.href);
+      if (query) target.searchParams.set('q', query); else target.searchParams.delete('q');
+      link.href = target.href;
+    }
+  }
+  function edit() {
+    apply();
+    const current = new URL(location.href);
+    if (input.value.trim()) current.searchParams.set('q', input.value.trim());
+    else current.searchParams.delete('q');
+    try { history.replaceState(null, '', current); } catch { /* Local file previews can restrict history writes. */ }
+  }
+  function clear() {
+    input.value = '';
+    edit();
+    input.focus();
+  }
+  input.closest('.search').hidden = false;
+  input.value = url.searchParams.get('q') || '';
+  apply();
+  input.addEventListener('input', edit);
+  document.getElementById('clear-search').addEventListener('click', clear);
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+    if (event.key === '/' && !event.target.closest('input, textarea, select, [contenteditable]')) {
+      event.preventDefault();
+      input.focus();
+    } else if (event.key === 'Escape' && document.activeElement === input) {
+      event.preventDefault();
+      clear();
+    }
+  });
+}
+
+restoreBookmark();
+restoreCategory();
+window.addEventListener('hashchange', () => { restoreBookmark(); restoreCategory(); });
+enableAppearance();
+const menu = document.querySelector('.category-menu');
+if (menu) {
+  const small = matchMedia('(max-width: 48rem)');
+  const adapt = () => { menu.open = !small.matches; };
+  adapt();
+  small.addEventListener('change', adapt);
+}
+enableSearch();

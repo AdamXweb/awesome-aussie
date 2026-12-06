@@ -1,0 +1,186 @@
+import { copyFile, cp, mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { submissionForm } from './lib/directory-links.mjs';
+import { publicUrl } from './export-directory.mjs';
+
+const assets = fileURLToPath(new URL('../website/', import.meta.url));
+const repo = 'https://github.com/AdamXweb/awesome-aussie';
+const mirror = 'https://codeberg.org/adamxweb/awesome-aussie';
+const licence = 'https://creativecommons.org/publicdomain/zero/1.0/';
+const views = {
+  Main: { file: 'index.html', label: 'Main list', title: 'Software made in Australia', intro: 'Find an Australian alternative to the software you use. Browse by category or search for a product, a comparable tool or a location.' },
+  Extended: { file: 'EXTENDED.html', label: 'Extended', title: 'Extended list', intro: 'Explore products with an Australian connection, including specialist tools and teams that have moved overseas. Each record includes the reason for its placement when available.' },
+  Archive: { file: 'ARCHIVE.html', label: 'Archive', title: 'Archive', intro: 'Look up a former listing, the reason it moved and the public evidence behind the decision.' },
+  About: { file: 'about.html', label: 'About', title: 'About the directory', intro: 'Awesome Aussie is a community-maintained directory started by Adam Kostarelas to help people find Australian software and digital services.' },
+};
+const decode = value => String(value ?? '').replace(/&amp;/g, '&');
+const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+const text = value => escape(decode(value));
+const compare = new Intl.Collator('en-AU', { sensitivity: 'base', numeric: true });
+const byName = (a, b) => compare.compare(decode(a.name), decode(b.name)) || a.id - b.id;
+
+function external(label, url) {
+  const safe = publicUrl(url);
+  return safe ? `<a href="${escape(safe)}">${text(label)}</a>` : text(label);
+}
+
+function facts(rows, className = 'facts') {
+  return `<dl class="${className}">${rows.filter(([, value]) => value).map(([label, value]) =>
+    `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+}
+
+function table(title, rows, column = 'Description') {
+  return `<table><caption class="sr-only">${text(title)}</caption><colgroup><col class="name-col"><col></colgroup>
+    <thead><tr><th scope="col">Product</th><th scope="col">${column}</th></tr></thead><tbody>${rows.join('\n')}</tbody></table>`;
+}
+
+function groupProviders(data, providers) {
+  const groups = [...data.categories, { id: 0, name: 'Uncategorised' }].sort(byName);
+  return groups.map(category => ({
+    ...category,
+    rows: providers.filter(p => (p.categoryIds?.length ? p.categoryIds : [0]).includes(category.id)),
+  })).filter(category => category.rows.length);
+}
+
+function providerRow(p, categoryNames, first) {
+  const profiles = [[p.linkedIn, 'LinkedIn'], [p.crunchbase, 'Crunchbase'], [p.issueUrl, 'GitHub issue']]
+    .filter(([url]) => publicUrl(url)).map(([url, label]) => external(label, url)).join(' · ');
+  const location = p.headquarters?.join(', ');
+  const quick = [
+    ['Alternative to', text(p.alternativeTo)], ['Headquarters', text(location)],
+  ].filter(([, value]) => value);
+  const fields = facts([
+    ['Category', text(categoryNames.join(', '))], ['Company size', text(p.size?.join(', '))],
+    ['Company type', text(p.companyType)], ['Founded', text(p.startDate)], ['Former name', text(p.previousNames)],
+    ['Links', profiles],
+  ]);
+  const search = [p.name, p.description, p.alternativeTo, location, ...categoryNames, p.previousNames, p.extendedReason].filter(Boolean).join(' ');
+  const reason = p.placement === 'Extended' && p.extendedReason ? `<div class="reason"><strong>Why extended</strong> ${text(p.extendedReason)}</div>` : '';
+  return `<tr data-entry="${p.id}" data-search="${text(search)}"${first ? ` id="provider-${p.id}"` : ''}>
+    <th scope="row">${external(p.name, p.url)}</th>
+    <td>${text(p.description)}${reason}${quick.length ? facts(quick, 'quick-facts') : ''}
+    <details class="record"><summary>Details<span class="sr-only"> for ${text(p.name)}</span></summary>${fields}</details></td></tr>`;
+}
+
+
+function categoryIndex(groups) {
+  return `<aside class="index" id="categories" aria-label="Category index"><details class="category-menu" open>
+    <summary>Categories</summary><nav aria-label="Categories">${groups.map(g =>
+      `<a href="#category-${g.id}" data-index="${g.id}"><span>${text(g.name)}</span><span class="index-count">${g.rows.length}</span></a>`).join('')}</nav></details></aside>`;
+}
+
+function listing(groups) {
+  const seen = new Set();
+  const names = new Map(groups.map(g => [g.id, g.name]));
+  return `<div class="list-layout">${categoryIndex(groups)}<div class="groups">${groups.map(g => {
+    const rows = g.rows.map(p => {
+      const first = !seen.has(p.id);
+      seen.add(p.id);
+      return providerRow(p, (p.categoryIds?.length ? p.categoryIds : [0]).map(id => names.get(id)).filter(Boolean), first);
+    });
+    const slug = decode(g.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+    return `<section class="category" id="category-${g.id}" data-group="${g.id}" data-slug="${escape(slug)}" aria-labelledby="heading-${g.id}">
+      <h2 id="heading-${g.id}">${text(g.name)}</h2>${table(g.name, rows)}</section>`;
+  }).join('')}</div></div>`;
+}
+
+function archive(data, providers) {
+  const decisions = new Map(data.decisions.map(d => [d.providerId, d]));
+  return table('Archived products and review decisions', providers.map(p => {
+    const decision = decisions.get(p.id);
+    if (decision?.to !== 'Archive') throw new Error(`Missing archive decision for provider ${p.id}.`);
+    const evidence = decision.sources.filter(url => publicUrl(url)).map((url, i) =>
+      external(`${new URL(url).hostname.replace(/^www\./, '')} (${i + 1})`, url)).join(' · ');
+    return `<tr id="provider-${p.id}" data-entry="${p.id}" data-search="${text([p.name, decision.reason, decision.date].join(' '))}"><th scope="row">${text(p.name)}</th><td>${text(decision.reason)}
+      ${facts([['Reviewed', `<time datetime="${text(decision.date)}">${text(decision.date)}</time>`], ['Evidence', evidence]])}</td></tr>`;
+  }), 'Decision &amp; evidence');
+}
+
+// The public editorial blocks use paragraphs, inline links and bold emphasis.
+function editorialBlock(markdown = '') {
+  return markdown.trim().split(/\n\s*\n/).filter(Boolean).map(paragraph => {
+    let html = '';
+    let start = 0;
+    for (const match of paragraph.matchAll(/\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*([^*\n]+)\*\*/g)) {
+      html += text(paragraph.slice(start, match.index));
+      html += match[3] ? `<strong>${text(match[3])}</strong>` : external(match[1], match[2]);
+      start = match.index + match[0].length;
+    }
+    return `<p>${html}${text(paragraph.slice(start))}</p>`;
+  }).join('\n');
+}
+
+function about(blocks = {}) {
+  const browse = (blocks.GithubAbout || '').split(/^### Browse the directory[ \t]*\r?$/m)[1]?.split(/^#{1,6} /m)[0];
+  return `<article class="about"><section id="intro"><h2>How the lists work</h2>${facts([
+    ['Main list', '<a href="index.html">Browse working products</a> from teams operating in Australia. Each helps with a task people already use a global product for.'],
+    ['Extended', '<a href="EXTENDED.html">Explore the extended list</a> for businesses with a different fit, such as overseas headquarters or a specialised audience.'],
+    ['Archive', '<a href="ARCHIVE.html">Read past decisions</a> with the date, reason and sources for each move to the archive.'],
+    ['Listing order', 'Products and categories are listed alphabetically. Listings are free and community reviewed.'],
+  ])}</section>
+  <section id="contributing"><h2>Suggest a change</h2>${editorialBlock(blocks.Contributing)}</section>
+  <section id="data"><h2>Directory data</h2><p>Curators review submissions in Baserow. Approved changes reach this website through the project’s public Git history.</p>${facts([
+    ['Downloads', '<a href="data/directory.json" download>JSON</a> · <a href="awesome-aussie.sqlite" download>SQLite database</a>'],
+    ['Project', `<a href="${repo}">GitHub</a> · <a href="${mirror}">Codeberg mirror</a>`],
+  ])}${editorialBlock(browse)}</section>
+  <section id="license"><h2>Licence and credits</h2>${editorialBlock(blocks.LICENSE)}
+  <div id="thank-you">${editorialBlock(blocks['Thank You'])}</div></section></article>`;
+}
+
+
+function search(count, categoryCount, current) {
+  const otherLists = Object.entries(views).filter(([key]) => key !== current && key !== 'About');
+  return `<div class="toolbar"><div class="search" hidden><label for="search" class="sr-only">Search the ${views[current].label} listings</label>
+    <span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Search products or decisions' : 'Search products or alternatives'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+    <p class="count" role="status" aria-live="polite" data-total="${count}">${count} products${categoryCount ? ` · ${categoryCount} categories` : ''}</p></div>
+    <div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(([, v]) => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`;
+}
+
+function page(key, tools, content) {
+  const v = views[key];
+  const title = key === 'Main' ? 'Awesome Aussie | Software made in Australia' : `${v.title} | Awesome Aussie`;
+  const canonical = 'https://awesome-aussie.com/' + (key === 'Main' ? '' : v.file);
+  const navigation = Object.entries(views).map(([section, info]) =>
+    `<a href="${info.file}"${key === section ? ' aria-current="page"' : ''}>${info.label}</a>`).join('');
+  return `<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title><meta name="description" content="${escape(v.intro)}"><link rel="canonical" href="${canonical}">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${escape(v.intro)}"><meta property="og:url" content="${canonical}">
+<link rel="icon" href="site-assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#203f9b">
+<script src="site-assets/appearance.js"></script><link rel="stylesheet" href="site-assets/site.css"><script defer src="site-assets/directory.js"></script>
+<script data-collect-dnt="true" async defer src="https://a.awesome-aussie.com/latest.js"></script></head>
+<body><a class="skip" href="#content">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html"><img alt="Awesome Aussie" width="90" height="46" src="site-assets/wordmark.svg"></a>
+<nav class="primary" aria-label="Directory">${navigation}</nav><div class="actions"><a class="suggest" href="${submissionForm}">Suggest an entry <span aria-hidden="true">↗</span></a>
+<label class="appearance" hidden><span class="sr-only">Appearance</span><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div></header>
+<main id="content" class="wrap" tabindex="-1"><header class="intro"><h1>${key === 'Main' ? 'Software <em>made in Australia</em>' : v.title}</h1><p>${v.intro}</p></header>${tools}${content}</main>
+<footer><div class="wrap foot"><div><strong>Awesome Aussie</strong><span>Community-maintained · <a href="${licence}">CC0 1.0</a></span></div><nav aria-label="Resources"><a href="about.html#data">Directory data</a><a href="${repo}">GitHub</a><a href="${mirror}">Codeberg</a><a href="#content">Back to top ↑</a></nav></div></footer>
+<noscript><img src="https://a.awesome-aussie.com/noscript.gif" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript></body></html>\n`;
+}
+
+export function renderSite(data) {
+  if (data.version !== 1) throw new Error('Unsupported snapshot version.');
+  const pages = {};
+  for (const [key, view] of Object.entries(views)) {
+    const providers = data.providers.filter(p => p.placement === key).sort(byName);
+    if (key === 'About') pages[view.file] = page(key, '', about(data.blocks));
+    else if (key === 'Archive') pages[view.file] = page(key, search(providers.length, 0, key), archive(data, providers));
+    else {
+      const groups = groupProviders(data, providers);
+      pages[view.file] = page(key, search(providers.length, groups.length, key), listing(groups));
+    }
+  }
+  return pages;
+}
+
+export async function writeSite(data, input, sqlite, out) {
+  const pages = renderSite(data);
+  await mkdir(join(out, 'data'), { recursive: true });
+  for (const [name, html] of Object.entries(pages)) await writeFile(join(out, name), html);
+  await cp(join(assets, 'assets'), join(out, 'site-assets'), { recursive: true });
+  await writeFile(join(out, '.nojekyll'), '');
+  await copyFile(join(assets, 'sw.js'), join(out, 'sw.js'));
+  await copyFile(input, join(out, 'data/directory.json'));
+  await copyFile(sqlite, join(out, 'awesome-aussie.sqlite'));
+}

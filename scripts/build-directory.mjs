@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
+import { submissionForm } from './lib/directory-links.mjs';
+import { writeSite } from './build-site.mjs';
 import { publicUrl } from './export-directory.mjs';
 
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -20,7 +22,7 @@ function link(label, value) {
 function table(headings, rows) {
   return [headings, headings.map(() => '---'), ...rows].map(row => '| ' + row.join(' | ') + ' |').join('\n');
 }
-const lists = "[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](https://baserow.io/form/KnP1HUmlqO4Lt5Gz7ZOeqdtOi1Ke3wEaWBBFKGoz_JE) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)";
+const lists = `[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](${submissionForm}) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)`;
 
 function providerPage(data, placement) {
   const extended = placement === 'Extended';
@@ -119,7 +121,8 @@ async function main() {
     await rename(temporary, path);
   } finally { await rm(temporary, { force: true }); }
   for (const [name, markdown] of Object.entries(pages)) await writeFile(join(directory, name), markdown);
-  console.log('Built the three directory pages and dist/awesome-aussie.sqlite.');
+  await writeSite(data, values.input, path, join(dist, 'site'));
+  console.log('Built the Markdown lists, SQLite database and website in dist/site.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
