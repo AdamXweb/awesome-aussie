@@ -39,7 +39,31 @@ function enableAppearance() {
   });
 }
 
-function enableSearch() {
+function trackCategory(groups, signal) {
+  if (!groups.length) return;
+  let selected, frame;
+  function update() {
+    frame = 0;
+    const visible = groups.filter(({ group }) => !group.hidden);
+    const atEnd = window.scrollY > 0 && window.scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+    const current = atEnd ? visible.at(-1) : visible.findLast(({ group }) => group.getBoundingClientRect().top <= 40) || visible[0];
+    const next = current?.link;
+    if (next === selected) return;
+    selected?.removeAttribute('aria-current');
+    next?.setAttribute('aria-current', 'location');
+    selected = next;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  const options = { passive: true, signal };
+  window.addEventListener('scroll', schedule, options);
+  window.addEventListener('resize', schedule, options);
+  signal?.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
+  return schedule;
+}
+
+function enableSearch(signal) {
   const input = document.getElementById('search');
   if (!input) return;
   const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en-AU');
@@ -49,6 +73,7 @@ function enableSearch() {
   const groups = [...document.querySelectorAll('[data-group]')].map(group => ({
     group, link: document.querySelector(`[data-index="${group.dataset.group}"]`),
   }));
+  const updateCategory = trackCategory(groups, signal);
   const status = document.querySelector('.count');
   const original = status.textContent;
   const empty = document.querySelector('.empty');
@@ -72,6 +97,7 @@ function enableSearch() {
     status.textContent = words.length ? `${matches.size} of ${status.dataset.total} products` : original;
     empty.hidden = !words.length || matches.size > 0;
     content.hidden = !empty.hidden;
+    updateCategory?.();
     for (const link of otherLinks) {
       const target = new URL(link.getAttribute('href'), location.href);
       if (query) target.searchParams.set('q', query); else target.searchParams.delete('q');

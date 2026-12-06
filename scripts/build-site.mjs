@@ -11,8 +11,8 @@ const repo = 'https://github.com/AdamXweb/awesome-aussie';
 const mirror = 'https://codeberg.org/adamxweb/awesome-aussie';
 const licence = 'https://creativecommons.org/publicdomain/zero/1.0/';
 const views = {
-  Main: { file: 'index.html', label: 'Main list', title: 'Software made in Australia', intro: 'Find an Australian alternative to the software you use. Browse by category or search for a product, a comparable tool or a location.' },
-  Extended: { file: 'EXTENDED.html', label: 'Extended', title: 'Extended list', intro: 'Explore products with an Australian connection, including specialist tools and teams that have moved overseas. Each record includes the reason for its placement when available.' },
+  Main: { file: 'index.html', label: 'Main list', title: 'Software made in Australia', intro: 'Find an Australian alternative to your software.' },
+  Extended: { file: 'EXTENDED.html', label: 'Extended', title: 'Extended list', intro: 'Explore specialist tools and products with Australian roots. Browse the reasons for inclusion.' },
   Archive: { file: 'ARCHIVE.html', label: 'Archive', title: 'Archive', intro: 'Look up a former listing, the reason it moved and the public evidence behind the decision.' },
   About: { file: 'about.html', label: 'About', title: 'About the directory', intro: 'Awesome Aussie is a community-maintained directory started by Adam Kostarelas to help people find Australian software and digital services.' },
 };
@@ -28,8 +28,8 @@ function external(label, url) {
 }
 
 function facts(rows, className = 'facts') {
-  return `<dl class="${className}">${rows.filter(([, value]) => value).map(([label, value]) =>
-    `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
+  return `<dl class="${className}">${rows.filter(([, value]) => value).map(([label, value, style]) =>
+    `<div${style ? ` class="${style}"` : ''}><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
 }
 
 function table(title, rows, column = 'Description') {
@@ -58,6 +58,7 @@ function providerRow(p, categoryNames, first) {
     .filter(([url]) => publicUrl(url)).map(([url, label]) => external(label, url)).join(' · ');
   const location = p.headquarters?.join(', ');
   const quick = [
+    ['Why extended', p.placement === 'Extended' && text(p.extendedReason), 'explanation'],
     ['Alternative to', text(p.alternativeTo)], ['Headquarters', text(location)],
   ].filter(([, value]) => value);
   const fields = facts([
@@ -66,10 +67,9 @@ function providerRow(p, categoryNames, first) {
     ['Links', profiles],
   ]);
   const search = [p.name, p.description, p.alternativeTo, location, ...categoryNames, p.previousNames, p.extendedReason].filter(Boolean).join(' ');
-  const reason = p.placement === 'Extended' && p.extendedReason ? `<div class="reason"><strong>Why extended</strong> ${text(p.extendedReason)}</div>` : '';
   const details = `${quick.length ? facts(quick, 'quick-facts') : ''}
     <details class="record"><summary>Details<span class="sr-only"> for ${text(p.name)}</span></summary>${fields}</details>`;
-  return productRecord(p.id, first, search, external(p.name, p.url), text(p.description) + reason, details);
+  return productRecord(p.id, first, search, external(p.name, p.url), text(p.description), details);
 }
 
 
@@ -94,15 +94,43 @@ function listing(groups) {
   }).join('')}</div></div>`;
 }
 
+const reviewDate = new Intl.DateTimeFormat('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const sourceNames = new Map([
+  ['abr.business.gov.au', 'ABN Lookup'], ['publishednotices.asic.gov.au', 'ASIC notice'],
+  ['announcements.asx.com.au', 'ASX announcement'], ['web.archive.org', 'Internet Archive'],
+  ['atlassian.com', 'Atlassian'], ['briferrier.com.au', 'BRI Ferrier'], ['linkedin.com', 'LinkedIn'], ['woolworthsgroup.com.au', 'Woolworths Group'],
+]);
+
+function evidenceLinks(urls) {
+  const sources = urls.map(publicUrl).filter(Boolean).map(href => {
+    const url = new URL(href);
+    const host = url.hostname.replace(/^www\./, '');
+    const name = sourceNames.get(host) || host;
+    const pdf = /\.pdf$/i.test(url.pathname) ? ' (PDF)' : '';
+    let title = name;
+    if (host === 'briferrier.com.au' && url.pathname.includes('/current-matters/')) title = name + ' case page';
+    else if (host === 'atlassian.com' && url.pathname.endsWith('/assets-data-manager')) title = 'Atlassian Assets Data Manager';
+    else if (url.pathname.includes('statutory-report-to-creditors')) title = 'Statutory report to creditors';
+    else if (host === 'woolworthsgroup.com.au' && url.pathname.includes('/investors/reports/')) title = name + ' investor report';
+    return { href, name: title + pdf };
+  });
+  const seen = new Map();
+  return sources.map(({ href, name }) => {
+    const index = (seen.get(name) || 0) + 1;
+    seen.set(name, index);
+    const label = sources.filter(s => s.name === name).length > 1 ? name + ' ' + index : name;
+    return `<a href="${escape(href)}">${text(label).replaceAll('.', '.<wbr>')}</a>`;
+  }).join(' · ');
+}
+
 function archive(data, providers) {
   const decisions = new Map(data.decisions.map(d => [d.providerId, d]));
   return table('Archived products and review decisions', providers.map(p => {
     const decision = decisions.get(p.id);
     if (decision?.to !== 'Archive') throw new Error(`Missing archive decision for provider ${p.id}.`);
-    const evidence = decision.sources.filter(url => publicUrl(url)).map((url, i) =>
-      external(`${new URL(url).hostname.replace(/^www\./, '')} (${i + 1})`, url)).join(' · ');
-    const details = facts([['Reviewed', `<time datetime="${text(decision.date)}">${text(decision.date)}</time>`], ['Evidence', evidence]]);
-    return productRecord(p.id, true, [p.name, decision.reason, decision.date].join(' '), text(p.name), text(decision.reason), details);
+    const date = reviewDate.format(new Date(decision.date + 'T00:00:00Z'));
+    const details = facts([['Reviewed', `<time datetime="${text(decision.date)}">${text(date)}</time>`], ['Evidence', evidenceLinks(decision.sources)]]);
+    return productRecord(p.id, true, [p.name, decision.reason, decision.date, date].join(' '), text(p.name), `<p class="decision-reason">${text(decision.reason)}</p>`, details);
   }), 'Decision &amp; evidence');
 }
 
@@ -120,6 +148,26 @@ function editorialBlock(markdown = '') {
   }).join('\n');
 }
 
+// A linked sentence starts a new action. Keep its following explanation and
+// preserve curator wording and destinations if the editorial block changes.
+function contributionBlock(markdown = '') {
+  const paragraphs = markdown.replace(/([.!?]) +(?=[^.!?\[\n]*\[[^\]\n]+\]\()/g, '$1\n\n').trim().split(/\n\s*\n/);
+  const rows = new Map();
+  for (const paragraph of paragraphs) {
+    // Routes distinguish requests from tracking views without rewriting the reviewed copy.
+    const href = publicUrl(paragraph.match(/\[[^\]]+\]\(([^)\s]+)\)/)?.[1]);
+    if (!href) return editorialBlock(markdown);
+    const { hostname, pathname } = new URL(href);
+    let task;
+    if ((hostname === 'baserow.io' && pathname.startsWith('/form/')) || (hostname === 'github.com' && pathname.includes('/issues/new'))) task = 'Submit';
+    else if (hostname === 'baserow.io' && pathname.startsWith('/public/grid/')) task = 'Track progress';
+    else if (hostname === 'github.com' && pathname.endsWith('/CONTRIBUTING.md')) task = 'Listing criteria';
+    else return editorialBlock(markdown);
+    rows.set(task, (rows.get(task) || '') + editorialBlock(paragraph));
+  }
+  return facts([...rows], 'facts actions-list');
+}
+
 function about(blocks = {}) {
   const browse = (blocks.GithubAbout || '').split(/^### Browse the directory[ \t]*\r?$/m)[1]?.split(/^#{1,6} /m)[0];
   return `<article class="about"><section id="intro"><h2>How the lists work</h2>${facts([
@@ -128,7 +176,7 @@ function about(blocks = {}) {
     ['Archive', '<a href="ARCHIVE.html">Read past decisions</a> with the date, reason and sources for each move to the archive.'],
     ['Listing order', 'Products and categories are listed alphabetically. Listings are free and community reviewed.'],
   ])}</section>
-  <section id="contributing"><h2>Suggest a change</h2>${editorialBlock(blocks.Contributing)}</section>
+  <section id="contributing"><h2>Suggest a change</h2>${contributionBlock(blocks.Contributing)}</section>
   <section id="data"><h2>Directory data</h2><p>Curators review submissions in Baserow. Approved changes reach this website through the project’s public Git history.</p>${facts([
     ['Downloads', '<a href="data/directory.json" download>JSON</a> · <a href="awesome-aussie.sqlite" download>SQLite database</a>'],
     ['Project', `<a href="${repo}">GitHub</a> · <a href="${mirror}">Codeberg mirror</a>`],

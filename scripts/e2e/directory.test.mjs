@@ -94,7 +94,7 @@ for (const placement of ['Main', 'Extended', 'Archive']) {
       const description = row.querySelector('td');
       return {
         id: +row.dataset.entry, name: heading.textContent, url: heading.querySelector('a')?.href,
-        description: description.firstChild?.textContent ?? '', reason: description.querySelector('.reason')?.textContent,
+        description: description.firstChild?.textContent ?? '', reviewed: row.querySelector('time')?.dateTime,
         facts: Object.fromEntries([...row.querySelectorAll('dt')].map(dt => [dt.textContent, dt.nextElementSibling.textContent])),
         links: [...row.querySelectorAll('.entry-facts a')].map(a => a.href), open: row.querySelector('details')?.open,
       };
@@ -105,14 +105,16 @@ for (const placement of ['Main', 'Extended', 'Archive']) {
       if (archived) {
         const decision = decisions.get(p.id);
         assert.equal(row.description, text(decision.reason), p.name);
-        assert.equal(row.facts.Reviewed, decision.date, p.name);
+        assert.equal(row.reviewed, decision.date, p.name);
+        const date = new Date(decision.date + 'T00:00:00Z');
+        assert.equal(row.facts.Reviewed, date.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }), p.name);
         assert.deepEqual(row.links, links(decision.sources), p.name);
       } else {
         assert.equal(row.open, true, p.name);
         assert.equal(row.url, links([p.url])[0], p.name);
         assert.equal(row.description, text(p.description), p.name);
         const reason = placement === 'Extended' && p.extendedReason;
-        assert.equal(row.reason, reason ? 'Why extended ' + text(reason) : undefined, p.name);
+        assert.equal(row.facts['Why extended'], reason ? text(reason) : undefined, p.name);
         const fields = { 'Alternative to': p.alternativeTo, Headquarters: p.headquarters.join(', '),
           Category: (p.categoryIds.length ? p.categoryIds : [0]).map(id => categories.get(id)).join(', '),
           'Company size': p.size.join(', '), 'Company type': p.companyType, Founded: p.startDate, 'Former name': p.previousNames };
@@ -137,6 +139,7 @@ test('mobile category navigation, shared queries, appearance and old bookmarks',
   const anchor = await category.getAttribute('href');
   await category.click();
   assert.equal(new URL(page.url()).hash, anchor);
+  await page.locator('[data-index][aria-current="location"][href="' + anchor + '"]').waitFor({ state: 'attached' });
   await page.locator('summary').filter({ hasText: 'Details' }).first().click();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.keyboard.press('/');
@@ -149,6 +152,7 @@ test('mobile category navigation, shared queries, appearance and old bookmarks',
   assert.equal(await input.inputValue(), '');
   await input.fill('unknown-product-e2e');
   await page.getByRole('heading', { name: 'No matches' }).waitFor();
+  await page.locator('[data-index][aria-current]').waitFor({ state: 'detached' });
   await page.locator('.empty').getByRole('link', { name: 'Extended' }).click();
   assert.equal(await input.inputValue(), 'unknown-product-e2e');
   await page.getByRole('button', { name: 'clear the search' }).click();
