@@ -1,15 +1,17 @@
 import { readFileSync } from 'node:fs';
-import { copyFile, cp, mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { submissionForm } from './lib/directory-links.mjs';
 import { publicUrl } from './export-directory.mjs';
+import { writeShareImages } from './lib/share-images.mjs';
 
 const assets = fileURLToPath(new URL('../website/', import.meta.url));
 const wordmark = readFileSync(join(assets, 'assets/wordmark.svg'), 'utf8').trim();
 const repo = 'https://github.com/AdamXweb/awesome-aussie';
 const mirror = 'https://codeberg.org/adamxweb/awesome-aussie';
 const licence = 'https://creativecommons.org/publicdomain/zero/1.0/';
+const siteUrl = 'https://awesome-aussie.com/';
 const lists = ['Main', 'Extended', 'Archive'];
 const categoryViews = { Main: 'Categories', Extended: 'ExtendedCategories' };
 const views = {
@@ -26,6 +28,22 @@ const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll(
 const text = value => escape(decode(value));
 const compare = new Intl.Collator('en-AU', { sensitivity: 'base', numeric: true });
 const byName = (a, b) => compare.compare(decode(a.name), decode(b.name)) || a.id - b.id;
+
+const categoryFile = id => `category/${id}.html`;
+
+function categoryView(category) {
+  const name = decode(category.name);
+  return { file: categoryFile(category.id), title: name, intro: `Explore Australian software in ${name} and compare the listed products.`, category: true };
+}
+
+function categoryLink(group, placement) {
+  return categoryFile(group.id) + (placement === 'Extended' ? '#extended' : '');
+}
+
+function shareCard(view) {
+  const stem = view.file === 'index.html' ? 'awesome-aussie' : view.file.replace(/\.html$/, '').replace('/', '-').toLowerCase();
+  return { file: stem + '.png', title: view.title, label: view.category ? 'Software category' : 'Australian software directory' };
+}
 
 function external(label, url) {
   const safe = publicUrl(url);
@@ -58,7 +76,8 @@ function groupProviders(data, providers) {
   })).filter(category => category.rows.length);
 }
 
-function providerRow(p, categoryNames, first) {
+function providerRow(p, names, first) {
+  const categoryNames = (p.categoryIds?.length ? p.categoryIds : [0]).map(id => names.get(id)).filter(Boolean);
   const profiles = [[p.linkedIn, 'LinkedIn'], [p.crunchbase, 'Crunchbase'], [p.issueUrl, 'GitHub issue']]
     .filter(([url]) => publicUrl(url)).map(([url, label]) => external(label, url)).join(' · ');
   const location = p.headquarters?.join(', ');
@@ -84,18 +103,18 @@ function categoryIndex(groups) {
       `<a href="#category-${g.id}" data-index="${g.id}"><span>${text(g.name)}</span><span class="index-count">${g.rows.length}</span></a>`).join('')}</nav></details></aside>`;
 }
 
-function listing(groups) {
+function listing(groups, placement) {
   const seen = new Set();
   const names = new Map(groups.map(g => [g.id, g.name]));
   return `<div class="list-layout">${categoryIndex(groups)}<div class="groups">${groups.map(g => {
     const rows = g.rows.map(p => {
       const first = !seen.has(p.id);
       seen.add(p.id);
-      return providerRow(p, (p.categoryIds?.length ? p.categoryIds : [0]).map(id => names.get(id)).filter(Boolean), first);
+      return providerRow(p, names, first);
     });
     const slug = decode(g.name).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
     return `<section class="category" id="category-${g.id}" data-group="${g.id}" data-slug="${escape(slug)}" aria-labelledby="heading-${g.id}">
-      <h2 id="heading-${g.id}">${text(g.name)}</h2>${table(g.name, rows)}</section>`;
+      <h2 id="heading-${g.id}"><a href="${categoryLink(g, placement)}">${text(g.name)}</a></h2>${table(g.name, rows)}</section>`;
   }).join('')}</div></div>`;
 }
 
@@ -143,9 +162,9 @@ function countLabel(count, singular, plural = singular + 's') {
   return count + ' ' + (count === 1 ? singular : plural);
 }
 
-function navLink(key, label, current, parent) {
+function navLink(key, label, current, parent, prefix = '') {
   const active = key === current ? 'page' : key === parent ? 'location' : '';
-  return `<a href="${views[key].file}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
+  return `<a href="${prefix}${views[key].file}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
 }
 
 function scopeNav(current, categories = false) {
@@ -156,7 +175,7 @@ function scopeNav(current, categories = false) {
 
 function categoryCards(groups, placement) {
   return `<div class="category-grid">${groups.map(g =>
-    `<section class="category-card"><header><h2><a href="${views[placement].file}#category-${g.id}">${text(g.name)}</a></h2>
+    `<section class="category-card"><header><h2><a href="${categoryLink(g, placement)}">${text(g.name)}</a></h2>
     <span class="card-count">${countLabel(g.rows.length, 'product')}</span></header>
     <ul>${g.rows.map(p => `<li data-product="${p.id}">${external(p.name, p.url)}</li>`).join('')}</ul></section>`).join('')}</div>`;
 }
@@ -184,7 +203,17 @@ function readAll(groups, providers, archived) {
   return `<article class="read-all"><nav class="doc-jumps" aria-label="Jump to a list">${links.join('')}</nav>
     <details class="doc-contents"><summary>Contents by category</summary><div>${contents.join('')}</div></details>
     ${lists.map(key => `<section id="${sectionId(key)}" class="doc-section"><h2>${views[key].label} <small>${countLabel(providers[key].length, 'product')}</small></h2>
-    ${key === 'Archive' ? archived : groups[key].map(g => `<section id="${sectionId(key)}-category-${g.id}"><h3>${text(g.name)}</h3>${readTable(g, key)}</section>`).join('')}</section>`).join('')}</article>`;
+    ${key === 'Archive' ? archived : groups[key].map(g => `<section id="${sectionId(key)}-category-${g.id}"><h3><a href="${categoryLink(g, key)}">${text(g.name)}</a></h3>${readTable(g, key)}</section>`).join('')}</section>`).join('')}</article>`;
+}
+
+function categoryDetail(category, placements, names) {
+  const sections = placements.map(({ key, group }) => {
+    const rows = group.rows.map(p => providerRow(p, names, true));
+    return `<section id="${key.toLowerCase()}" class="category"><h2>${views[key].label}</h2>${table(category.name + ' · ' + views[key].label, rows)}</section>`;
+  });
+  const overview = views[categoryViews[placements[0].key]].file;
+  return `<nav class="scope-nav" aria-label="Category navigation"><a href="../${overview}">All categories</a>
+    ${placements.map(({ key, group }) => `<a href="#${key.toLowerCase()}">${views[key].label} (${group.rows.length})</a>`).join('')}</nav>${sections.join('')}`;
 }
 
 // The public editorial blocks use paragraphs, inline links and bold emphasis.
@@ -262,30 +291,36 @@ function categorySearch(count, groups) {
   };
 }
 
-function page(key, tools, content) {
-  const v = views[key];
-  const title = key === 'Main' ? 'Awesome Aussie | Software made in Australia' : `${v.title} | Awesome Aussie`;
-  const canonical = 'https://awesome-aussie.com/' + (key === 'Main' ? '' : v.file);
+function page(key, tools, content, v = views[key]) {
+  const title = key === 'Main' ? 'Awesome Aussie | Software made in Australia' : `${escape(v.title)} | Awesome Aussie`;
+  const canonical = siteUrl + (key === 'Main' ? '' : v.file);
+  const card = shareCard(v);
+  const image = siteUrl + 'site-assets/social/' + card.file;
+  const imageAlt = escape('Awesome Aussie · ' + card.label + ' · ' + card.title);
+  const prefix = v.category ? '../' : '';
   const categoryPage = Object.values(categoryViews).includes(key);
-  const parent = categoryPage ? 'Categories' : lists.includes(key) ? 'Main' : key;
+  const parent = categoryPage || v.category ? 'Categories' : lists.includes(key) ? 'Main' : key;
   const navigation = [['Main', 'Directory'], ['Categories', 'Categories'], ['ReadAll', 'Read all'], ['About', 'About']]
-    .map(([section, label]) => navLink(section, label, key, parent)).join('');
+    .map(([section, label]) => navLink(section, label, key, parent, prefix)).join('');
   const scopes = categoryPage || lists.includes(key) ? scopeNav(key, categoryPage) : '';
-  const heading = key === 'Main' ? 'Software <em>made in Australia</em>' : categoryPage ? 'Browse <em>by category</em>' : v.title;
+  const heading = key === 'Main' ? 'Software <em>made in Australia</em>' : categoryPage ? 'Browse <em>by category</em>' : escape(v.title);
   return `<!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${escape(v.intro)}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${escape(v.intro)}"><meta property="og:url" content="${canonical}">
-<link rel="icon" href="site-assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f4eade">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Awesome Aussie"><meta property="og:locale" content="en_AU">
+<meta property="og:image" content="${image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${imageAlt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${imageAlt}">
+<link rel="icon" href="${prefix}site-assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f4eade">
 <meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#28352f">
-<script src="site-assets/appearance.js"></script><link rel="stylesheet" href="site-assets/site.css"><script defer src="site-assets/directory.js"></script>
+<script src="${prefix}site-assets/appearance.js"></script><link rel="stylesheet" href="${prefix}site-assets/site.css"><script defer src="${prefix}site-assets/directory.js"></script>
 <script data-collect-dnt="true" async defer src="https://a.awesome-aussie.com/latest.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html" aria-label="Awesome Aussie home">${wordmark}</a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="${prefix}index.html" aria-label="Awesome Aussie home">${wordmark}</a>
 <nav class="primary" aria-label="Site">${navigation}</nav><div class="actions"><a class="suggest" href="${submissionForm}">Suggest an entry <span aria-hidden="true">↗</span></a>
 <label class="appearance" hidden><span class="sr-only">Appearance</span><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div></header>
-<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${heading}</h1><p>${v.intro}</p></header>${tools?.toolbar ?? ''}</div></div><div class="wrap directory-content">${scopes}${tools?.empty ?? ''}${content}</div></main>
-<footer><div class="wrap foot"><div><strong>Awesome Aussie</strong><span>Community-maintained · <a href="${licence}">CC0 1.0</a></span></div><nav aria-label="Resources"><a href="about.html#data">Directory data</a><a href="${repo}">GitHub</a><a href="${mirror}">Codeberg</a><a href="#content">Back to top ↑</a></nav></div></footer>
+<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${heading}</h1><p>${escape(v.intro)}</p></header>${tools?.toolbar ?? ''}</div></div><div class="wrap directory-content">${scopes}${tools?.empty ?? ''}${content}</div></main>
+<footer><div class="wrap foot"><div><strong>Awesome Aussie</strong><span>Community-maintained · <a href="${licence}">CC0 1.0</a></span></div><nav aria-label="Resources"><a href="${prefix}about.html#data">Directory data</a><a href="${repo}">GitHub</a><a href="${mirror}">Codeberg</a><a href="#content">Back to top ↑</a></nav></div></footer>
 <noscript><img src="https://a.awesome-aussie.com/noscript.gif" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript></body></html>\n`;
 }
 
@@ -297,21 +332,37 @@ export function renderSite(data) {
   for (const [key, categoryView] of Object.entries(categoryViews)) {
     groups[key] = groupProviders(data, providers[key]);
     const count = providers[key].length;
-    pages[views[key].file] = page(key, search(count, groups[key].length, key), listing(groups[key]));
+    pages[views[key].file] = page(key, search(count, groups[key].length, key), listing(groups[key], key));
     pages[views[categoryView].file] = page(categoryView, categorySearch(count, groups[key].length), categoryCards(groups[key], key));
   }
   const archived = archive(data, providers.Archive);
   pages[views.Archive.file] = page('Archive', search(providers.Archive.length, 0, 'Archive'), archived);
   pages[views.ReadAll.file] = page('ReadAll', null, readAll(groups, providers, archived));
   pages[views.About.file] = page('About', null, about(data.blocks));
+  const names = new Map(data.categories.map(c => [c.id, c.name]));
+  names.set(0, 'Uncategorised');
+  for (const [id, name] of names) {
+    const placements = Object.entries(groups)
+      .map(([key, list]) => ({ key, group: list.find(g => g.id === id) }))
+      .filter(({ group }) => group);
+    if (!placements.length) continue;
+    const category = { id, name };
+    const view = categoryView(category);
+    pages[view.file] = page('Category', null, categoryDetail(category, placements, names), view);
+  }
   return pages;
 }
 
 export async function writeSite(data, input, sqlite, out) {
   const pages = renderSite(data);
   await mkdir(join(out, 'data'), { recursive: true });
+  await rm(join(out, 'category'), { recursive: true, force: true });
+  await mkdir(join(out, 'category'));
   for (const [name, html] of Object.entries(pages)) await writeFile(join(out, name), html);
   await cp(join(assets, 'assets'), join(out, 'site-assets'), { recursive: true });
+  const cards = [...Object.values(views), ...data.categories.map(categoryView)];
+  if (pages['category/0.html']) cards.push(categoryView({ id: 0, name: 'Uncategorised' }));
+  await writeShareImages(cards.map(shareCard), join(out, 'site-assets/social'));
   await writeFile(join(out, '.nojekyll'), '');
   await copyFile(join(assets, 'sw.js'), join(out, 'sw.js'));
   await copyFile(input, join(out, 'data/directory.json'));

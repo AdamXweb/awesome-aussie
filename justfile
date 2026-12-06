@@ -13,10 +13,11 @@ export:
     node scripts/export-directory.mjs
     node scripts/build-directory.mjs
 
-# Install the pinned dependency set for development
+# Install the build dependencies and the browser used to draw social images
 [group("dev")]
 setup:
     pnpm install --frozen-lockfile
+    pnpm exec playwright-core install chromium --only-shell
 
 # Sync GitHub submission issues into the Baserow inbox
 [group("ship")]

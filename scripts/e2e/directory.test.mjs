@@ -16,7 +16,7 @@ const text = value => String(value ?? '').replaceAll('&amp;', '&');
 const links = values => values.filter(Boolean).map(value => new URL(value).href);
 const byName = new Intl.Collator('en-AU', { numeric: true, sensitivity: 'base' });
 const sortNamed = (a, b) => byName.compare(text(a.name), text(b.name)) || a.id - b.id;
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json' };
 let server, browser, origin;
 
 before(async () => {
@@ -187,7 +187,7 @@ test('directory and native details work with JavaScript disabled', async t => {
   await page.getByRole('heading', { name: 'Directory data' }).waitFor();
 });
 
-test('category browsing filters by category and product and links to the detailed list', async t => {
+test('category browsing filters by category and product and links to its shareable page', async t => {
   const page = await openPage(t, { viewport: { width: 320, height: 720 } });
   await navigate(page, 'Categories');
   for (const placement of ['Main', 'Extended']) {
@@ -201,9 +201,9 @@ test('category browsing filters by category and product and links to the detaile
       category: card.querySelector('h2 a').textContent, target: card.querySelector('h2 a').getAttribute('href'),
       products: [...card.querySelectorAll('li')].map(li => [+li.dataset.product, li.textContent, li.querySelector('a')?.href]),
     })));
-    const list = placement === 'Main' ? 'index.html' : 'EXTENDED.html';
+    const fragment = placement === 'Extended' ? '#extended' : '';
     assert.deepEqual(actual, groups.map(g => ({
-      category: text(g.name), target: list + '#category-' + g.id,
+      category: text(g.name), target: 'category/' + g.id + '.html' + fragment,
       products: g.products.map(p => [p.id, text(p.name), links([p.url])[0]]),
     })));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -220,10 +220,51 @@ test('category browsing filters by category and product and links to the detaile
     await input.fill(text(groups[0].name));
     assert.equal(await cards.first().locator('li:visible').count(), groups[0].products.length);
     await cards.first().getByRole('heading').getByRole('link').click();
-    await page.waitForURL('**/' + list + '#category-' + groups[0].id);
-    assert.equal(await page.locator('.primary [aria-current]').textContent(), 'Directory');
+    await page.waitForURL('**/category/' + groups[0].id + '.html' + fragment);
+    assert.equal(await page.locator('h1').textContent(), text(groups[0].name));
+    assert.equal(await page.locator('.primary [aria-current]').textContent(), 'Categories');
+    assert.ok(await page.locator('#' + placement.toLowerCase()).isVisible());
     await navigate(page, 'Categories');
   }
+});
+
+test('every direct page exposes a distinct full-size social image before JavaScript', async t => {
+  const page = await openPage(t, { javaScriptEnabled: false });
+  const active = data.providers.filter(p => ['Main', 'Extended'].includes(p.placement));
+  const ids = new Set(active.flatMap(p => p.categoryIds.length ? p.categoryIds : [0]));
+  const routes = ['/', '/EXTENDED.html', '/ARCHIVE.html', '/categories.html', '/categories-extended.html', '/read-all.html', '/about.html',
+    ...[...ids].map(id => '/category/' + id + '.html')];
+  const images = new Set();
+  async function checkPng(path) {
+    const response = await page.request.get(origin + path);
+    assert.equal(response.status(), 200, path);
+    const bytes = await response.body();
+    assert.deepEqual([...bytes.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10], path);
+    assert.equal(bytes.readUInt32BE(16), 1200, path);
+    assert.equal(bytes.readUInt32BE(20), 630, path);
+  }
+  for (const path of routes) {
+    await page.goto(origin + path);
+    const meta = page.locator('head');
+    const url = await meta.locator('[property="og:image"]').getAttribute('content');
+    assert.ok(url.startsWith('https://awesome-aussie.com/site-assets/social/'), path);
+    assert.equal(await meta.locator('[name="twitter:image"]').getAttribute('content'), url);
+    assert.equal(await meta.locator('[name="twitter:card"]').getAttribute('content'), 'summary_large_image');
+    assert.equal(await meta.locator('[property="og:url"]').getAttribute('content'), 'https://awesome-aussie.com' + path);
+    assert.equal(await meta.locator('[rel="canonical"]').getAttribute('href'), 'https://awesome-aussie.com' + path);
+    const alt = await meta.locator('[property="og:image:alt"]').getAttribute('content');
+    assert.ok(alt.includes('Awesome Aussie'), path);
+    assert.ok(!images.has(url), path);
+    images.add(url);
+    await checkPng(new URL(url).pathname);
+    if (path.startsWith('/category/')) {
+      assert.ok(alt.includes(await page.locator('h1').innerText()), path);
+      const id = Number(path.match(/(\d+)\.html$/)[1]);
+      const expected = active.filter(p => (p.categoryIds.length ? p.categoryIds : [0]).includes(id));
+      assert.deepEqual(new Set(await page.locator('[data-entry]').evaluateAll(nodes => nodes.map(n => +n.dataset.entry))), new Set(expected.map(p => p.id)));
+    }
+  }
+  for (const category of data.categories.filter(c => !ids.has(c.id))) await checkPng('/site-assets/social/category-' + category.id + '.png');
 });
 
 test('Categories and the complete linked reading view work without JavaScript', async t => {

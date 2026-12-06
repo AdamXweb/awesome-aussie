@@ -42,7 +42,7 @@ test('handles multi-category entries, old entities, absent fields and unusable U
     assert.equal(new Set(ids).size, ids.length);
   }
   assert.match(rendered['categories.html'], /2 categories · 1 product</);
-  assert.match(rendered['categories.html'], /href="index.html#category-1"/);
+  assert.ok(rendered['categories.html'].includes('href="category/1.html"'));
   assert.match(rendered['read-all.html'], /id="doc-main-category-2"/);
   assert.equal(html.match(/id="provider-42"/g).length, 1);
   assert.equal(html.match(/data-entry="42"/g).length, 2);
@@ -55,6 +55,23 @@ test('handles multi-category entries, old entities, absent fields and unusable U
   const uncategorised = renderSite(small)['index.html'];
   assert.match(uncategorised, /id="category-0"/);
   assert.match(uncategorised, /<dt>Headquarters<\/dt><dd>Sydney<\/dd>/);
+});
+
+test('direct category pages combine publicly listed products and escape names in share metadata', () => {
+  const name = 'R&amp;D "Tools" <new>';
+  const pages = renderSite({ version: 1, categories: [{ id: 1, name }, { id: 2, name: 'Unused' }], decisions: [], providers: [
+    { id: 31, name: 'Primary', placement: 'Main', categoryIds: [1] },
+    { id: 32, name: 'Specialist', placement: 'Extended', categoryIds: [1] },
+    { id: 33, name: 'Other', placement: 'Main', categoryIds: [] },
+  ] });
+  const category = pages['category/1.html'];
+  assert.ok(category.includes('<h1>R&amp;D &quot;Tools&quot; &lt;new&gt;</h1>'));
+  assert.ok(category.includes('property="og:title" content="R&amp;D &quot;Tools&quot; &lt;new&gt; | Awesome Aussie"'));
+  assert.ok(category.includes('id="provider-31"') && category.includes('id="provider-32"'));
+  assert.doesNotMatch(category, /id="provider-33"|<new>|&amp;amp;/);
+  assert.ok(pages['category/0.html'].includes('id="provider-33"'));
+  assert.equal(pages['category/2.html'], undefined);
+  assert.ok(pages['categories-extended.html'].includes('href="category/1.html#extended"'));
 });
 
 test('extended reasons and the archive review date, sources and reason travel with the product', () => {
