@@ -100,7 +100,7 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 | [Hello Clever](https://helloclever.co/) | Hello Clever is a buy-to-earn ecosystem that offers payments and financial management platforms for individuals and businesses. | Sydney | Stripe, Paypal |
 | [Manager](https://www.manager.io/) | Accounting software for small business | Sydney | Xero |
 | [Rounded](https://rounded.com.au/) | Accounting software for freelancers and sole traders. | Melbourne | Xero, MYOB, Intuit Quickbooks |
-| [Thriday](https://www.thriday.com.au/) | Thriday is an all-in-one business financial management platform. | Melbourne | Xero, Intuit |
+| [Tyro Accounting](https://www.tyro.com/accounting/) | Accounting software for Australian small businesses to send invoices, reconcile transactions and prepare business activity statements. | Sydney | Xero, Intuit |
 | [Weel](https://letsweel.com/) | Weel is an all-in-one smart corporate card and spend management platform. | Sydney | SAP, payhawk |
 | [Zip Co](https://www.linkedin.com/company/zip-co-limited/) | Buy Now, Pay Later (BNPL) provider available at over 90,000 locations | Sydney | Afterpay/Block, Paypal |
 
@@ -214,7 +214,7 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 | [Dubber](https://www.dubber.net/) | A cloud based call recording and voice AI platform. | Melbourne | Avoxi, Calln |
 | [Extrua Dispatch](https://www.extrua.com.au/dispatch) | Job management software for Australian service businesses, built cleaning-first: quotes, scheduling, GPS clock-on, invoicing to Xero and a client portal. | Sydney | Jobber, Housecall Pro |
 | [Linktree](https://linktr.ee/) | Linktree is a company that provides a platform that makes users' online content more discoverable &amp; easy to manage. | Melbourne | link in bio |
-| [Safetyculture](https://safetyculture.com/) | Mobile-first operations platform that helps users identify issues and opportunities for businesses | Sydney |  |
+| [Mitti](https://mitti.com/) | Operations software for frontline teams to manage safety, quality, maintenance and training. | Sydney | GoAudits (inspections) |
 | [Snapforms](https://snapforms.com.au/) | Secure online forms and workflow automation platform. Enables businesses and teams to collect, manage, and integrate data safely - with strong emphasis on Australian data residency, privacy compliance, and enterprise-grade security. | Melbourne | Typeform, Jotform, Google Forms, Microsoft Forms |
 | [Whispir](https://www.whispir.com/en-au/) | Whispir is a cloud platform for automating intelligent, rich communications and enabling smarter, data-driven engagement. | Melbourne | Twilio, Sendinblue |
 

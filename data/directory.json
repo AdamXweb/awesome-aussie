@@ -478,11 +478,11 @@
     },
     {
       "id": 13,
-      "name": "Safetyculture",
+      "name": "Mitti",
       "placement": "Main",
-      "previousNames": "",
-      "url": "https://safetyculture.com/",
-      "description": "Mobile-first operations platform that helps users identify issues and opportunities for businesses",
+      "previousNames": "SafetyCulture (former company name), iAuditor (former product name)",
+      "url": "https://mitti.com/",
+      "description": "Operations software for frontline teams to manage safety, quality, maintenance and training.",
       "headquarters": [
         "Sydney"
       ],
@@ -492,8 +492,8 @@
       "categoryIds": [
         19
       ],
-      "alternativeTo": "",
-      "linkedIn": "https://www.linkedin.com/company/safetyculturehq/",
+      "alternativeTo": "GoAudits (inspections)",
+      "linkedIn": "https://linkedin.com/company/mittihq",
       "crunchbase": "https://www.crunchbase.com/organization/safetyculture",
       "companyType": "",
       "startDate": "",
@@ -1002,9 +1002,9 @@
       "id": 41,
       "name": "Omny Studio",
       "placement": "Extended",
-      "previousNames": "121Cast",
-      "url": "https://omnystudio.com/",
-      "description": "Podcast technology platform helping teams share their content",
+      "previousNames": "121cast Pty Ltd (operating company)",
+      "url": "https://www.tritondigital.com/solutions/podcasting/omny-studio",
+      "description": "Podcast hosting, distribution, analytics and monetisation for audio and video publishers.",
       "headquarters": [
         "Melbourne"
       ],
@@ -1014,13 +1014,13 @@
       "categoryIds": [
         19
       ],
-      "alternativeTo": "Stitcher, Apple, Google, Spotify",
+      "alternativeTo": "Acast, Megaphone",
       "linkedIn": "https://www.linkedin.com/company/121cast/",
       "crunchbase": "https://www.crunchbase.com/organization/121cast",
       "companyType": "",
       "startDate": "",
       "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/15",
-      "extendedReason": "Acquired by a US based company, Triton Digital"
+      "extendedReason": "Triton Digital acquired the Melbourne-founded business in 2019 and continues to offer Omny Studio."
     },
     {
       "id": 42,
@@ -1834,16 +1834,16 @@
     },
     {
       "id": 87,
-      "name": "Thriday",
+      "name": "Tyro Accounting",
       "placement": "Main",
-      "previousNames": "",
-      "url": "https://www.thriday.com.au/",
-      "description": "Thriday is an all-in-one business financial management platform.",
+      "previousNames": "Thriday",
+      "url": "https://www.tyro.com/accounting/",
+      "description": "Accounting software for Australian small businesses to send invoices, reconcile transactions and prepare business activity statements.",
       "headquarters": [
-        "Melbourne"
+        "Sydney"
       ],
       "size": [
-        "Startup"
+        "Acquired"
       ],
       "categoryIds": [
         1
@@ -2234,6 +2234,16 @@
       ]
     },
     {
+      "providerId": 41,
+      "date": "2026-12-06",
+      "from": "Extended",
+      "to": "Extended",
+      "reason": "The Melbourne-founded podcast platform remains available as Omny Studio following its acquisition by Triton Digital.",
+      "sources": [
+        "https://andrewda.com/blog/omny-studio-acquired/"
+      ]
+    },
+    {
       "providerId": 50,
       "date": "2026-12-03",
       "from": "Extended",
@@ -2308,6 +2318,16 @@
       "sources": [
         "https://www.algolia.com/about/news/algolia-disrupts-market-with-search-io-acquisition-ushering-in-a-new-era-of-search-and-discovery",
         "https://www.search.io/"
+      ]
+    },
+    {
+      "providerId": 87,
+      "date": "2026-12-06",
+      "from": "Main",
+      "to": "Main",
+      "reason": "Tyro continues to offer the former Thriday product as Tyro Accounting for Australian small businesses.",
+      "sources": [
+        "https://apps.apple.com/au/app/tyro-accounting/id6761745207"
       ]
     },
     {

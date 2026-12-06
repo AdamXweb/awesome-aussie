@@ -107,7 +107,7 @@ Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQ
 | [Atlassian](https://atlassian.com/) | Tools for teams, from startup to enterprise: Atlassian provides tools such as Jira, Confluence and Trello | Sydney | Monday.com, Asana, Clickup | Moved HQ to the US. Now a Delaware company |
 | [Cascade](https://www.cascade.app/) | Strategy execution platform that helps organizations make their visions happen, through building their business and departmental plans, right through to tracking and execution of initiatives, team performance and more. | Moved OS - Aussie born | gtmhub, creately | HQ has moved Overseas to the US. see #75 to discuss. |
 | [Nitro](https://gonitro.com/) | PDF and e-sign tools to create, manage and share documents | Moved OS - Aussie born | Adobe, docusign | HQ has moved Overseas to the US. see #19 to discuss. |
-| [Omny Studio](https://omnystudio.com/) | Podcast technology platform helping teams share their content | Melbourne | Stitcher, Apple, Google, Spotify | Acquired by a US based company, Triton Digital |
+| [Omny Studio](https://www.tritondigital.com/solutions/podcasting/omny-studio) | Podcast hosting, distribution, analytics and monetisation for audio and video publishers. | Melbourne | Acast, Megaphone | Triton Digital acquired the Melbourne-founded business in 2019 and continues to offer Omny Studio. |
 
 <a id="category-5"></a>
 
