@@ -19,6 +19,7 @@ Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQ
 - [Cyber Security](#category-8)
 - [eCommerce](#category-45)
 - [Fintech](#category-1)
+- [Healthtech](#category-3)
 - [Local Business](#category-26)
 - [Productivity](#category-49)
 - [Proptech](#category-2)
@@ -50,7 +51,7 @@ Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQ
 
 | Provider | Description | HQ | Alternative to | Reason |
 | --- | --- | --- | --- | --- |
-| [Frankieone](https://www.frankieone.com/) | FrankieOne helps banks and fintechs make better decisions using a single API and dashboard to manage KYC, AML and fraud. | Melbourne |  |  |
+| [FrankieOne](https://frankieone.com/) | Connect identity, business verification and fraud checks through one API to onboard and monitor customers. | Melbourne | Alloy | Built for compliance teams at banks, fintechs and other regulated businesses. |
 
 <a id="category-45"></a>
 
@@ -73,6 +74,14 @@ Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQ
 | [Saasu](https://www.saasu.com/) | Web based accounting software for small and medium businesses | Sydney | Xero, MYOB, Intuit Quickbooks | Acquired by https://erly.app/ |
 | [Swyftx](https://swyftx.com/au/) | Swyftx is the most progressive cryptocurrency trading site to fix several problems similar to conventional cryptocurrency platforms. | Brisbane | Coinbase, Coinspot, FTX | Cryptocurrency and trading markets not the focus of main list |
 | [Up](https://up.com.au/) | Up is a digital bank designed to help you organise your money and simplify your life. Join in minutes and pay no monthly fees. - Owned by Bendigo Bank | Melbourne | Big 4 Banks | More of a financial organisation that happens to have an app, not main focus of list |
+
+<a id="category-3"></a>
+
+## Healthtech
+
+| Provider | Description | HQ | Alternative to | Reason |
+| --- | --- | --- | --- | --- |
+| [Eucalyptus](https://www.eucalyptus.health/) | Runs digital clinics that connect patients with practitioners online. In Australia, its Pilot and Juniper clinics now operate as Hims and Hers. | Sydney | Mosh | Founded in Sydney and acquired by Hims &amp; Hers in June 2026. |
 
 <a id="category-26"></a>
 
@@ -105,8 +114,8 @@ Browse the [live Extended list on Baserow](https://baserow.io/public/grid/ffGQXQ
 | Provider | Description | HQ | Alternative to | Reason |
 | --- | --- | --- | --- | --- |
 | [Atlassian](https://atlassian.com/) | Tools for teams, from startup to enterprise: Atlassian provides tools such as Jira, Confluence and Trello | Sydney | Monday.com, Asana, Clickup | Moved HQ to the US. Now a Delaware company |
-| [Cascade](https://www.cascade.app/) | Strategy execution platform that helps organizations make their visions happen, through building their business and departmental plans, right through to tracking and execution of initiatives, team performance and more. | Moved OS - Aussie born | gtmhub, creately | HQ has moved Overseas to the US. see #75 to discuss. |
-| [Nitro](https://gonitro.com/) | PDF and e-sign tools to create, manage and share documents | Moved OS - Aussie born | Adobe, docusign | HQ has moved Overseas to the US. see #19 to discuss. |
+| [Cascade](https://www.cascade.app/) | Connect strategic plans to team initiatives, assign owners and track progress against objectives in one place. | New York | WorkBoard | Founded in Sydney, Cascade lists New York as its headquarters and maintains a Sydney office. |
+| [Nitro](https://www.gonitro.com/) | Edit and convert PDFs, collect electronic signatures and track signing requests. | San Francisco | Adobe Acrobat, Docusign | Founded in Melbourne and now headquartered in San Francisco, Nitro maintains a Melbourne office. |
 | [Omny Studio](https://www.tritondigital.com/solutions/podcasting/omny-studio) | Podcast hosting, distribution, analytics and monetisation for audio and video publishers. | Melbourne | Acast, Megaphone | Triton Digital acquired the Melbourne-founded business in 2019 and continues to offer Omny Studio. |
 
 <a id="category-5"></a>

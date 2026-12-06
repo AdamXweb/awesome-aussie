@@ -3,13 +3,13 @@
   "statusCounts": {
     "providers": {
       "(blank)": 30,
-      "Active - Awesome List": 51,
-      "Active - Extended List": 20,
+      "Active - Awesome List": 49,
+      "Active - Extended List": 21,
       "Active - Game Developer List": 5,
-      "Archived": 17,
+      "Archived": 18,
       "Checking category and validity": 17,
       "Rejected": 4,
-      "Submitted": 20
+      "Submitted": 24
     }
   },
   "blocks": {
@@ -371,26 +371,26 @@
     {
       "id": 1,
       "name": "Eucalyptus",
-      "placement": "Main",
+      "placement": "Extended",
       "previousNames": "",
-      "url": "https://eucalyptus.vc/",
-      "description": "Eucalyptus builds and runs digital healthcare companies",
+      "url": "https://www.eucalyptus.health/",
+      "description": "Runs digital clinics that connect patients with practitioners online. In Australia, its Pilot and Juniper clinics now operate as Hims and Hers.",
       "headquarters": [
         "Sydney"
       ],
       "size": [
-        "Scaleup"
+        "Acquired"
       ],
       "categoryIds": [
         3
       ],
-      "alternativeTo": "",
+      "alternativeTo": "Mosh",
       "linkedIn": "https://www.linkedin.com/company/eucalyptusvc/",
       "crunchbase": "https://www.crunchbase.com/organization/eucalyptus",
       "companyType": "",
       "startDate": "",
       "issueUrl": "",
-      "extendedReason": ""
+      "extendedReason": "Founded in Sydney and acquired by Hims & Hers in June 2026."
     },
     {
       "id": 2,
@@ -977,26 +977,8 @@
     {
       "id": 40,
       "name": "Sauce",
-      "placement": "Main",
-      "previousNames": "",
-      "url": "https://sauce.app/",
-      "description": "Provides a source of truth for product knowledge. They help product managers to manage features, monitor metrics and align stakeholders directly in Slack.",
-      "headquarters": [
-        "Sydney"
-      ],
-      "size": [
-        "Startup"
-      ],
-      "categoryIds": [
-        21
-      ],
-      "alternativeTo": "zeda.io",
-      "linkedIn": "https://www.linkedin.com/company/sauceapp/",
-      "crunchbase": "",
-      "companyType": "",
-      "startDate": "",
-      "issueUrl": "",
-      "extendedReason": ""
+      "placement": "Archive",
+      "previousNames": ""
     },
     {
       "id": 41,
@@ -1123,24 +1105,24 @@
       "name": "Nitro",
       "placement": "Extended",
       "previousNames": "",
-      "url": "https://gonitro.com/",
-      "description": "PDF and e-sign tools to create, manage and share documents",
+      "url": "https://www.gonitro.com/",
+      "description": "Edit and convert PDFs, collect electronic signatures and track signing requests.",
       "headquarters": [
-        "Moved OS - Aussie born"
+        "San Francisco"
       ],
       "size": [
-        "Public Company"
+        "Acquired"
       ],
       "categoryIds": [
         19
       ],
-      "alternativeTo": "Adobe, docusign",
+      "alternativeTo": "Adobe Acrobat, Docusign",
       "linkedIn": "https://www.linkedin.com/company/go-nitro/",
       "crunchbase": "https://www.crunchbase.com/organization/nitropdf",
       "companyType": "",
       "startDate": "",
       "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/19",
-      "extendedReason": "HQ has moved Overseas to the US. see #19 to discuss."
+      "extendedReason": "Founded in Melbourne and now headquartered in San Francisco, Nitro maintains a Melbourne office."
     },
     {
       "id": 47,
@@ -1892,9 +1874,9 @@
       "placement": "Extended",
       "previousNames": "",
       "url": "https://www.cascade.app/",
-      "description": "Strategy execution platform that helps organizations make their visions happen, through building their business and departmental plans, right through to tracking and execution of initiatives, team performance and more.",
+      "description": "Connect strategic plans to team initiatives, assign owners and track progress against objectives in one place.",
       "headquarters": [
-        "Moved OS - Aussie born"
+        "New York"
       ],
       "size": [
         "Scaleup"
@@ -1902,21 +1884,21 @@
       "categoryIds": [
         19
       ],
-      "alternativeTo": "gtmhub, creately",
+      "alternativeTo": "WorkBoard",
       "linkedIn": "https://www.linkedin.com/company/cascadestrategy/",
       "crunchbase": "https://www.crunchbase.com/organization/cascade-strategy",
       "companyType": "",
       "startDate": "",
       "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/75",
-      "extendedReason": "HQ has moved Overseas to the US. see #75 to discuss."
+      "extendedReason": "Founded in Sydney, Cascade lists New York as its headquarters and maintains a Sydney office."
     },
     {
       "id": 101,
-      "name": "Frankieone",
+      "name": "FrankieOne",
       "placement": "Extended",
       "previousNames": "",
-      "url": "https://www.frankieone.com/",
-      "description": "FrankieOne helps banks and fintechs make better decisions using a single API and dashboard to manage KYC, AML and fraud.",
+      "url": "https://frankieone.com/",
+      "description": "Connect identity, business verification and fraud checks through one API to onboard and monitor customers.",
       "headquarters": [
         "Melbourne"
       ],
@@ -1926,13 +1908,13 @@
       "categoryIds": [
         8
       ],
-      "alternativeTo": "",
-      "linkedIn": "https://www.linkedin.com/company/frankie-financial/",
+      "alternativeTo": "Alloy",
+      "linkedIn": "https://www.linkedin.com/company/frankieone/",
       "crunchbase": "https://www.crunchbase.com/organization/FrankieOne",
       "companyType": "",
       "startDate": "",
       "issueUrl": "https://github.com/AdamXweb/awesome-aussie/issues/81",
-      "extendedReason": ""
+      "extendedReason": "Built for compliance teams at banks, fintechs and other regulated businesses."
     },
     {
       "id": 105,
@@ -2179,6 +2161,16 @@
   ],
   "decisions": [
     {
+      "providerId": 1,
+      "date": "2026-12-07",
+      "from": "Main",
+      "to": "Extended",
+      "reason": "Moved to Extended after Hims & Hers acquired Eucalyptus. Its Australian clinics Pilot and Juniper now operate as Hims and Hers.",
+      "sources": [
+        "https://news.hims.com/newsroom/hers-launches-in-australia"
+      ]
+    },
+    {
       "providerId": 4,
       "date": "2026-12-03",
       "from": null,
@@ -2234,6 +2226,16 @@
       ]
     },
     {
+      "providerId": 40,
+      "date": "2026-12-07",
+      "from": "Main",
+      "to": "Archive",
+      "reason": "Co-founder Matt Hinds announced that Sauce was winding down. The Sydney team built software for product teams to analyse customer feedback. Its product website was unavailable at review.",
+      "sources": [
+        "https://www.linkedin.com/posts/hindsmatt_after-4-years-im-sharing-that-were-wrapping-activity-7523493058282184704-sAfG"
+      ]
+    },
+    {
       "providerId": 41,
       "date": "2026-12-06",
       "from": "Extended",
@@ -2241,6 +2243,16 @@
       "reason": "The Melbourne-founded podcast platform remains available as Omny Studio following its acquisition by Triton Digital.",
       "sources": [
         "https://andrewda.com/blog/omny-studio-acquired/"
+      ]
+    },
+    {
+      "providerId": 46,
+      "date": "2026-12-07",
+      "from": "Extended",
+      "to": "Extended",
+      "reason": "Retained in Extended. Nitro identifies San Francisco as its headquarters and lists Melbourne among its offices.",
+      "sources": [
+        "https://www.gonitro.com/about/press/nitro-announces-completion-of-pdfpen-acquisition"
       ]
     },
     {
@@ -2341,6 +2353,26 @@
         "https://app.entrylevel.net/",
         "https://www.startwithhex.com/",
         "https://www.entrylevel.net/courses"
+      ]
+    },
+    {
+      "providerId": 95,
+      "date": "2026-12-07",
+      "from": "Extended",
+      "to": "Extended",
+      "reason": "Retained in Extended. Cascade's company profile identifies New York as its headquarters. Its website lists both New York and Sydney offices, and investor Five V Capital lists Sydney as headquarters.",
+      "sources": [
+        "https://www.linkedin.com/company/cascadestrategy/"
+      ]
+    },
+    {
+      "providerId": 101,
+      "date": "2026-12-07",
+      "from": "Extended",
+      "to": "Extended",
+      "reason": "Retained in Extended for its specialist financial compliance audience. Alloy offers a comparable identity verification workflow for banks and fintechs.",
+      "sources": [
+        "https://frankieone.com/newsroom/frankieone-and-trulioo-join-forces-to-build-trust-across-borders"
       ]
     },
     {

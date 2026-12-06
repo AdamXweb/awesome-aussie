@@ -24,13 +24,11 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 - [Events Services](#category-50)
 - [Fintech](#category-1)
 - [Food](#category-48)
-- [Healthtech](#category-3)
 - [HR](#category-27)
 - [Job Search](#category-16)
 - [Logistics](#category-17)
 - [Marketplace](#category-37)
 - [Payments](#category-35)
-- [Product Management](#category-21)
 - [Productivity](#category-49)
 - [Proptech](#category-2)
 - [Research tools](#category-4)
@@ -112,14 +110,6 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 | --- | --- | --- | --- |
 | [Me &amp; U](https://www.meandu.com/) | A mobile ordering platform that provides a visual menu and tool for table-ordering, pickup, and delivery. | Sydney | Uber, Deliveroo, Mr Yum |
 
-<a id="category-3"></a>
-
-## Healthtech
-
-| Provider | Description | HQ | Alternative to |
-| --- | --- | --- | --- |
-| [Eucalyptus](https://eucalyptus.vc/) | Eucalyptus builds and runs digital healthcare companies | Sydney |  |
-
 <a id="category-27"></a>
 
 ## HR
@@ -167,14 +157,6 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 | [Tyro](https://www.tyro.com/) | Providing tailored payment solutions and value-adding business banking products to Australian businesses. (Provide EFTPOS machines) | Sydney | ingenico |
 | [Zai](https://www.hellozai.com/) | Collect, refund, disburse &amp; reconcile online payments with API automation to simplify complex payment flows. Pay &amp; get paid instantly for operational efficiency. | Melbourne | Stripe, Paypal |
 | [Zeller](https://www.myzeller.com/) | Zeller is a payments and financial services solution for businesses to accept payments, manage their finances, and pay recipients fast. | Melbourne | Big 4 banks, Square/Block, Ingenico |
-
-<a id="category-21"></a>
-
-## Product Management
-
-| Provider | Description | HQ | Alternative to |
-| --- | --- | --- | --- |
-| [Sauce](https://sauce.app/) | Provides a source of truth for product knowledge. They help product managers to manage features, monitor metrics and align stakeholders directly in Slack. | Sydney | zeda.io |
 
 <a id="category-49"></a>
 
