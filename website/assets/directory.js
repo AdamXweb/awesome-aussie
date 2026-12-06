@@ -34,7 +34,7 @@ function enableAppearance() {
   select.value = document.documentElement.dataset.appearance || 'system';
   select.parentElement.hidden = false;
   select.addEventListener('change', () => {
-    document.documentElement.dataset.appearance = select.value;
+    applyAppearance(select.value);
     try { localStorage.setItem('awesome-aussie-appearance', select.value); } catch { /* Use the selection for this page. */ }
   });
 }

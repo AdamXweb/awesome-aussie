@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { copyFile, cp, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -5,6 +6,7 @@ import { submissionForm } from './lib/directory-links.mjs';
 import { publicUrl } from './export-directory.mjs';
 
 const assets = fileURLToPath(new URL('../website/', import.meta.url));
+const wordmark = readFileSync(join(assets, 'assets/wordmark.svg'), 'utf8').trim();
 const repo = 'https://github.com/AdamXweb/awesome-aussie';
 const mirror = 'https://codeberg.org/adamxweb/awesome-aussie';
 const licence = 'https://creativecommons.org/publicdomain/zero/1.0/';
@@ -137,9 +139,10 @@ function about(blocks = {}) {
 
 
 function search(count, categoryCount, current) {
+  const searchLabels = { Main: 'Search the directory', Extended: 'Search the extended list', Archive: 'Search the archive' };
   const otherLists = Object.entries(views).filter(([key]) => key !== current && key !== 'About');
-  return `<div class="toolbar"><div class="search" hidden><label for="search" class="sr-only">Search the ${views[current].label} listings</label>
-    <span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Search the archive' : 'Search this list'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+  return `<div class="toolbar"><div class="search" hidden><label for="search">${searchLabels[current]}</label>
+    <div class="search-field"><span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Product or decision' : 'Product, alternative or city'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div></div>
     <p class="count" role="status" aria-live="polite" data-total="${count}">${count} products${categoryCount ? ` · ${categoryCount} categories` : ''}</p></div>
     <div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(([, v]) => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`;
 }
@@ -154,14 +157,15 @@ function page(key, tools, content) {
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${escape(v.intro)}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${escape(v.intro)}"><meta property="og:url" content="${canonical}">
-<link rel="icon" href="site-assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#203f9b">
+<link rel="icon" href="site-assets/favicon.svg" type="image/svg+xml"><meta name="theme-color" data-scheme="light" media="(prefers-color-scheme: light)" content="#f4eade">
+<meta name="theme-color" data-scheme="dark" media="(prefers-color-scheme: dark)" content="#28352f">
 <script src="site-assets/appearance.js"></script><link rel="stylesheet" href="site-assets/site.css"><script defer src="site-assets/directory.js"></script>
 <script data-collect-dnt="true" async defer src="https://a.awesome-aussie.com/latest.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a>
-<header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html"><img alt="Awesome Aussie" width="90" height="46" src="site-assets/wordmark.svg"></a>
+<header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html" aria-label="Awesome Aussie home">${wordmark}</a>
 <nav class="primary" aria-label="Directory">${navigation}</nav><div class="actions"><a class="suggest" href="${submissionForm}">Suggest an entry <span aria-hidden="true">↗</span></a>
 <label class="appearance" hidden><span class="sr-only">Appearance</span><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div></header>
-<main id="content" class="wrap" tabindex="-1"><header class="intro"><h1>${key === 'Main' ? 'Software <em>made in Australia</em>' : v.title}</h1><p>${v.intro}</p></header>${tools}${content}</main>
+<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${key === 'Main' ? 'Software <em>made in Australia</em>' : v.title}</h1><p>${v.intro}</p></header>${tools}</div></div><div class="wrap directory-content">${content}</div></main>
 <footer><div class="wrap foot"><div><strong>Awesome Aussie</strong><span>Community-maintained · <a href="${licence}">CC0 1.0</a></span></div><nav aria-label="Resources"><a href="about.html#data">Directory data</a><a href="${repo}">GitHub</a><a href="${mirror}">Codeberg</a><a href="#content">Back to top ↑</a></nav></div></footer>
 <noscript><img src="https://a.awesome-aussie.com/noscript.gif" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript></body></html>\n`;
 }
