@@ -58,7 +58,7 @@ jobs:
           rsync -a --exclude='/site-assets/' source/dist/site/ site/
           cp source/{README,EXTENDED,ARCHIVE}.md site/
           cd site
-          git add -A -- .nojekyll index.html EXTENDED.html ARCHIVE.html about.html site-assets sw.js README.md EXTENDED.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
+          git add -A -- .nojekyll index.html EXTENDED.html ARCHIVE.html categories.html categories-extended.html read-all.html about.html site-assets sw.js README.md EXTENDED.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

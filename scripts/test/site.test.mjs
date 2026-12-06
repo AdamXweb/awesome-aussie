@@ -32,7 +32,18 @@ test('handles multi-category entries, old entities, absent fields and unusable U
     description: '"Colour" & light', categoryIds: [2, 1], headquarters: ['Sydney'],
   };
   const small = { version: 1, categories: [{ id: 2, name: 'Writing' }, { id: 1, name: 'Art' }], providers: [row], decisions: [] };
-  const html = renderSite(small)['index.html'];
+  const rendered = renderSite(small);
+  const html = rendered['index.html'];
+  for (const name of ['categories.html', 'read-all.html']) {
+    const page = rendered[name];
+    assert.match(page, /A &amp; B &lt;Studio&gt;/);
+    assert.doesNotMatch(page, /&amp;amp;|href="an invalid URL"/);
+    const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length);
+  }
+  assert.match(rendered['categories.html'], /2 categories · 1 product</);
+  assert.match(rendered['categories.html'], /href="index.html#category-1"/);
+  assert.match(rendered['read-all.html'], /id="doc-main-category-2"/);
   assert.equal(html.match(/id="provider-42"/g).length, 1);
   assert.equal(html.match(/data-entry="42"/g).length, 2);
   assert.equal(html.match(/data-total="1"/g).length, 1);

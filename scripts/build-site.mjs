@@ -10,10 +10,15 @@ const wordmark = readFileSync(join(assets, 'assets/wordmark.svg'), 'utf8').trim(
 const repo = 'https://github.com/AdamXweb/awesome-aussie';
 const mirror = 'https://codeberg.org/adamxweb/awesome-aussie';
 const licence = 'https://creativecommons.org/publicdomain/zero/1.0/';
+const lists = ['Main', 'Extended', 'Archive'];
+const categoryViews = { Main: 'Categories', Extended: 'ExtendedCategories' };
 const views = {
   Main: { file: 'index.html', label: 'Main list', title: 'Software made in Australia', intro: 'Find an Australian alternative to your software.' },
   Extended: { file: 'EXTENDED.html', label: 'Extended', title: 'Extended list', intro: 'Explore specialist tools and products with Australian roots. Browse the reasons for inclusion.' },
   Archive: { file: 'ARCHIVE.html', label: 'Archive', title: 'Archive', intro: 'Look up a former listing, the reason it moved and the public evidence behind the decision.' },
+  Categories: { file: 'categories.html', label: 'Categories', title: 'Browse by category', intro: 'Choose a category to compare its products in the directory.' },
+  ExtendedCategories: { file: 'categories-extended.html', label: 'Categories', title: 'Extended list by category', intro: 'Choose a category to explore specialist tools and products with Australian roots.' },
+  ReadAll: { file: 'read-all.html', label: 'Read all', title: 'Read the full directory', intro: 'Read the main list, extended list and archive together, or jump straight to a category.' },
   About: { file: 'about.html', label: 'About', title: 'About the directory', intro: 'Awesome Aussie is a community-maintained directory started by Adam Kostarelas to help people find Australian software and digital services.' },
 };
 const decode = value => String(value ?? '').replace(/&amp;/g, '&');
@@ -134,6 +139,54 @@ function archive(data, providers) {
   }), 'Decision &amp; evidence');
 }
 
+function countLabel(count, singular, plural = singular + 's') {
+  return count + ' ' + (count === 1 ? singular : plural);
+}
+
+function navLink(key, label, current, parent) {
+  const active = key === current ? 'page' : key === parent ? 'location' : '';
+  return `<a href="${views[key].file}"${active ? ` aria-current="${active}"` : ''}>${label}</a>`;
+}
+
+function scopeNav(current, categories = false) {
+  const keys = categories ? Object.keys(categoryViews) : lists;
+  return `<nav class="scope-nav" aria-label="${categories ? 'Category' : 'Directory'} lists">${keys.map(key =>
+    navLink(categories ? categoryViews[key] : key, views[key].label, current)).join('')}</nav>`;
+}
+
+function categoryCards(groups, placement) {
+  return `<div class="category-grid">${groups.map(g =>
+    `<section class="category-card"><header><h2><a href="${views[placement].file}#category-${g.id}">${text(g.name)}</a></h2>
+    <span class="card-count">${countLabel(g.rows.length, 'product')}</span></header>
+    <ul>${g.rows.map(p => `<li data-product="${p.id}">${external(p.name, p.url)}</li>`).join('')}</ul></section>`).join('')}</div>`;
+}
+
+function readTable(group, placement) {
+  const columns = ['Product', 'Description', 'Alternative to', 'Headquarters'];
+  const rows = group.rows.map(p => {
+    const reason = placement === 'Extended' && p.extendedReason
+      ? `<p class="read-reason"><span>Why extended</span> ${text(p.extendedReason)}</p>` : '';
+    const values = [text(p.description) + reason, text(p.alternativeTo), text(p.headquarters?.join(', '))];
+    return `<tr role="row" data-read-id="${p.id}"><th role="rowheader" scope="row">${external(p.name, p.url)}</th>
+      ${values.map((value, i) => `<td role="cell"><span class="cell-label" aria-hidden="true">${columns[i + 1]}</span><div>${value || '—'}</div></td>`).join('')}</tr>`;
+  });
+  // The explicit roles preserve table navigation in browsers that map the stacked mobile layout to blocks.
+  return `<table class="read-table" role="table"><caption class="sr-only">${text(group.name)} · ${views[placement].label}</caption>
+    <thead role="rowgroup"><tr role="row">${columns.map(c => `<th role="columnheader" scope="col">${c}</th>`).join('')}</tr></thead>
+    <tbody role="rowgroup">${rows.join('')}</tbody></table>`;
+}
+
+function readAll(groups, providers, archived) {
+  const sectionId = key => 'doc-' + key.toLowerCase();
+  const links = lists.map(key => `<a href="#${sectionId(key)}">${views[key].label} <span>${providers[key].length}</span></a>`);
+  const contents = Object.keys(categoryViews).map(key => `<div><strong>${views[key].label}</strong><ul>${groups[key].map(g =>
+    `<li><a href="#${sectionId(key)}-category-${g.id}">${text(g.name)}</a></li>`).join('')}</ul></div>`);
+  return `<article class="read-all"><nav class="doc-jumps" aria-label="Jump to a list">${links.join('')}</nav>
+    <details class="doc-contents"><summary>Contents by category</summary><div>${contents.join('')}</div></details>
+    ${lists.map(key => `<section id="${sectionId(key)}" class="doc-section"><h2>${views[key].label} <small>${countLabel(providers[key].length, 'product')}</small></h2>
+    ${key === 'Archive' ? archived : groups[key].map(g => `<section id="${sectionId(key)}-category-${g.id}"><h3>${text(g.name)}</h3>${readTable(g, key)}</section>`).join('')}</section>`).join('')}</article>`;
+}
+
 // The public editorial blocks use paragraphs, inline links and bold emphasis.
 function editorialBlock(markdown = '') {
   return markdown.trim().split(/\n\s*\n/).filter(Boolean).map(paragraph => {
@@ -186,14 +239,26 @@ function about(blocks = {}) {
 }
 
 
+function searchField(id, label, placeholder) {
+  return `<div class="search" hidden><label for="${id}">${label}</label>
+    <div class="search-field"><span class="glass" aria-hidden="true"></span><input id="${id}" type="search" placeholder="${placeholder}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div></div>`;
+}
+
 function search(count, categoryCount, current) {
   const searchLabels = { Main: 'Search the directory', Extended: 'Search the extended list', Archive: 'Search the archive' };
-  const otherLists = Object.entries(views).filter(([key]) => key !== current && key !== 'About');
+  const otherLists = lists.filter(key => key !== current).map(key => views[key]);
   return {
-    toolbar: `<div class="toolbar"><div class="search" hidden><label for="search">${searchLabels[current]}</label>
-    <div class="search-field"><span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Product or decision' : 'Product, alternative or city'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div></div>
+    toolbar: `<div class="toolbar">${searchField('search', searchLabels[current], current === 'Archive' ? 'Product or decision' : 'Product, alternative or city')}
     <p class="count" role="status" aria-live="polite" data-total="${count}">${count} products${categoryCount ? ` · ${categoryCount} categories` : ''}</p></div>`,
-    empty: `<div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(([, v]) => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`,
+    empty: `<div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(v => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`,
+  };
+}
+
+function categorySearch(count, groups) {
+  return {
+    toolbar: `<div class="toolbar">${searchField('category-search', 'Find a category or product', 'Category or product name')}
+      <p class="count" role="status">${countLabel(groups, 'category', 'categories')} · ${countLabel(count, 'product')}</p></div>`,
+    empty: '<div class="empty" hidden><h2>No matches</h2><p>Try another category or product name, or <button type="button" id="clear-search">clear the search</button>.</p></div>',
   };
 }
 
@@ -201,8 +266,12 @@ function page(key, tools, content) {
   const v = views[key];
   const title = key === 'Main' ? 'Awesome Aussie | Software made in Australia' : `${v.title} | Awesome Aussie`;
   const canonical = 'https://awesome-aussie.com/' + (key === 'Main' ? '' : v.file);
-  const navigation = Object.entries(views).map(([section, info]) =>
-    `<a href="${info.file}"${key === section ? ' aria-current="page"' : ''}>${info.label}</a>`).join('');
+  const categoryPage = Object.values(categoryViews).includes(key);
+  const parent = categoryPage ? 'Categories' : lists.includes(key) ? 'Main' : key;
+  const navigation = [['Main', 'Directory'], ['Categories', 'Categories'], ['ReadAll', 'Read all'], ['About', 'About']]
+    .map(([section, label]) => navLink(section, label, key, parent)).join('');
+  const scopes = categoryPage || lists.includes(key) ? scopeNav(key, categoryPage) : '';
+  const heading = key === 'Main' ? 'Software <em>made in Australia</em>' : categoryPage ? 'Browse <em>by category</em>' : v.title;
   return `<!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title><meta name="description" content="${escape(v.intro)}"><link rel="canonical" href="${canonical}">
@@ -213,9 +282,9 @@ function page(key, tools, content) {
 <script data-collect-dnt="true" async defer src="https://a.awesome-aussie.com/latest.js"></script></head>
 <body><a class="skip" href="#content">Skip to content</a>
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html" aria-label="Awesome Aussie home">${wordmark}</a>
-<nav class="primary" aria-label="Directory">${navigation}</nav><div class="actions"><a class="suggest" href="${submissionForm}">Suggest an entry <span aria-hidden="true">↗</span></a>
+<nav class="primary" aria-label="Site">${navigation}</nav><div class="actions"><a class="suggest" href="${submissionForm}">Suggest an entry <span aria-hidden="true">↗</span></a>
 <label class="appearance" hidden><span class="sr-only">Appearance</span><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div></header>
-<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${key === 'Main' ? 'Software <em>made in Australia</em>' : v.title}</h1><p>${v.intro}</p></header>${tools?.toolbar ?? ''}</div></div><div class="wrap directory-content">${tools?.empty ?? ''}${content}</div></main>
+<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${heading}</h1><p>${v.intro}</p></header>${tools?.toolbar ?? ''}</div></div><div class="wrap directory-content">${scopes}${tools?.empty ?? ''}${content}</div></main>
 <footer><div class="wrap foot"><div><strong>Awesome Aussie</strong><span>Community-maintained · <a href="${licence}">CC0 1.0</a></span></div><nav aria-label="Resources"><a href="about.html#data">Directory data</a><a href="${repo}">GitHub</a><a href="${mirror}">Codeberg</a><a href="#content">Back to top ↑</a></nav></div></footer>
 <noscript><img src="https://a.awesome-aussie.com/noscript.gif" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript></body></html>\n`;
 }
@@ -223,15 +292,18 @@ function page(key, tools, content) {
 export function renderSite(data) {
   if (data.version !== 1) throw new Error('Unsupported snapshot version.');
   const pages = {};
-  for (const [key, view] of Object.entries(views)) {
-    const providers = data.providers.filter(p => p.placement === key).sort(byName);
-    if (key === 'About') pages[view.file] = page(key, null, about(data.blocks));
-    else if (key === 'Archive') pages[view.file] = page(key, search(providers.length, 0, key), archive(data, providers));
-    else {
-      const groups = groupProviders(data, providers);
-      pages[view.file] = page(key, search(providers.length, groups.length, key), listing(groups));
-    }
+  const providers = Object.fromEntries(lists.map(key => [key, data.providers.filter(p => p.placement === key).sort(byName)]));
+  const groups = {};
+  for (const [key, categoryView] of Object.entries(categoryViews)) {
+    groups[key] = groupProviders(data, providers[key]);
+    const count = providers[key].length;
+    pages[views[key].file] = page(key, search(count, groups[key].length, key), listing(groups[key]));
+    pages[views[categoryView].file] = page(categoryView, categorySearch(count, groups[key].length), categoryCards(groups[key], key));
   }
+  const archived = archive(data, providers.Archive);
+  pages[views.Archive.file] = page('Archive', search(providers.Archive.length, 0, 'Archive'), archived);
+  pages[views.ReadAll.file] = page('ReadAll', null, readAll(groups, providers, archived));
+  pages[views.About.file] = page('About', null, about(data.blocks));
   return pages;
 }
 

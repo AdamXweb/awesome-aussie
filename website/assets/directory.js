@@ -63,10 +63,11 @@ function trackCategory(groups, signal) {
   return schedule;
 }
 
+const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en-AU');
+
 function enableSearch(signal) {
   const input = document.getElementById('search');
   if (!input) return;
-  const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en-AU');
   const records = [...document.querySelectorAll('[data-entry]')].map(row => ({
     row, text: fold(row.dataset.search),
   }));
@@ -79,10 +80,7 @@ function enableSearch(signal) {
   const empty = document.querySelector('.empty');
   const content = document.querySelector('.list-layout') || document.querySelector('main table');
   const otherLinks = [...empty.querySelectorAll('[data-other]')];
-  const url = new URL(location.href);
-  function apply() {
-    const query = input.value.trim();
-    const words = fold(query).split(/\s+/).filter(Boolean);
+  bindSearch(input, signal, (words, query) => {
     const matches = new Set();
     for (const { row, text } of records) {
       row.hidden = !words.every(word => text.includes(word));
@@ -103,6 +101,44 @@ function enableSearch(signal) {
       if (query) target.searchParams.set('q', query); else target.searchParams.delete('q');
       link.href = target.href;
     }
+  });
+}
+
+function enableCategorySearch(signal) {
+  const input = document.getElementById('category-search');
+  if (!input) return;
+  const cards = [...document.querySelectorAll('.category-card')].map(card => ({
+    card, name: fold(card.querySelector('h2').textContent), count: card.querySelector('.card-count'),
+    products: [...card.querySelectorAll('[data-product]')].map(row => ({ row, name: fold(row.textContent) })),
+  }));
+  const empty = document.querySelector('.empty');
+  const status = document.querySelector('.count');
+  const productCount = n => n === 1 ? '1 product' : n + ' products';
+  bindSearch(input, signal, words => {
+    const ids = new Set();
+    let categories = 0;
+    for (const { card, name, count, products } of cards) {
+      let visible = 0;
+      for (const product of products) {
+        product.row.hidden = !words.every(word => name.includes(word) || product.name.includes(word));
+        if (!product.row.hidden) {
+          visible++;
+          ids.add(product.row.dataset.product);
+        }
+      }
+      card.hidden = visible === 0;
+      if (visible) categories++;
+      count.textContent = productCount(visible);
+    }
+    status.textContent = (categories === 1 ? '1 category' : categories + ' categories') + ' · ' + productCount(ids.size);
+    empty.hidden = words.length === 0 || ids.size > 0;
+  });
+}
+
+function bindSearch(input, signal, filter) {
+  function apply() {
+    const query = input.value.trim();
+    filter(fold(query).split(/\s+/).filter(Boolean), query);
   }
   function edit() {
     apply();
@@ -117,7 +153,7 @@ function enableSearch(signal) {
     input.focus();
   }
   input.closest('.search').hidden = false;
-  input.value = url.searchParams.get('q') || '';
+  input.value = new URL(location.href).searchParams.get('q') || '';
   apply();
   input.addEventListener('input', edit);
   document.getElementById('clear-search').addEventListener('click', clear);
@@ -130,7 +166,7 @@ function enableSearch(signal) {
       event.preventDefault();
       clear();
     }
-  });
+  }, { signal });
 }
 
 restoreBookmark();
@@ -145,3 +181,4 @@ if (menu) {
   small.addEventListener('change', adapt);
 }
 enableSearch();
+enableCategorySearch();

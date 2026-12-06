@@ -62,8 +62,8 @@ async function openPage(t, options = {}) {
   return page;
 }
 
-async function navigate(page, label) {
-  const link = page.getByRole('navigation', { name: 'Directory', exact: true }).getByRole('link', { name: label, exact: true });
+async function navigate(page, label, region = ['Main list', 'Extended', 'Archive'].includes(label) ? 'Directory lists' : 'Site') {
+  const link = page.getByRole('navigation', { name: region, exact: true }).getByRole('link', { name: label, exact: true });
   const target = new URL(await link.getAttribute('href'), page.url()).href;
   await Promise.all([page.waitForURL(target, { waitUntil: 'load' }), link.click()]);
 }
@@ -134,7 +134,7 @@ for (const placement of ['Main', 'Extended', 'Archive']) {
 
 test('mobile category navigation, shared queries, appearance and old bookmarks', async t => {
   const page = await openPage(t, { viewport: { width: 320, height: 720 }, colorScheme: 'light' });
-  await page.getByText('Categories', { exact: true }).click();
+  await page.locator('.category-menu summary').click();
   const category = page.locator('[data-index]').first();
   const anchor = await category.getAttribute('href');
   await category.click();
@@ -185,6 +185,95 @@ test('directory and native details work with JavaScript disabled', async t => {
   }
   await navigate(page, 'About');
   await page.getByRole('heading', { name: 'Directory data' }).waitFor();
+});
+
+test('category browsing filters by category and product and links to the detailed list', async t => {
+  const page = await openPage(t, { viewport: { width: 320, height: 720 } });
+  await navigate(page, 'Categories');
+  for (const placement of ['Main', 'Extended']) {
+    if (placement === 'Extended') await navigate(page, 'Extended', 'Category lists');
+    const products = data.providers.filter(p => p.placement === placement).sort(sortNamed);
+    const groups = [...categories].map(([id, name]) => ({
+      id, name, products: products.filter(p => (p.categoryIds.length ? p.categoryIds : [0]).includes(id)),
+    })).filter(g => g.products.length).sort(sortNamed);
+    const cards = page.locator('.category-card');
+    const actual = await cards.evaluateAll(nodes => nodes.map(card => ({
+      category: card.querySelector('h2 a').textContent, target: card.querySelector('h2 a').getAttribute('href'),
+      products: [...card.querySelectorAll('li')].map(li => [+li.dataset.product, li.textContent, li.querySelector('a')?.href]),
+    })));
+    const list = placement === 'Main' ? 'index.html' : 'EXTENDED.html';
+    assert.deepEqual(actual, groups.map(g => ({
+      category: text(g.name), target: list + '#category-' + g.id,
+      products: g.products.map(p => [p.id, text(p.name), links([p.url])[0]]),
+    })));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const product = products.find(p => p.categoryIds.length > 1) || products[0];
+    const input = page.getByRole('searchbox');
+    await input.fill(text(product.name));
+    const visible = await page.locator('[data-product]:visible').evaluateAll(rows => rows.map(row => +row.dataset.product));
+    assert.equal(visible.filter(id => id === product.id).length, product.categoryIds.length || 1);
+    const count = new Set(visible).size;
+    assert.ok((await page.getByRole('status').textContent()).endsWith(' · ' + count + (count === 1 ? ' product' : ' products')));
+    await input.fill('unknown-product-e2e');
+    await page.getByRole('button', { name: 'clear the search' }).click();
+    assert.equal(await input.evaluate(el => el === document.activeElement), true);
+    await input.fill(text(groups[0].name));
+    assert.equal(await cards.first().locator('li:visible').count(), groups[0].products.length);
+    await cards.first().getByRole('heading').getByRole('link').click();
+    await page.waitForURL('**/' + list + '#category-' + groups[0].id);
+    assert.equal(await page.locator('.primary [aria-current]').textContent(), 'Directory');
+    await navigate(page, 'Categories');
+  }
+});
+
+test('Categories and the complete linked reading view work without JavaScript', async t => {
+  const page = await openPage(t, { javaScriptEnabled: false });
+  await navigate(page, 'Categories');
+  assert.equal(await page.getByRole('searchbox').count(), 0);
+  assert.ok(await page.locator('.category-card li').first().isVisible());
+  await navigate(page, 'Read all');
+  assert.equal(await page.locator('.primary [aria-current]').textContent(), 'Read all');
+  for (const placement of ['Main', 'Extended', 'Archive']) {
+    const id = 'doc-' + placement.toLowerCase();
+    const section = page.locator('#' + id);
+    const products = data.providers.filter(p => p.placement === placement);
+    const rows = await section.locator('[data-read-id], [data-entry]').evaluateAll(nodes => nodes.map(row => ({
+      id: +(row.dataset.readId ?? row.dataset.entry), name: row.querySelector('th').textContent,
+      url: row.querySelector('th a')?.href, description: row.querySelector('td').textContent,
+      fields: [...row.querySelectorAll('td > div')].map(el => el.textContent), reviewed: row.querySelector('time')?.dateTime,
+      sources: [...row.querySelectorAll('.facts a')].map(a => a.href),
+    })));
+    assert.deepEqual(new Set(rows.map(row => row.id)), new Set(products.map(p => p.id)));
+    for (const p of products) {
+      const matches = rows.filter(row => row.id === p.id);
+      assert.equal(matches.length, placement === 'Archive' ? 1 : p.categoryIds.length || 1);
+      for (const row of matches) {
+        assert.equal(row.name, text(p.name));
+        if (placement === 'Archive') {
+          const decision = decisions.get(p.id);
+          assert.equal(row.description, text(decision.reason));
+          assert.equal(row.reviewed, decision.date);
+          assert.deepEqual(row.sources, links(decision.sources));
+        } else {
+          assert.equal(row.url, links([p.url])[0]);
+          assert.equal(row.fields[0], text(p.description) + (placement === 'Extended' && p.extendedReason ? 'Why extended ' + text(p.extendedReason) : ''));
+          assert.equal(row.fields[1], text(p.alternativeTo) || '—');
+          assert.equal(row.fields[2], text(p.headquarters.join(', ')) || '—');
+        }
+      }
+    }
+    await page.locator('.doc-jumps a[href="#' + id + '"]').click();
+    assert.equal(new URL(page.url()).hash, '#' + id);
+  }
+  await page.locator('.doc-contents summary').click();
+  assert.ok(await page.locator('.doc-contents a').evaluateAll(nodes => nodes.every(a => document.getElementById(a.hash.slice(1)))));
+  await page.locator('.doc-contents a').last().click();
+  assert.match(new URL(page.url()).hash, /^#doc-extended-category-/);
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Read all at ' + width);
+    assert.ok(await page.locator('[data-read-id]').first().isVisible());
+  }
 });
 
 test('About downloads contain the published snapshot and decision history', async t => {
