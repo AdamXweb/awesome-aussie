@@ -1,10 +1,10 @@
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { submissionForm } from './lib/directory-links.mjs';
-import { writeSite } from './build-site.mjs';
+import { readmeLogoPath, writeSite } from './build-site.mjs';
 import { publicUrl } from './export-directory.mjs';
 
 const compare = (a, b) => a < b ? -1 : a > b ? 1 : 0;
@@ -23,6 +23,9 @@ function table(headings, rows) {
   return [headings, headings.map(() => '---'), ...rows].map(row => '| ' + row.join(' | ') + ' |').join('\n');
 }
 const lists = `[Main](README.md) · [Extended](EXTENDED.md) · [Archive](ARCHIVE.md) · [Suggest a change](${submissionForm}) · [Directory data](data/directory.json ':ignore') · [SQLite download](https://awesome-aussie.com/awesome-aussie.sqlite)`;
+const brandHeader = `<p align="center"><a href="https://awesome-aussie.com/"><img src="${readmeLogoPath}" width="240" alt="Awesome Aussie directory"></a></p>`;
+// Earlier snapshots stored this banner inside each editorial introduction.
+const oldBanner = '<p align="center"><a href="https://github.com/adamxweb/awesome-aussie"><img src="https://user-images.githubusercontent.com/6800453/186379269-07a5a3d0-7c83-4db6-98cf-ca62d77b6303.png" /></a></p>';
 
 function providerPage(data, placement) {
   const extended = placement === 'Extended';
@@ -34,7 +37,8 @@ function providerPage(data, placement) {
   const toc = sections.map(section => `- [${cell(section.name)}](#category-${section.id})`).join('\n');
   const headings = ['Provider', 'Description', 'HQ', 'Alternative to'];
   if (extended) headings.push('Reason');
-  const parts = [blocks[extended ? 'GithubAboutExtended' : 'GithubAbout'], lists, '### Categories', toc];
+  const intro = blocks[extended ? 'GithubAboutExtended' : 'GithubAbout'] ?? '';
+  const parts = [brandHeader, intro.startsWith(oldBanner) ? intro.slice(oldBanner.length).trimStart() : intro, lists, '### Categories', toc];
   for (const category of sections) {
     const rows = category.rows.map(row => {
       const cells = [link(row.name, row.url), cell(row.description), cell(row.headquarters.join(', ')), cell(row.alternativeTo)];
@@ -56,7 +60,7 @@ export function renderDirectory(data) {
   });
   return {
     'README.md': providerPage(data, 'Main'), 'EXTENDED.md': providerPage(data, 'Extended'),
-    'ARCHIVE.md': ['# Archived providers', lists,
+    'ARCHIVE.md': [brandHeader, '# Archived providers', lists,
       '[Browse the live archive on Baserow](https://baserow.io/public/grid/IBmXi0-YDWBW5OJy4rPkuuR-qNXiEX-Basy9PBmHEdI)',
       table(['Provider', 'Reviewed on', 'Decision', 'Evidence'], archiveRows)].join('\n\n') + '\n',
   };
@@ -121,7 +125,11 @@ async function main() {
     await rename(temporary, path);
   } finally { await rm(temporary, { force: true }); }
   for (const [name, markdown] of Object.entries(pages)) await writeFile(join(directory, name), markdown);
-  await writeSite(data, values.input, path, join(dist, 'site'));
+  const site = join(dist, 'site');
+  await writeSite(data, values.input, path, site);
+  const logo = join(directory, readmeLogoPath);
+  await mkdir(dirname(logo), { recursive: true });
+  await copyFile(join(site, readmeLogoPath), logo);
   console.log('Built the Markdown lists, SQLite database and website in dist/site.');
 }
 

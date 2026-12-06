@@ -8,6 +8,19 @@ import { writeShareImages } from './lib/share-images.mjs';
 
 const assets = fileURLToPath(new URL('../website/', import.meta.url));
 const wordmark = readFileSync(join(assets, 'assets/wordmark.svg'), 'utf8').trim();
+export const readmeLogoPath = 'site-assets/readme-wordmark.svg';
+
+// README renderers can choose a theme independently of the browser. Pair the
+// ink and paper inside the image so the wordmark has contrast in either case.
+function readmeWordmark() {
+  const inset = wordmark.replace('<svg ', '<svg x="22" y="14" width="176" height="90" ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 118" role="img" aria-labelledby="brand-title">
+<title id="brand-title">Awesome Aussie</title>
+<style>@media (prefers-color-scheme: dark) { #paper { fill: #28352f } #ink { color: #f4eade } }</style>
+<rect id="paper" width="220" height="118" rx="8" fill="#f4eade"/>
+<g id="ink" color="#254d4d">${inset}</g>
+</svg>\n`;
+}
 const repo = 'https://github.com/AdamXweb/awesome-aussie';
 const mirror = 'https://codeberg.org/adamxweb/awesome-aussie';
 const licence = 'https://creativecommons.org/publicdomain/zero/1.0/';
@@ -360,6 +373,7 @@ export async function writeSite(data, input, sqlite, out) {
   await mkdir(join(out, 'category'));
   for (const [name, html] of Object.entries(pages)) await writeFile(join(out, name), html);
   await cp(join(assets, 'assets'), join(out, 'site-assets'), { recursive: true });
+  await writeFile(join(out, readmeLogoPath), readmeWordmark());
   const cards = [...Object.values(views), ...data.categories.map(categoryView)];
   if (pages['category/0.html']) cards.push(categoryView({ id: 0, name: 'Uncategorised' }));
   await writeShareImages(cards.map(shareCard), join(out, 'site-assets/social'));

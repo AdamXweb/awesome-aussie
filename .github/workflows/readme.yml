@@ -31,7 +31,7 @@ jobs:
         run: |
           node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs
           node scripts/build-directory.mjs
-          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
+          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md site-assets/readme-wordmark.svg
           node --test scripts/e2e/*.test.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -87,3 +87,4 @@ jobs:
             README.md
             EXTENDED.md
             ARCHIVE.md
+            site-assets/readme-wordmark.svg
