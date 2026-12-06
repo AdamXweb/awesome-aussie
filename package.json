@@ -11,7 +11,8 @@
     "issues": "node scripts/sync-github-issues.mjs",
     "check-schema": "node scripts/check-schema.mjs",
     "check-links": "node scripts/check-links.mjs",
-    "test": "node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs"
+    "test": "node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs",
+    "test:e2e": "node scripts/build-directory.mjs && node --test scripts/e2e/*.test.mjs"
   },
   "author": "@adamxweb",
   "license": "CC0-1.0",
@@ -26,5 +27,8 @@
   "bugs": {
     "url": "https://github.com/AdamXweb/awesome-aussie/issues"
   },
-  "homepage": "https://github.com/AdamXweb/awesome-aussie#readme"
+  "homepage": "https://github.com/AdamXweb/awesome-aussie#readme",
+  "devDependencies": {
+    "playwright-core": "1.65.2"
+  }
 }
