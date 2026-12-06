@@ -1,4 +1,4 @@
-<p align="center"><a href="https://github.com/adamxweb/awesome-aussie"><img src="https://user-images.githubusercontent.com/6800453/186379269-07a5a3d0-7c83-4db6-98cf-ca62d77b6303.png" /></a></p>
+<p align="center"><a href="https://awesome-aussie.com/"><img src="site-assets/readme-wordmark.svg" width="240" alt="Awesome Aussie directory"></a></p>
 
 *<p align="center">A curated list of Australian based apps, software, and providers 🦘🇦🇺</p>*
 
