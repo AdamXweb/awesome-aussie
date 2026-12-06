@@ -101,12 +101,13 @@ h2 { font-size: clamp(1.5rem, 2.3vw, 2.05rem); line-height: 1.17; font-weight: 5
 .category + .category { margin-top: 2.15rem; }
 .category:not([hidden]) ~ .category thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .category h2 { margin-bottom: .55rem; }
-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; border-top: 2px solid var(--ink); }
-.name-col { width: 28%; }
+table { --name-width: 28%; width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; border-top: 2px solid var(--ink); }
+.name-col { width: var(--name-width); }
 th, td { vertical-align: top; text-align: left; overflow-wrap: anywhere; }
 thead th { padding-block: .45rem; color: var(--muted); font-size: .72rem; letter-spacing: .065em; text-transform: uppercase; font-weight: 630; }
-tr { border-bottom: 1px solid var(--line); }
-tbody th, tbody td { padding-block: .9rem; }
+thead, tbody { border-bottom: 1px solid var(--line); }
+tbody th, tbody td { padding-block: .9rem 0; }
+.entry-facts { padding: 0 0 .9rem var(--name-width); }
 th:first-child { padding-right: clamp(.75rem, 2vw, 1.5rem); }
 tbody th { color: var(--ink); font-weight: 650; }
 td { line-height: 1.55; }
@@ -154,15 +155,19 @@ footer { border-top: 1px solid var(--line); }
   .intro { padding-top: 1.9rem; }
   .intro h1 em { display: inline-block; }
   .intro p { font-size: .95rem; }
-  .name-col { width: max(7.5rem, 30%); }
   tbody th, td { font-size: .92rem; }
   .facts > div, .quick-facts > div { grid-template-columns: minmax(5.5rem, 36%) minmax(0, 1fr); gap: .45rem; }
   .facts > div, .quick-facts > div, .reason { font-size: .79rem; }
+}
+@media (max-width: 30rem) {
+  table { --name-width: 7.5rem; }
+  .entry-facts { padding-inline-start: 0; }
+  .entry-facts .quick-facts > div, .entry-facts .facts > div { grid-template-columns: min(calc(var(--name-width) - .45rem), 33%) minmax(0, 1fr); }
 }
 @media print {
   :root { color-scheme: light; }
   .mast, .search, .index, .foot nav, .skip { display: none !important; }
   .wrap { width: 100%; padding-inline: 0; }
   .list-layout { display: block; }
-  tr { break-inside: avoid; }
+  tbody { break-inside: avoid; }
 }

@@ -24,6 +24,8 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - name: Test and rebuild from the committed public snapshot
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
         run: |
           node --test scripts/test/*.test.mjs scripts/lib/*.test.mjs
           node scripts/build-directory.mjs

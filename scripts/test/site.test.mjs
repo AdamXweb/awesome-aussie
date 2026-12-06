@@ -17,7 +17,11 @@ test('each software list is fully rendered with stable, unique anchors and row h
       assert.ok(html.includes(`href="#category-${id}"`));
       assert.ok(html.includes(`id="category-${id}"`));
     }
-    assert.match(html, /<th scope="row">/);
+    const records = [...html.matchAll(/<tbody data-entry="(\d+)"[^>]*>([\s\S]*?)<\/tbody>/g)];
+    assert.deepEqual(new Set(records.map(match => Number(match[1]))), new Set(providers.map(p => p.id)));
+    for (const [, , body] of records) {
+      assert.match(body, /<tr><th scope="rowgroup">.*?<\/th><td>[\s\S]*?<\/td><\/tr>\s*<tr><td colspan="2" class="entry-facts">[\s\S]*?<\/td><\/tr>/);
+    }
     assert.match(html, /<th scope="col">Product<\/th>/);
   }
 });
@@ -32,7 +36,7 @@ test('handles multi-category entries, old entities, absent fields and unusable U
   assert.equal(html.match(/id="provider-42"/g).length, 1);
   assert.equal(html.match(/data-entry="42"/g).length, 2);
   assert.equal(html.match(/data-total="1"/g).length, 1);
-  assert.match(html, /<th scope="row">A &amp; B &lt;Studio&gt;<\/th>/);
+  assert.match(html, /<th scope="rowgroup">A &amp; B &lt;Studio&gt;<\/th>/);
   assert.match(html, /&quot;Colour&quot; &amp; light/);
   assert.doesNotMatch(html, /&amp;amp;|href="an invalid URL"/);
   assert.ok(html.indexOf('id="category-1"') < html.indexOf('id="category-2"'));
@@ -48,7 +52,7 @@ test('extended reasons and the archive review date, sources and reason travel wi
     { id: 2, placement: 'Archive', name: 'Retired tool' },
   ], decisions: [{ providerId: 2, to: 'Archive', reason: 'Closed in June', date: '2026-07-01', sources: ['https://example.com/news'] }] };
   const html = renderSite(small);
-  assert.match(html['EXTENDED.html'], /<th scope="row"><a href="https:\/\/example\.com\/">Example<\/a>/);
+  assert.match(html['EXTENDED.html'], /<th scope="rowgroup"><a href="https:\/\/example\.com\/">Example<\/a>/);
   assert.match(html['EXTENDED.html'], /Changed ownership/);
   const archive = html['ARCHIVE.html'];
   for (const value of ['Retired tool', 'Closed in June', 'datetime="2026-07-01"', 'href="https://example.com/news"']) assert.ok(archive.includes(value));

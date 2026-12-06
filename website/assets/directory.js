@@ -64,7 +64,7 @@ function enableSearch() {
       if (!row.hidden) matches.add(row.dataset.entry);
     }
     for (const { group, link } of groups) {
-      const visible = group.querySelectorAll('tr[data-entry]:not([hidden])').length;
+      const visible = group.querySelectorAll('[data-entry]:not([hidden])').length;
       group.hidden = !visible;
       link.hidden = !visible;
       link.querySelector('.index-count').textContent = visible;

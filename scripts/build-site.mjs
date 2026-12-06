@@ -32,7 +32,15 @@ function facts(rows, className = 'facts') {
 
 function table(title, rows, column = 'Description') {
   return `<table><caption class="sr-only">${text(title)}</caption><colgroup><col class="name-col"><col></colgroup>
-    <thead><tr><th scope="col">Product</th><th scope="col">${column}</th></tr></thead><tbody>${rows.join('\n')}</tbody></table>`;
+    <thead><tr><th scope="col">Product</th><th scope="col">${column}</th></tr></thead>${rows.join('\n')}</table>`;
+}
+
+// The facts belong to the same row group as the product. Spanning both columns
+// gives narrow screens room for a field label and its value side by side.
+function productRecord(id, first, search, name, description, details) {
+  return `<tbody data-entry="${id}" data-search="${text(search)}"${first ? ` id="provider-${id}"` : ''}>
+    <tr><th scope="rowgroup">${name}</th><td>${description}</td></tr>
+    <tr><td colspan="2" class="entry-facts">${details}</td></tr></tbody>`;
 }
 
 function groupProviders(data, providers) {
@@ -57,10 +65,9 @@ function providerRow(p, categoryNames, first) {
   ]);
   const search = [p.name, p.description, p.alternativeTo, location, ...categoryNames, p.previousNames, p.extendedReason].filter(Boolean).join(' ');
   const reason = p.placement === 'Extended' && p.extendedReason ? `<div class="reason"><strong>Why extended</strong> ${text(p.extendedReason)}</div>` : '';
-  return `<tr data-entry="${p.id}" data-search="${text(search)}"${first ? ` id="provider-${p.id}"` : ''}>
-    <th scope="row">${external(p.name, p.url)}</th>
-    <td>${text(p.description)}${reason}${quick.length ? facts(quick, 'quick-facts') : ''}
-    <details class="record"><summary>Details<span class="sr-only"> for ${text(p.name)}</span></summary>${fields}</details></td></tr>`;
+  const details = `${quick.length ? facts(quick, 'quick-facts') : ''}
+    <details class="record"><summary>Details<span class="sr-only"> for ${text(p.name)}</span></summary>${fields}</details>`;
+  return productRecord(p.id, first, search, external(p.name, p.url), text(p.description) + reason, details);
 }
 
 
@@ -92,8 +99,8 @@ function archive(data, providers) {
     if (decision?.to !== 'Archive') throw new Error(`Missing archive decision for provider ${p.id}.`);
     const evidence = decision.sources.filter(url => publicUrl(url)).map((url, i) =>
       external(`${new URL(url).hostname.replace(/^www\./, '')} (${i + 1})`, url)).join(' · ');
-    return `<tr id="provider-${p.id}" data-entry="${p.id}" data-search="${text([p.name, decision.reason, decision.date].join(' '))}"><th scope="row">${text(p.name)}</th><td>${text(decision.reason)}
-      ${facts([['Reviewed', `<time datetime="${text(decision.date)}">${text(decision.date)}</time>`], ['Evidence', evidence]])}</td></tr>`;
+    const details = facts([['Reviewed', `<time datetime="${text(decision.date)}">${text(decision.date)}</time>`], ['Evidence', evidence]]);
+    return productRecord(p.id, true, [p.name, decision.reason, decision.date].join(' '), text(p.name), text(decision.reason), details);
   }), 'Decision &amp; evidence');
 }
 
