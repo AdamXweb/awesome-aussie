@@ -2347,6 +2347,16 @@
       ]
     },
     {
+      "providerId": 134,
+      "date": "2026-12-06",
+      "from": "Archive",
+      "to": "Archive",
+      "reason": "Kynd announced that its NDIS support-worker marketplace was no longer available.",
+      "sources": [
+        "https://web.archive.org/web/20260514032554/https://kynd.com.au/"
+      ]
+    },
+    {
       "providerId": 137,
       "date": "2026-12-03",
       "from": null,
@@ -2358,6 +2368,16 @@
       ]
     },
     {
+      "providerId": 137,
+      "date": "2026-12-06",
+      "from": "Archive",
+      "to": "Archive",
+      "reason": "Editorial scope. The Sydney agency sells managed media buying and campaign planning. Its proprietary portal is for agency bookings and reporting.",
+      "sources": [
+        "https://web.archive.org/web/20260311075218/https://benoisy.com.au/"
+      ]
+    },
+    {
       "providerId": 138,
       "date": "2026-12-03",
       "from": null,
@@ -2366,6 +2386,16 @@
       "sources": [
         "https://www.whyhive.com/blog/shutting-down",
         "https://www.whyhive.com/"
+      ]
+    },
+    {
+      "providerId": 138,
+      "date": "2026-12-06",
+      "from": "Archive",
+      "to": "Archive",
+      "reason": "WhyHive announced that its data-analysis app would shut down on 28 April 2025 and customer subscriptions would be cancelled that day.",
+      "sources": [
+        "https://web.archive.org/web/20250424001819/https://www.whyhive.com/blog/shutting-down"
       ]
     }
   ]
