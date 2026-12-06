@@ -141,10 +141,12 @@ function about(blocks = {}) {
 function search(count, categoryCount, current) {
   const searchLabels = { Main: 'Search the directory', Extended: 'Search the extended list', Archive: 'Search the archive' };
   const otherLists = Object.entries(views).filter(([key]) => key !== current && key !== 'About');
-  return `<div class="toolbar"><div class="search" hidden><label for="search">${searchLabels[current]}</label>
+  return {
+    toolbar: `<div class="toolbar"><div class="search" hidden><label for="search">${searchLabels[current]}</label>
     <div class="search-field"><span class="glass" aria-hidden="true"></span><input id="search" type="search" placeholder="${current === 'Archive' ? 'Product or decision' : 'Product, alternative or city'}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div></div>
-    <p class="count" role="status" aria-live="polite" data-total="${count}">${count} products${categoryCount ? ` · ${categoryCount} categories` : ''}</p></div>
-    <div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(([, v]) => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`;
+    <p class="count" role="status" aria-live="polite" data-total="${count}">${count} products${categoryCount ? ` · ${categoryCount} categories` : ''}</p></div>`,
+    empty: `<div class="empty" hidden><h2>No matches</h2><p>Try a different name or <button type="button" id="clear-search">clear the search</button>. Search the other lists: ${otherLists.map(([, v]) => `<a data-other href="${v.file}">${v.label}</a>`).join(' · ')}.</p></div>`,
+  };
 }
 
 function page(key, tools, content) {
@@ -165,7 +167,7 @@ function page(key, tools, content) {
 <header class="mast"><div class="wrap mast-inner"><a class="brand" href="index.html" aria-label="Awesome Aussie home">${wordmark}</a>
 <nav class="primary" aria-label="Directory">${navigation}</nav><div class="actions"><a class="suggest" href="${submissionForm}">Suggest an entry <span aria-hidden="true">↗</span></a>
 <label class="appearance" hidden><span class="sr-only">Appearance</span><select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></div></header>
-<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${key === 'Main' ? 'Software <em>made in Australia</em>' : v.title}</h1><p>${v.intro}</p></header>${tools}</div></div><div class="wrap directory-content">${content}</div></main>
+<main id="content" tabindex="-1"><div class="hero"><div class="wrap hero-inner"><header class="intro"><h1>${key === 'Main' ? 'Software <em>made in Australia</em>' : v.title}</h1><p>${v.intro}</p></header>${tools?.toolbar ?? ''}</div></div><div class="wrap directory-content">${tools?.empty ?? ''}${content}</div></main>
 <footer><div class="wrap foot"><div><strong>Awesome Aussie</strong><span>Community-maintained · <a href="${licence}">CC0 1.0</a></span></div><nav aria-label="Resources"><a href="about.html#data">Directory data</a><a href="${repo}">GitHub</a><a href="${mirror}">Codeberg</a><a href="#content">Back to top ↑</a></nav></div></footer>
 <noscript><img src="https://a.awesome-aussie.com/noscript.gif" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade"></noscript></body></html>\n`;
 }
@@ -175,7 +177,7 @@ export function renderSite(data) {
   const pages = {};
   for (const [key, view] of Object.entries(views)) {
     const providers = data.providers.filter(p => p.placement === key).sort(byName);
-    if (key === 'About') pages[view.file] = page(key, '', about(data.blocks));
+    if (key === 'About') pages[view.file] = page(key, null, about(data.blocks));
     else if (key === 'Archive') pages[view.file] = page(key, search(providers.length, 0, key), archive(data, providers));
     else {
       const groups = groupProviders(data, providers);
