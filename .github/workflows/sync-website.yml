@@ -8,6 +8,13 @@ on:
       - EXTENDED.md
       - ARCHIVE.md
       - data/directory.json
+      - website/**
+      - scripts/lib/directory-links.mjs
+      - scripts/lib/share-images.mjs
+      - package.json
+      - pnpm-lock.yaml
+      - scripts/build-site.mjs
+      - scripts/export-directory.mjs
       - scripts/build-directory.mjs
       - .github/workflows/sync-website.yml
   workflow_dispatch:
@@ -38,9 +45,12 @@ jobs:
         with:
           node-version-file: source/.nvmrc
           package-manager-cache: false
-      - name: Build the downloadable SQLite file and verify the published lists
+      - name: Build the site and verify the published lists
         working-directory: source
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
         run: |
+          corepack pnpm install --frozen-lockfile
           node scripts/build-directory.mjs
           git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
       - name: Check out the website
@@ -50,12 +60,12 @@ jobs:
           path: site
       - name: Copy the approved files into the existing site
         run: |
-          mkdir -p site/data
+          rsync -a --delete source/dist/site/site-assets/ site/site-assets/
+          rsync -a --delete source/dist/site/category/ site/category/
+          rsync -a --exclude='/site-assets/' --exclude='/category/' source/dist/site/ site/
           cp source/{README,EXTENDED,ARCHIVE}.md site/
-          cp source/data/directory.json site/data/
-          cp source/dist/awesome-aussie.sqlite site/
           cd site
-          git add -- README.md EXTENDED.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
+          git add -A -- .nojekyll index.html EXTENDED.html ARCHIVE.html categories.html categories-extended.html read-all.html about.html category site-assets sw.js README.md EXTENDED.md ARCHIVE.md data/directory.json awesome-aussie.sqlite
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
