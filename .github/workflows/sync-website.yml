@@ -52,7 +52,7 @@ jobs:
         run: |
           corepack pnpm install --frozen-lockfile
           node scripts/build-directory.mjs
-          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md
+          git diff --exit-code -- README.md EXTENDED.md ARCHIVE.md site-assets/readme-wordmark.svg
       - name: Check out the website
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

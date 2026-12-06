@@ -37,6 +37,19 @@ test('only approved public fields, identities and valid links survive export', (
   assert.match(pages['ARCHIVE.md'], /https:\/\/example.org\/closure/);
 });
 
+test('all Markdown lists share one accessible wordmark, including rebuilds of earlier snapshots', () => {
+  const snapshot = projectDirectory(raw);
+  const header = '<p align="center"><a href="https://awesome-aussie.com/"><img src="site-assets/readme-wordmark.svg" width="240" alt="Awesome Aussie directory"></a></p>';
+  const current = renderDirectory(snapshot);
+  for (const markdown of Object.values(current)) {
+    assert.equal(markdown.split('\n')[0], header);
+    assert.equal(markdown.split('readme-wordmark.svg').length - 1, 1);
+  }
+  const banner = '<p align="center"><a href="https://github.com/adamxweb/awesome-aussie"><img src="https://user-images.githubusercontent.com/6800453/186379269-07a5a3d0-7c83-4db6-98cf-ca62d77b6303.png" /></a></p>';
+  for (const key of ['GithubAbout', 'GithubAboutExtended']) snapshot.blocks[key] = banner + '\n\n' + snapshot.blocks[key];
+  assert.deepEqual(renderDirectory(snapshot), current);
+});
+
 test('pending revisions retain prior approval, and archive records need evidence', () => {
   const previous = projectDirectory(raw);
   previous.decisions[0].sources.push('https://example.org/second');
