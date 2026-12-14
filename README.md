@@ -136,6 +136,7 @@ Browse the [Main list](https://baserow.io/public/grid/SAVv83c2O_kmXEpcU_LNX1t62E
 | Provider | Description | HQ | Alternative to |
 | --- | --- | --- | --- |
 | [Shippit](https://www.shippit.com/) | Shippit makes multi-carrier connectivity and carrier allocation simple. | Sydney | Sendle, standard postage |
+| [AU Supply Chain & Mining AI ERP Benchmark](https://theaiconsultancy.com.au/supply-chain-mining-ai-erp-benchmark-australia/) | Free browser-side HVNL Chain of Responsibility (CoR), ADG Dangerous Goods, FIFO offline dispatch, and freight rate-card validator with companion MIT CLI (`au-supply-chain-ai-validator`) and 54-org Australian benchmark. | Sydney | Manual CoR/freight spreadsheets |
 
 <a id="category-37"></a>
 
