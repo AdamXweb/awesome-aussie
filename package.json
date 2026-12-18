@@ -2,7 +2,7 @@
   "name": "awesome-aussie-directory",
   "version": "0.1.0",
   "description": "Build the Awesome Aussie directory from its public Git snapshot.",
-  "packageManager": "pnpm@11.29.0",
+  "packageManager": "pnpm@11.29.1",
   "scripts": {
     "build": "node scripts/build-directory.mjs",
     "readme": "node scripts/build-directory.mjs",
@@ -29,6 +29,6 @@
   },
   "homepage": "https://github.com/AdamXweb/awesome-aussie#readme",
   "devDependencies": {
-    "playwright-core": "1.65.2"
+    "playwright-core": "1.66.1"
   }
 }
